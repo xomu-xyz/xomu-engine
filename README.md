@@ -16,7 +16,7 @@ Plain TypeScript, no runtime dependencies, no network, no clock. Given the same 
 | `rng.ts` | sfc32, integer only, so every JS engine rolls the same numbers |
 | `fairness.ts` | commit-reveal seeds and a small SHA-256 |
 | `replay.ts` | the match log (a few KB) and `replay()` to rebuild any match |
-| `verify.ts` | `verifyMatch()`: checks a published 1v1, 2v2 or Tactics match end to end |
+| `verify.ts`, `rulesVersion.ts` | `verifyMatch()` checks a published 1v1, 2v2 or Tactics match end to end; `rulesVersion()` names the rules |
 | `ai.ts`, `tactics-ai.ts` | the bots, from Novice up to the regret-matching Expert |
 | `highlights.ts`, `legacy.ts`, `firsts.ts` | facts read back from finished matches and hatch order |
 | `puzzle.ts`, `academy*.ts` | the Daily Puzzle and the Academy lessons, checked by the tests |
@@ -51,6 +51,18 @@ A few details:
 - A match that ended by forfeit or disconnect still has its seeds checked and its log replayed, but its winner came from the walkout, not the board.
 - Xomu Tactics is full information and has no hidden seed, so for Tactics only the replay is checked.
 
+## Rules versions
+
+The rules change as the game is balanced, and a match only replays exactly on the rules it was played on. `rulesVersion()` is a 12-character fingerprint of the rules: the hash of a few fixed bot matches played to the end, so any change that could alter a result changes it. Every match the server saves carries the fingerprint it was played on (`log.rules`), and `verifyMatch` compares it with its own.
+
+If they differ, install the release whose fingerprint matches. Each release lists its fingerprint:
+
+| Release | Rules |
+| --- | --- |
+| 0.1.0 | `428f6777a49c` |
+
+Matches saved before December 2026 have no fingerprint. Their seeds still check out, but replaying them needs the engine as it was on the day they were played.
+
 ## Install
 
 ```bash
@@ -71,7 +83,7 @@ step(battle, [actionA, actionB]);
 
 ```bash
 npm install
-npm test           # 674 tests
+npm test           # 675 tests
 npm run typecheck
 npm run build      # dist/: ESM, CommonJS and types
 ```

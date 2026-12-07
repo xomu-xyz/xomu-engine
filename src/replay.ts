@@ -10,6 +10,8 @@ export interface MatchLog {
   seed: number;
   maxTurns: number;
   entries: LogEntry[];
+  /// rulesVersion() of the engine that played it; logs saved before Dec 2026 have none
+  rules?: string;
 }
 
 export function newLog(teams: [Xomu[], Xomu[]], seed: number, maxTurns = 30): MatchLog {

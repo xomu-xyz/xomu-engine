@@ -14,7 +14,7 @@ import { randomBytes } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import {
   applyReplacement, commitSeed, createBattle, deriveSeed, hatch, intermediate, needsReplacement, newLog, novice,
-  seedRng, step, verifyMatch, type Action, type PublishedMatch, type Species, type Xomu,
+  rulesVersion, seedRng, step, verifyMatch, type Action, type PublishedMatch, type Species, type Xomu,
 } from '../src';
 
 // a stand-in for the server: commit, take both seeds, play two bots, reveal
@@ -28,7 +28,7 @@ function demoMatch(): PublishedMatch {
     species.slice(0, 3).map((s, i) => hatch(s, 0, seed + i)),
     species.slice(3, 6).map((s, i) => hatch(s, 0, seed + 10 + i)),
   ];
-  const log = newLog(teams, seed);
+  const log = { ...newLog(teams, seed), rules: rulesVersion() };
   const s = createBattle(teams, seed);
   const bots = [intermediate, novice];
   const r = seedRng(seed ^ 0x5eed);
@@ -70,7 +70,8 @@ if (!args.length) {
   process.exit(1);
 }
 const match = await load(args);
-const { ok, checks } = verifyMatch(match);
+const { ok, checks, rules } = verifyMatch(match);
+console.log(`rules: match ${rules.match ?? 'not recorded'}, this engine ${rules.engine}\n`);
 for (const c of checks) console.log(`${c.pass ? 'ok  ' : 'FAIL'}  ${c.what}`);
 console.log(ok ? `\nverified: ${match.winner === 2 ? 'a draw' : `side ${match.winner} won`}` : '\nthis match does not check out');
 process.exit(ok ? 0 : 1);

@@ -6,6 +6,7 @@ import { replaySquad, type SquadLog } from './battle2';
 import { commitSeed, verifySeed } from './fairness';
 import type { EndReason } from './protocol';
 import { replay, type MatchLog } from './replay';
+import { rulesVersion } from './rulesVersion';
 import type { Xomu } from './species';
 import { replayTactics, type TacticsLogEntry } from './tactics';
 
@@ -13,6 +14,8 @@ export interface TacticsMatchLog {
   teams: [Xomu[], Xomu[]];
   seed: number;
   entries: TacticsLogEntry[];
+  /// rulesVersion() of the engine that played it
+  rules?: string;
 }
 
 /// a finished match the way GET /api/v1/matches/{id} returns it
@@ -33,10 +36,16 @@ export interface MatchCheck {
   pass: boolean;
 }
 
-/// every check that applies to the match, in order; `ok` only when all of them pass
-export function verifyMatch(m: PublishedMatch): { ok: boolean; checks: MatchCheck[] } {
+/// every check that applies to the match, in order; `ok` only when all of them pass. `rules` says
+/// which rules the match was played on and which this engine has: when they differ, the replay
+/// needs the engine release with the match's rules (see the releases of xomu-xyz/xomu-engine)
+export function verifyMatch(m: PublishedMatch): { ok: boolean; checks: MatchCheck[]; rules: { match: string | null; engine: string } } {
   const checks: MatchCheck[] = [];
   const add = (what: string, pass: boolean) => checks.push({ what, pass });
+  const rules = { match: m.log.rules ?? null, engine: rulesVersion() };
+  if (rules.match && rules.match !== rules.engine) {
+    add(`played on rules ${rules.match}, but this engine has rules ${rules.engine}: replay it with the release that has ${rules.match}`, false);
+  }
 
   if (m.format !== 'tactics') {
     add('server seed matches the commitment sent before the match', commitSeed(m.serverSeed) === m.commitment);
@@ -57,7 +66,7 @@ export function verifyMatch(m: PublishedMatch): { ok: boolean; checks: MatchChec
     }
     add(onBoard ? 'replaying the log ends with the announced winner' : `the log replays (ended by ${m.reason}, so the winner came from the walkout)`, onBoard ? winner === m.winner : true);
   } catch {
-    add('the log replays', false);
+    add(rules.match ? 'the log replays' : 'the log replays (this match predates rules versions, so it may need the engine of its day)', false);
   }
-  return { ok: checks.every((c) => c.pass), checks };
+  return { ok: checks.every((c) => c.pass), checks, rules };
 }

@@ -25,3 +25,4 @@ export * from './gear';
 export * from './creatorChallenge';
 export * from './pose';
 export * from './verify';
+export * from './rulesVersion';

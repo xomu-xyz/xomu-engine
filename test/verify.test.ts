@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   applyReplacement, applySquadReplacement, ARCHETYPES, commitSeed, createBattle, createSquad, deriveChainSpecies, deriveSeed, ELEMENTS, hatch,
   intermediate, needsReplacement, needsSquadReplacement, newLog, newSquadLog, novice, seedRng, squadBot, squadReplacements, step, stepSquad,
-  tactics, verifyMatch, type Action, type PublishedMatch, type SquadTeams, type Xomu,
+  rulesVersion, tactics, verifyMatch, type Action, type PublishedMatch, type SquadTeams, type Xomu,
 } from '../src';
 
 const species = (cls: number, el: number) => deriveChainSpecies({ id: `s${cls}-${el}`, name: ARCHETYPES[cls].name, symbol: 'X', class: cls, elements: [el] });
@@ -100,6 +100,19 @@ describe('verifyMatch', () => {
     const loser = m.winner === 0 ? 1 : 0;
     expect(verifyMatch({ ...m, winner: loser, reason: 'forfeit' }).ok).toBe(true);
     expect(verifyMatch({ ...m, winner: loser, reason: 'forfeit', serverSeed: 'e5'.repeat(32) }).ok).toBe(false);
+  });
+
+  it('names the rules a match was played on, and refuses a match from other rules', () => {
+    const v = rulesVersion();
+    expect(v).toMatch(/^[0-9a-f]{12}$/);
+    expect(rulesVersion()).toBe(v);
+    const m = oneVsOne();
+    expect(verifyMatch(m).rules).toEqual({ match: null, engine: v });
+    const same = { ...m, log: { ...m.log, rules: v } };
+    expect(verifyMatch(same)).toMatchObject({ ok: true, rules: { match: v, engine: v } });
+    const other = verifyMatch({ ...m, log: { ...m.log, rules: '000000000000' } });
+    expect(other.ok).toBe(false);
+    expect(other.checks[0].what).toContain('played on rules 000000000000');
   });
 
   it('reports a log that cannot be replayed instead of throwing', () => {

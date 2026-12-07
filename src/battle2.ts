@@ -504,6 +504,8 @@ export interface SquadLog {
   seed: number;
   maxTurns: number;
   entries: SquadLogEntry[];
+  /// rulesVersion() of the engine that played it
+  rules?: string;
 }
 
 export function newSquadLog(teams: SquadTeams, seed: number, maxTurns = 30): SquadLog {
