@@ -1,47 +1,27 @@
 // Check a finished Xomu match on your own machine.
 //
 // Before a match the server sends a commitment (a hash of its secret seed). When the match
-// ends it reveals the seed, along with both players' seeds and the full move log. This script
+// ends it reveals the seed, along with every player's seed and the full move log. verifyMatch
 // checks that the revealed seed matches the commitment, that the battle seed really came from
-// all three seeds, and that replaying the log gives the winner the server announced.
+// all of the seeds, and that replaying the log gives the winner the server announced.
 //
-//   npx tsx examples/verify-match.ts path/to/match.json
-//   npx tsx examples/verify-match.ts --demo      plays a bot match, saves it, then checks it
-import { readFileSync, writeFileSync } from 'node:fs';
+//   npx tsx examples/verify-match.ts --id <match id>     fetch a real match from xomu.xyz and check it
+//   npx tsx examples/verify-match.ts path/to/match.json  check a match saved to a file
+//   npx tsx examples/verify-match.ts --demo              play a bot match locally, save it, then check it
+//
+// Set XOMU_API to point --id at another server (default https://xomu.xyz).
 import { randomBytes } from 'node:crypto';
+import { readFileSync, writeFileSync } from 'node:fs';
 import {
   applyReplacement, commitSeed, createBattle, deriveSeed, hatch, intermediate, needsReplacement, newLog, novice,
-  replay, seedRng, step, verifySeed, type Action, type MatchLog, type Species, type Xomu,
+  seedRng, step, verifyMatch, type Action, type PublishedMatch, type Species, type Xomu,
 } from '../src';
 
-export interface MatchResult {
-  commitment: string;
-  serverSeed: string;
-  clientSeeds: string[];
-  seed: number;
-  winner: 0 | 1 | 2 | null;
-  /// how it ended; after a forfeit or a disconnect the board never reached a result
-  reason?: 'ko' | 'turns' | 'forfeit' | 'disconnect' | string;
-  log: MatchLog;
-}
-
-export function verifyMatch(m: MatchResult): { ok: boolean; checks: [string, boolean][] } {
-  const final = replay(m.log);
-  const onBoard = !m.reason || m.reason === 'ko' || m.reason === 'turns';
-  const checks: [string, boolean][] = [
-    ['server seed matches the commitment sent before the match', commitSeed(m.serverSeed) === m.commitment],
-    ['battle seed comes from the server seed and both player seeds', verifySeed(m.commitment, m.serverSeed, m.clientSeeds, m.seed)],
-    ['the log was played on that seed', m.log.seed === m.seed],
-    [onBoard ? 'replaying the log ends with the announced winner' : `replays cleanly (ended by ${m.reason}, so no winner on the board)`, onBoard ? final.winner === m.winner : true],
-  ];
-  return { ok: checks.every(([, pass]) => pass), checks };
-}
-
 // a stand-in for the server: commit, take both seeds, play two bots, reveal
-function demoMatch(): MatchResult {
-  const species: Species[] = JSON.parse(readFileSync(new URL('../test/fixtures/species.json', import.meta.url), 'utf8')).rows.slice(0, 6).map((r: { species: Species }) => r.species);
+function demoMatch(): PublishedMatch {
+  const rows: { species: Species }[] = JSON.parse(readFileSync(new URL('../test/fixtures/species.json', import.meta.url), 'utf8')).rows;
+  const species = rows.slice(0, 6).map((r) => r.species);
   const serverSeed = randomBytes(32).toString('hex');
-  const commitment = commitSeed(serverSeed);
   const clientSeeds = [randomBytes(8).toString('hex'), randomBytes(8).toString('hex')];
   const seed = deriveSeed(serverSeed, clientSeeds);
   const teams: [Xomu[], Xomu[]] = [
@@ -63,23 +43,34 @@ function demoMatch(): MatchResult {
     step(s, a);
     log.entries.push({ t: 'turn', a });
   }
-  return { commitment, serverSeed, clientSeeds, seed, winner: s.winner, reason: 'ko', log: JSON.parse(JSON.stringify(log)) };
+  return JSON.parse(JSON.stringify({ format: '1v1', winner: s.winner, reason: 'ko', commitment: commitSeed(serverSeed), serverSeed, clientSeeds, seed, log }));
 }
 
-const arg = process.argv[2];
-if (!arg) {
-  console.log('usage: npx tsx examples/verify-match.ts <match.json> | --demo');
+async function load(args: string[]): Promise<PublishedMatch> {
+  if (args[0] === '--demo') {
+    const m = demoMatch();
+    writeFileSync('demo-match.json', JSON.stringify(m));
+    console.log(`played a demo match (${m.log.entries.length} log entries), saved to demo-match.json\n`);
+    return m;
+  }
+  if (args[0] === '--id' && args[1]) {
+    const api = process.env.XOMU_API ?? 'https://xomu.xyz';
+    const res = await fetch(`${api}/api/v1/matches/${encodeURIComponent(args[1])}`);
+    if (!res.ok) throw new Error(`${api} answered ${res.status} for match ${args[1]}`);
+    const { match } = (await res.json()) as { match: PublishedMatch & { id: string; ladder: string; sides: string[][] } };
+    console.log(`match ${match.id}: ${match.format} on the ${match.ladder} ladder, ${match.sides.map((s) => s.join(' + ')).join(' vs ')}\n`);
+    return match;
+  }
+  return JSON.parse(readFileSync(args[0], 'utf8'));
+}
+
+const args = process.argv.slice(2);
+if (!args.length) {
+  console.log('usage: npx tsx examples/verify-match.ts --id <match id> | <match.json> | --demo');
   process.exit(1);
 }
-let match: MatchResult;
-if (arg === '--demo') {
-  match = demoMatch();
-  writeFileSync('demo-match.json', JSON.stringify(match));
-  console.log(`played a demo match (${match.log.entries.length} log entries), saved to demo-match.json`);
-} else {
-  match = JSON.parse(readFileSync(arg, 'utf8'));
-}
+const match = await load(args);
 const { ok, checks } = verifyMatch(match);
-for (const [what, pass] of checks) console.log(`${pass ? 'ok  ' : 'FAIL'}  ${what}`);
-console.log(ok ? `\nverified: winner ${match.winner === 2 ? 'draw' : `side ${match.winner}`}` : '\nthis match does not check out');
+for (const c of checks) console.log(`${c.pass ? 'ok  ' : 'FAIL'}  ${c.what}`);
+console.log(ok ? `\nverified: ${match.winner === 2 ? 'a draw' : `side ${match.winner} won`}` : '\nthis match does not check out');
 process.exit(ok ? 0 : 1);

@@ -16,6 +16,7 @@ Plain TypeScript, no runtime dependencies, no network, no clock. Given the same 
 | `rng.ts` | sfc32, integer only, so every JS engine rolls the same numbers |
 | `fairness.ts` | commit-reveal seeds and a small SHA-256 |
 | `replay.ts` | the match log (a few KB) and `replay()` to rebuild any match |
+| `verify.ts` | `verifyMatch()`: checks a published 1v1, 2v2 or Tactics match end to end |
 | `ai.ts`, `tactics-ai.ts` | the bots, from Novice up to the regret-matching Expert |
 | `highlights.ts`, `legacy.ts`, `firsts.ts` | facts read back from finished matches and hatch order |
 | `puzzle.ts`, `academy*.ts` | the Daily Puzzle and the Academy lessons, checked by the tests |
@@ -27,16 +28,36 @@ Plain TypeScript, no runtime dependencies, no network, no clock. Given the same 
 3. The battle seed is `deriveSeed(serverSeed, [p1, p2])`, so neither the server nor one player can choose it alone.
 4. When the match ends the server reveals `serverSeed` and the full log. Anyone can hash it, derive the seed again, and replay the log to the same result.
 
-The game client already does step 4 after every online match. You can do it yourself:
+The game client already does step 4 after every online match. You can do it yourself, on any match the server has played. The public API lists finished matches at `https://xomu.xyz/api/v1/matches` and returns one with its seeds and log at `/api/v1/matches/{id}`:
 
 ```bash
 npm install
-npx tsx examples/verify-match.ts --demo
+npx tsx examples/verify-match.ts --id <match id>
 ```
 
-`--demo` plays a bot match the way the server would, saves it to `demo-match.json` and checks it. Pass any match file instead of `--demo` to check that one. Change one seed or one move in the file and the check fails. A match that ended by forfeit or disconnect still has its seeds checked and its log replayed, but the winner came from the walkout, not the board.
+Or in your own code:
 
-## Using it
+```ts
+import { verifyMatch } from '@xomu/engine';
+
+const { match } = await (await fetch(`https://xomu.xyz/api/v1/matches/${id}`)).json();
+const { ok, checks } = verifyMatch(match);
+```
+
+`--demo` instead of `--id` plays a bot match the way the server would, saves it to `demo-match.json` and checks it, and a file path checks a saved match. Change one seed or one move and the check fails.
+
+A few details:
+
+- A match that ended by forfeit or disconnect still has its seeds checked and its log replayed, but its winner came from the walkout, not the board.
+- Xomu Tactics is full information and has no hidden seed, so for Tactics only the replay is checked.
+
+## Install
+
+```bash
+npm install @xomu/engine
+```
+
+It ships ESM, CommonJS and TypeScript types, with no runtime dependencies. The Daily Puzzle pool is a separate entry, `@xomu/engine/puzzles`, so apps load it only where they need it.
 
 ```ts
 import { createBattle, deriveSeed, step } from '@xomu/engine';
@@ -46,14 +67,13 @@ const battle = createBattle([teamA, teamB], seed);
 step(battle, [actionA, actionB]);
 ```
 
-The package ships TypeScript source (`exports` points at `src/index.ts`), so use it from a bundler or `tsx`. It is not on npm yet; install it from this repo.
-
 ## Development
 
 ```bash
 npm install
-npm test           # 670 tests
+npm test           # 674 tests
 npm run typecheck
+npm run build      # dist/: ESM, CommonJS and types
 ```
 
 Every Academy lesson and Daily Puzzle is played out in the tests, so a rules change that breaks a lesson's three-star line fails here first.

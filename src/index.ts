@@ -24,3 +24,4 @@ export * from './firsts';
 export * from './gear';
 export * from './creatorChallenge';
 export * from './pose';
+export * from './verify';
