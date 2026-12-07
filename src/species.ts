@@ -40,7 +40,7 @@ export type ArchetypeId = (typeof ARCHETYPES)[number]['id'];
 export const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mythic'] as const;
 export type Rarity = (typeof RARITIES)[number];
 
-// knobs the sim tunes to keep stats at 30-40% of outcomes
+// numbers our internal balance tuner (not in this repo) adjusts to keep stats at 30-40% of outcomes
 export const BALANCE = {
   budget: 400,
   tilt: 0.12,
@@ -166,7 +166,7 @@ function poolFor(elements: Element[], arch: ArchetypeId): string[] {
   ];
 }
 
-/// `o` is only passed by the balance tuner; without it the shipped BALANCE numbers apply
+/// `o` is only passed by the internal balance tuner; without it the shipped BALANCE numbers apply
 export function finalStats(x: Xomu, o?: RuleOverrides): Stats {
   const nat = NATURES.find((n) => n.id === x.nature);
   const geneRange = o?.geneRange ?? BALANCE.geneRange;

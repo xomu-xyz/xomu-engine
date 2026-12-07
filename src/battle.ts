@@ -68,7 +68,7 @@ export interface BattleState {
   rng: Rng;
   winner: 0 | 1 | 2 | null; // 2 = draw
   log: BattleEvent[] | null;
-  /// balance tuner overrides (see rules.ts); never set outside the simulator
+  /// balance overrides (see rules.ts); only our internal balance tuner, which is not in this repo, sets them
   rules?: RuleOverrides;
 }
 
@@ -223,7 +223,7 @@ function fieldMult(s: Pick<BattleState, 'field' | 'rules'>, m: Move): number {
   return 1;
 }
 
-/// `max` is the Energy cap; only the balance tuner passes a different one
+/// `max` is the Energy cap; only the internal balance tuner passes a different one
 export function gainKhi(f: Fighter, n: number, max = MAX_KHI) {
   if (f.status === 'shock' && n > 0) return;
   f.khi = Math.max(0, Math.min(max, f.khi + n));

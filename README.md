@@ -4,7 +4,7 @@
 [![npm](https://img.shields.io/npm/v/@xomu/engine.svg)](https://www.npmjs.com/package/@xomu/engine)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-The battle rules behind [Xomu](https://xomu.xyz), a game on Solana where every coin hatches its own beasts and they fight. This is the same code the game server and the browser run. If you want to check that a match was fair, build a bot, or read how damage really works, it is all here.
+The battle rules behind [Xomu](https://xomu.xyz), a launchpad on Solana where every coin hatches its own beasts and holders battle with them. This is the same code the game server and the browser run. If you want to check that a match was fair, build a bot, or read how damage really works, it is all here.
 
 Plain TypeScript, no runtime dependencies, no network, no clock. Given the same teams, seed and inputs it produces the same match on any machine.
 
@@ -22,6 +22,8 @@ npx tsx examples/verify-match.ts --demo
 This plays a match between two bots the way the server would (commit a seed, take each player's seed, play, reveal) and then checks it:
 
 ```
+played a demo match (16 log entries), saved to demo-match.json
+
 rules: match 428f6777a49c, this engine 428f6777a49c
 
 ok    server seed matches the commitment sent before the match
@@ -31,6 +33,8 @@ ok    replaying the log ends with the announced winner
 
 verified: side 0 won
 ```
+
+The player seeds are random, so the length and the winner change from run to run.
 
 The match is saved to `demo-match.json`. Change one character of a seed or one move in it and run `npx tsx examples/verify-match.ts demo-match.json`: the check fails.
 
@@ -70,11 +74,14 @@ Take an `id` from the list and check it:
 npx tsx examples/verify-match.ts --id <id>
 ```
 
+Matches saved before 7 December 2026 were played on older rules, so their replay step may fail on this release. See [Rules versions](#rules-versions).
+
 Or from your own code:
 
 ```ts
 import { verifyMatch } from '@xomu/engine';
 
+const id = 'qmw2jsj094'; // any id from /api/v1/matches
 const res = await fetch(`https://xomu.xyz/api/v1/matches/${id}`);
 const { match } = await res.json();
 const { ok, checks, rules } = verifyMatch(match);
@@ -95,7 +102,7 @@ If they differ, use the release whose fingerprint matches:
 | --- | --- |
 | [v0.1.0](https://github.com/xomu-xyz/xomu-engine/releases/tag/v0.1.0) | `428f6777a49c` |
 
-Matches saved before 7 December 2026 have no fingerprint. Their seeds still check out, but they were played on earlier rules, so the replay step fails on this release and the verifier says so.
+Matches saved before 7 December 2026 have no fingerprint. Their seeds still check out, but they were played on earlier rules, so the replay step may fail on this release, and the verifier says why.
 
 ## Use it in your project
 
@@ -112,6 +119,8 @@ const seed = deriveSeed(serverSeed, [seedA, seedB]);
 const battle = createBattle([teamA, teamB], seed);
 step(battle, [actionA, actionB]);
 ```
+
+A team is three `Xomu`. Build them from on-chain creatures with `toXomu()` in [xomu-client](https://github.com/xomu-xyz/xomu-client), or hatch your own with `hatch(species, 0, seed)`. An action is `{ type: 'move', slot }`, `{ type: 'guard' }` or `{ type: 'switch', to }`; an illegal one counts as a pass. When a fighter faints, `needsReplacement` and `applyReplacement` bring in the next one. [`examples/verify-match.ts`](examples/verify-match.ts) plays a full match this way.
 
 To read coins and creatures from Solana and turn them into teams, see [xomu-client](https://github.com/xomu-xyz/xomu-client).
 

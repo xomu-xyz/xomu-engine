@@ -1,7 +1,7 @@
 import type { Element } from './elements';
 import type { ArchetypeId } from './species';
 
-/// Numbers our balance tuner may change for one simulated battle.
+/// Numbers our internal balance tuner (not in this repo) may change for one simulated battle.
 /// Every field is optional, and a missing field means the constant the game ships with.
 /// Pass it through createBattle's `rules` option; the engine never stores it globally, so
 /// production battles, which never pass it, run the exact same arithmetic as before.

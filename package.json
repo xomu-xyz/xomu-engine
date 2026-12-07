@@ -15,7 +15,8 @@
     "battle",
     "deterministic",
     "replay",
-    "verifiable"
+    "verifiable",
+    "xomu"
   ],
   "exports": {
     ".": {
