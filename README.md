@@ -1,6 +1,7 @@
 # Xomu engine
 
 [![CI](https://github.com/xomu-xyz/xomu-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/xomu-xyz/xomu-engine/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/@xomu/engine.svg)](https://www.npmjs.com/package/@xomu/engine)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 The battle rules behind [Xomu](https://xomu.xyz), a game on Solana where every coin hatches its own beasts and they fight. This is the same code the game server and the browser run. If you want to check that a match was fair, build a bot, or read how damage really works, it is all here.
@@ -98,10 +99,8 @@ Matches saved before 7 December 2026 have no fingerprint. Their seeds still chec
 
 ## Use it in your project
 
-It is not on npm yet. Install it from GitHub, pinned to a release; it builds itself on install:
-
 ```bash
-npm install github:xomu-xyz/xomu-engine#v0.1.0
+npm install @xomu/engine
 ```
 
 It ships ESM, CommonJS and TypeScript types. The Daily Puzzle pool is a separate entry, `@xomu/engine/puzzles`, so apps load it only where they need it.
