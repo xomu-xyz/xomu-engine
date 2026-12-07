@@ -1,0 +1,73 @@
+# Xomu engine
+
+The battle rules behind [Xomu](https://xomu.xyz), a game on Solana where every coin hatches its own beasts and they fight. This is the same code the game server and the browser run. If you want to check that a match was fair, build a bot, or read how damage really works, it is all here.
+
+Plain TypeScript, no runtime dependencies, no network, no clock. Given the same teams, seed and inputs it produces the same match on any machine, byte for byte.
+
+## What is in it
+
+| Module | What it does |
+| --- | --- |
+| `battle.ts` | 3v3 battles: Strike, Break and Guard, Energy, Ultimates, statuses, terrain, switching |
+| `battle2.ts` | Coin Squad 2v2: two players a side, targeting and cover |
+| `tactics.ts` | Xomu Tactics on the 6x7 board with the Altar |
+| `elements.ts`, `moves.ts`, `traits.ts` | the element table, every move and every trait as data |
+| `species.ts`, `genome.ts` | how a coin becomes a species, and how one hatch seed becomes one Xomu |
+| `rng.ts` | sfc32, integer only, so every JS engine rolls the same numbers |
+| `fairness.ts` | commit-reveal seeds and a small SHA-256 |
+| `replay.ts` | the match log (a few KB) and `replay()` to rebuild any match |
+| `ai.ts`, `tactics-ai.ts` | the bots, from Novice up to the regret-matching Expert |
+| `highlights.ts`, `legacy.ts`, `firsts.ts` | facts read back from finished matches and hatch order |
+| `puzzle.ts`, `academy*.ts` | the Daily Puzzle and the Academy lessons, checked by the tests |
+
+## How a match stays honest
+
+1. Before the match the server sends `commitSeed(serverSeed)`, a hash of a secret seed it has already picked.
+2. Each player sends a seed of their own.
+3. The battle seed is `deriveSeed(serverSeed, [p1, p2])`, so neither the server nor one player can choose it alone.
+4. When the match ends the server reveals `serverSeed` and the full log. Anyone can hash it, derive the seed again, and replay the log to the same result.
+
+The game client already does step 4 after every online match. You can do it yourself:
+
+```bash
+npm install
+npx tsx examples/verify-match.ts --demo
+```
+
+`--demo` plays a bot match the way the server would, saves it to `demo-match.json` and checks it. Pass any match file instead of `--demo` to check that one. Change one seed or one move in the file and the check fails. A match that ended by forfeit or disconnect still has its seeds checked and its log replayed, but the winner came from the walkout, not the board.
+
+## Using it
+
+```ts
+import { createBattle, deriveSeed, step } from '@xomu/engine';
+
+const seed = deriveSeed(serverSeed, [seedA, seedB]);
+const battle = createBattle([teamA, teamB], seed);
+step(battle, [actionA, actionB]);
+```
+
+The package ships TypeScript source (`exports` points at `src/index.ts`), so use it from a bundler or `tsx`. It is not on npm yet; install it from this repo.
+
+## Development
+
+```bash
+npm install
+npm test           # 670 tests
+npm run typecheck
+```
+
+Every Academy lesson and Daily Puzzle is played out in the tests, so a rules change that breaks a lesson's three-star line fails here first.
+
+A few things to keep in mind when changing code:
+
+- `elements.ts` is append-only. The on-chain program stores elements by index.
+- Lesson and puzzle ids are saved with player progress. Never rename one that has shipped.
+- Anything that changes a roll changes every past replay. Add new randomness after the existing draws, never between them.
+
+## Status
+
+Xomu runs on Solana devnet today. The engine is the code that runs there, and it will be the same code at mainnet.
+
+## License
+
+MIT

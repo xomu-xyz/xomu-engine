@@ -1,0 +1,28 @@
+{
+  "name": "@xomu/engine",
+  "version": "0.1.0",
+  "description": "The deterministic battle engine behind Xomu: rules, seeded RNG, commit-reveal fairness and replays that anyone can check.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "repository": { "type": "git", "url": "git+https://github.com/xomu-xyz/xomu-engine.git" },
+  "homepage": "https://xomu.xyz",
+  "keywords": ["solana", "game", "battle", "deterministic", "replay", "verifiable"],
+  "exports": {
+    ".": "./src/index.ts",
+    "./puzzles": "./src/puzzles.data.ts"
+  },
+  "files": ["src", "LICENSE", "README.md"],
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "verify": "tsx examples/verify-match.ts"
+  },
+  "engines": { "node": ">=20" },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
+  }
+}

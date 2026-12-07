@@ -1,0 +1,4641 @@
+{
+ "builtAt": "2026-10-28T05:02:50.615Z",
+ "rows": [
+  {
+   "species": {
+    "id": "So11111111111111111111111111111111111111112",
+    "symbol": "SOL",
+    "name": "Eagle SOL",
+    "icon": "https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/So11111111111111111111111111111111111111112/logo.png",
+    "elements": [
+     "earth",
+     "ice"
+    ],
+    "archetype": "eagle",
+    "base": {
+     "hp": 86,
+     "atk": 105,
+     "def": 81,
+     "spd": 127
+    },
+    "movePool": [
+     "earth_strike",
+     "earth_tech",
+     "earth_break",
+     "earth_util",
+     "earth_field",
+     "earth_ult",
+     "ice_strike",
+     "ice_tech",
+     "ice_break",
+     "ice_util",
+     "ice_field",
+     "ice_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_eagle"
+    ]
+   },
+   "market": -0.23232323232323238,
+   "traits": {
+    "wood": 0.494949494949495,
+    "fire": 0.10101010101010101,
+    "earth": 1,
+    "metal": 1,
+    "water": 0.1717171717171717,
+    "thunder": 0.5656565656565656,
+    "ice": 1,
+    "wind": 0.8888888888888888,
+    "light": 1,
+    "dark": 0
+   }
+  },
+  {
+   "species": {
+    "id": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+    "symbol": "PUMP",
+    "name": "Tortoise PUMP",
+    "icon": "https://ipfs.io/ipfs/bafkreibyb3hcn7gglvdqpmklfev3fut3eqv3kje54l3to3xzxxbgpt5wjm",
+    "elements": [
+     "light",
+     "metal"
+    ],
+    "archetype": "turtle",
+    "base": {
+     "hp": 131,
+     "atk": 78,
+     "def": 126,
+     "spd": 66
+    },
+    "movePool": [
+     "light_strike",
+     "light_tech",
+     "light_break",
+     "light_util",
+     "light_field",
+     "light_ult",
+     "metal_strike",
+     "metal_tech",
+     "metal_break",
+     "metal_util",
+     "metal_field",
+     "metal_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_turtle"
+    ]
+   },
+   "market": 0.31313131313131315,
+   "traits": {
+    "wood": 0.6565656565656566,
+    "fire": 0.3838383838383838,
+    "earth": 0.31313131313131315,
+    "metal": 0.98989898989899,
+    "water": 0.25252525252525254,
+    "thunder": 0.43434343434343436,
+    "ice": 0.6161616161616161,
+    "wind": 0.696969696969697,
+    "light": 0.98989898989899,
+    "dark": 0.7676767676767676
+   }
+  },
+  {
+   "species": {
+    "id": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+    "symbol": "JUP",
+    "name": "Dragon JUP",
+    "icon": "https://static.jup.ag/jup/icon.png",
+    "elements": [
+     "earth",
+     "light"
+    ],
+    "archetype": "dragon",
+    "base": {
+     "hp": 105,
+     "atk": 104,
+     "def": 105,
+     "spd": 87
+    },
+    "movePool": [
+     "earth_strike",
+     "earth_tech",
+     "earth_break",
+     "earth_util",
+     "earth_field",
+     "earth_ult",
+     "light_strike",
+     "light_tech",
+     "light_break",
+     "light_util",
+     "light_field",
+     "light_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_dragon"
+    ]
+   },
+   "market": -0.11111111111111116,
+   "traits": {
+    "wood": 0.3333333333333333,
+    "fire": 0.15151515151515152,
+    "earth": 0.98989898989899,
+    "metal": 0.9797979797979798,
+    "water": 0.06060606060606061,
+    "thunder": 0.1717171717171717,
+    "ice": 0.9191919191919192,
+    "wind": 0.24242424242424243,
+    "light": 0.9797979797979798,
+    "dark": 0.10101010101010101
+   }
+  },
+  {
+   "species": {
+    "id": "27G8MtK7VtTcCHkpASjSDdkWWYfoqT6ggEuKidVJidD4",
+    "symbol": "JLP",
+    "name": "Deer JLP",
+    "icon": "https://static.jup.ag/jlp/icon.png",
+    "elements": [
+     "ice",
+     "metal"
+    ],
+    "archetype": "deer",
+    "base": {
+     "hp": 111,
+     "atk": 80,
+     "def": 98,
+     "spd": 110
+    },
+    "movePool": [
+     "ice_strike",
+     "ice_tech",
+     "ice_break",
+     "ice_util",
+     "ice_field",
+     "ice_ult",
+     "metal_strike",
+     "metal_tech",
+     "metal_break",
+     "metal_util",
+     "metal_field",
+     "metal_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_deer"
+    ]
+   },
+   "market": -0.43434343434343436,
+   "traits": {
+    "wood": 0.29292929292929293,
+    "fire": 0.04040404040404041,
+    "earth": 0.3434343434343434,
+    "metal": 0.9696969696969697,
+    "water": 0.08080808080808081,
+    "thunder": 0.15151515151515152,
+    "ice": 0.9797979797979798,
+    "wind": 0.6767676767676768,
+    "light": 0.7777777777777778,
+    "dark": 0.6868686868686869
+   }
+  },
+  {
+   "species": {
+    "id": "Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs",
+    "symbol": "GRASS",
+    "name": "Eagle GRASS",
+    "icon": "https://static.grassfoundation.io/grass-logo.png",
+    "elements": [
+     "metal"
+    ],
+    "archetype": "eagle",
+    "base": {
+     "hp": 87,
+     "atk": 113,
+     "def": 77,
+     "spd": 123
+    },
+    "movePool": [
+     "metal_strike",
+     "metal_tech",
+     "metal_break",
+     "metal_util",
+     "metal_field",
+     "metal_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_eagle"
+    ]
+   },
+   "market": 0.5757575757575757,
+   "traits": {
+    "wood": 0.43434343434343436,
+    "fire": 0.6262626262626263,
+    "earth": 0.3939393939393939,
+    "metal": 0.9595959595959596,
+    "water": 0,
+    "thunder": 0.0707070707070707,
+    "ice": 0.5757575757575758,
+    "wind": 0.08080808080808081,
+    "light": 0.6212121212121212,
+    "dark": 0.6767676767676768
+   }
+  },
+  {
+   "species": {
+    "id": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
+    "symbol": "PENGU",
+    "name": "Tiger PENGU",
+    "icon": "https://arweave.net/BW67hICaKGd2_wamSB0IQq-x7Xwtmr2oJj1WnWGJRHU",
+    "elements": [
+     "metal"
+    ],
+    "archetype": "tiger",
+    "base": {
+     "hp": 94,
+     "atk": 123,
+     "def": 87,
+     "spd": 96
+    },
+    "movePool": [
+     "metal_strike",
+     "metal_tech",
+     "metal_break",
+     "metal_util",
+     "metal_field",
+     "metal_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_tiger"
+    ]
+   },
+   "market": 0.23232323232323226,
+   "traits": {
+    "wood": 0.1919191919191919,
+    "fire": 0.41414141414141414,
+    "earth": 0.8080808080808081,
+    "metal": 0.9494949494949495,
+    "water": 0.04040404040404041,
+    "thunder": 0.1414141414141414,
+    "ice": 0.6767676767676768,
+    "wind": 0.18181818181818182,
+    "light": 0.7878787878787878,
+    "dark": 0.6060606060606061
+   }
+  },
+  {
+   "species": {
+    "id": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+    "symbol": "TRUMP",
+    "name": "Ape TRUMP",
+    "icon": "https://arweave.net/VQrPjACwnQRmxdKBTqNwPiyo65x7LAT773t8Kd7YBzw",
+    "elements": [
+     "dark",
+     "metal"
+    ],
+    "archetype": "ape",
+    "base": {
+     "hp": 102,
+     "atk": 103,
+     "def": 87,
+     "spd": 108
+    },
+    "movePool": [
+     "dark_strike",
+     "dark_tech",
+     "dark_break",
+     "dark_util",
+     "dark_field",
+     "dark_ult",
+     "metal_strike",
+     "metal_tech",
+     "metal_break",
+     "metal_util",
+     "metal_field",
+     "metal_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_ape"
+    ]
+   },
+   "market": -0.3737373737373737,
+   "traits": {
+    "wood": 0.15151515151515152,
+    "fire": 0.16161616161616163,
+    "earth": 0.12121212121212122,
+    "metal": 0.9393939393939394,
+    "water": 0.46464646464646464,
+    "thunder": 0.25252525252525254,
+    "ice": 0.8080808080808081,
+    "wind": 0.29292929292929293,
+    "light": 0.7474747474747475,
+    "dark": 0.9494949494949495
+   }
+  },
+  {
+   "species": {
+    "id": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+    "symbol": "RAY",
+    "name": "Tiger RAY",
+    "icon": "https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R/logo.png",
+    "elements": [
+     "ice",
+     "metal"
+    ],
+    "archetype": "tiger",
+    "base": {
+     "hp": 97,
+     "atk": 121,
+     "def": 83,
+     "spd": 100
+    },
+    "movePool": [
+     "ice_strike",
+     "ice_tech",
+     "ice_break",
+     "ice_util",
+     "ice_field",
+     "ice_ult",
+     "metal_strike",
+     "metal_tech",
+     "metal_break",
+     "metal_util",
+     "metal_field",
+     "metal_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_tiger"
+    ]
+   },
+   "market": -0.6565656565656566,
+   "traits": {
+    "wood": 0.2727272727272727,
+    "fire": 0.020202020202020204,
+    "earth": 0.1111111111111111,
+    "metal": 0.9292929292929293,
+    "water": 0.3838383838383838,
+    "thunder": 0.2828282828282828,
+    "ice": 0.9696969696969697,
+    "wind": 0.2828282828282828,
+    "light": 0.9090909090909091,
+    "dark": 0.9191919191919192
+   }
+  },
+  {
+   "species": {
+    "id": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+    "symbol": "CARDS",
+    "name": "Beetle CARDS",
+    "icon": "https://dtuun44arxijmo4xqgzhiiciv6fwyagkk2gt3iaub7mvzcfgktaa.mainnet-1.datasprite-cdn.com/2wrjAk4pYAACF3siDHAxt7yJY7kHgt57TZAkbgecKHMR/",
+    "elements": [
+     "light",
+     "metal"
+    ],
+    "archetype": "beetle",
+    "base": {
+     "hp": 104,
+     "atk": 110,
+     "def": 104,
+     "spd": 82
+    },
+    "movePool": [
+     "light_strike",
+     "light_tech",
+     "light_break",
+     "light_util",
+     "light_field",
+     "light_ult",
+     "metal_strike",
+     "metal_tech",
+     "metal_break",
+     "metal_util",
+     "metal_field",
+     "metal_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_beetle"
+    ]
+   },
+   "market": 0.5555555555555556,
+   "traits": {
+    "wood": 0.8282828282828283,
+    "fire": 0.5858585858585859,
+    "earth": 0.15151515151515152,
+    "metal": 0.9191919191919192,
+    "water": 0.18181818181818182,
+    "thunder": 0.5555555555555556,
+    "ice": 0.48484848484848486,
+    "wind": 0.8282828282828283,
+    "light": 0.9393939393939394,
+    "dark": 0.8787878787878788
+   }
+  },
+  {
+   "species": {
+    "id": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "symbol": "Bonk",
+    "name": "Ape Bonk",
+    "icon": "https://arweave.net/hQiPZOsRZXGXBJd_82PhVdlM_hACsT_q6wqwf5cSY7I",
+    "elements": [
+     "earth",
+     "ice"
+    ],
+    "archetype": "ape",
+    "base": {
+     "hp": 99,
+     "atk": 101,
+     "def": 94,
+     "spd": 106
+    },
+    "movePool": [
+     "earth_strike",
+     "earth_tech",
+     "earth_break",
+     "earth_util",
+     "earth_field",
+     "earth_ult",
+     "ice_strike",
+     "ice_tech",
+     "ice_break",
+     "ice_util",
+     "ice_field",
+     "ice_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_ape"
+    ]
+   },
+   "market": -0.010101010101010055,
+   "traits": {
+    "wood": 0.4444444444444444,
+    "fire": 0.2727272727272727,
+    "earth": 0.9191919191919192,
+    "metal": 0.9090909090909091,
+    "water": 0.2828282828282828,
+    "thunder": 0.18181818181818182,
+    "ice": 0.9090909090909091,
+    "wind": 0.12121212121212122,
+    "light": 0.8383838383838383,
+    "dark": 0.5555555555555556
+   }
+  },
+  {
+   "species": {
+    "id": "BPxxfRCXkUVhig4HS1Lh7kZqV6SPJhzfEk4x6fVBjPCy",
+    "symbol": "BP",
+    "name": "Tortoise BP",
+    "icon": "https://trek-labs.github.io/heart-metadata/bp/bp.png",
+    "elements": [
+     "dark",
+     "metal"
+    ],
+    "archetype": "turtle",
+    "base": {
+     "hp": 133,
+     "atk": 78,
+     "def": 124,
+     "spd": 65
+    },
+    "movePool": [
+     "dark_strike",
+     "dark_tech",
+     "dark_break",
+     "dark_util",
+     "dark_field",
+     "dark_ult",
+     "metal_strike",
+     "metal_tech",
+     "metal_break",
+     "metal_util",
+     "metal_field",
+     "metal_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_turtle"
+    ]
+   },
+   "market": -0.4545454545454546,
+   "traits": {
+    "wood": 0.30303030303030304,
+    "fire": 0.1414141414141414,
+    "earth": 0.010101010101010102,
+    "metal": 0.898989898989899,
+    "water": 0.1414141414141414,
+    "thunder": 0.21212121212121213,
+    "ice": 0.5858585858585859,
+    "wind": 0.48484848484848486,
+    "light": 0.8585858585858586,
+    "dark": 0.98989898989899
+   }
+  },
+  {
+   "species": {
+    "id": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+    "symbol": "cbBTC",
+    "name": "Dragon cbBTC",
+    "icon": "https://ipfs.io/ipfs/QmZ7L8yd5j36oXXydUiYFiFsRHbi3EdgC4RuFwvM7dcqge",
+    "elements": [
+     "ice",
+     "light"
+    ],
+    "archetype": "dragon",
+    "base": {
+     "hp": 104,
+     "atk": 103,
+     "def": 104,
+     "spd": 89
+    },
+    "movePool": [
+     "ice_strike",
+     "ice_tech",
+     "ice_break",
+     "ice_util",
+     "ice_field",
+     "ice_ult",
+     "light_strike",
+     "light_tech",
+     "light_break",
+     "light_util",
+     "light_field",
+     "light_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_dragon"
+    ]
+   },
+   "market": -0.4747474747474747,
+   "traits": {
+    "wood": 0.06060606060606061,
+    "fire": 0.06060606060606061,
+    "earth": 0.898989898989899,
+    "metal": 0.8888888888888888,
+    "water": 0.7474747474747475,
+    "thunder": 0.8181818181818182,
+    "ice": 0.9292929292929293,
+    "wind": 0.8686868686868687,
+    "light": 0.9292929292929293,
+    "dark": 0.15151515151515152
+   }
+  },
+  {
+   "species": {
+    "id": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
+    "symbol": "KMNO",
+    "name": "Beetle KMNO",
+    "icon": "https://cdn.kamino.finance/kamino.svg",
+    "elements": [
+     "metal"
+    ],
+    "archetype": "beetle",
+    "base": {
+     "hp": 104,
+     "atk": 109,
+     "def": 106,
+     "spd": 80
+    },
+    "movePool": [
+     "metal_strike",
+     "metal_tech",
+     "metal_break",
+     "metal_util",
+     "metal_field",
+     "metal_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_beetle"
+    ]
+   },
+   "market": -0.8383838383838383,
+   "traits": {
+    "wood": 0.5757575757575758,
+    "fire": 0.494949494949495,
+    "earth": 0.2828282828282828,
+    "metal": 0.8787878787878788,
+    "water": 0.1111111111111111,
+    "thunder": 0.3939393939393939,
+    "ice": 0.7272727272727273,
+    "wind": 0.6262626262626263,
+    "light": 0.797979797979798,
+    "dark": 0.7373737373737373
+   }
+  },
+  {
+   "species": {
+    "id": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+    "symbol": "WBTC",
+    "name": "Dragon WBTC",
+    "icon": "https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh/logo.png",
+    "elements": [
+     "earth",
+     "ice"
+    ],
+    "archetype": "dragon",
+    "base": {
+     "hp": 103,
+     "atk": 103,
+     "def": 104,
+     "spd": 91
+    },
+    "movePool": [
+     "earth_strike",
+     "earth_tech",
+     "earth_break",
+     "earth_util",
+     "earth_field",
+     "earth_ult",
+     "ice_strike",
+     "ice_tech",
+     "ice_break",
+     "ice_util",
+     "ice_field",
+     "ice_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_dragon"
+    ]
+   },
+   "market": -0.1515151515151515,
+   "traits": {
+    "wood": 0.7171717171717171,
+    "fire": 0.08080808080808081,
+    "earth": 0.9797979797979798,
+    "metal": 0.8686868686868687,
+    "water": 0.8585858585858586,
+    "thunder": 0.7272727272727273,
+    "ice": 0.9494949494949495,
+    "wind": 0.6565656565656566,
+    "light": 0.9494949494949495,
+    "dark": 0.020202020202020204
+   }
+  },
+  {
+   "species": {
+    "id": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+    "symbol": "MET",
+    "name": "Beetle MET",
+    "icon": "https://assets.meteora.ag/met-token.svg",
+    "elements": [
+     "metal"
+    ],
+    "archetype": "beetle",
+    "base": {
+     "hp": 104,
+     "atk": 106,
+     "def": 111,
+     "spd": 78
+    },
+    "movePool": [
+     "metal_strike",
+     "metal_tech",
+     "metal_break",
+     "metal_util",
+     "metal_field",
+     "metal_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_beetle"
+    ]
+   },
+   "market": -0.09090909090909094,
+   "traits": {
+    "wood": 0.2828282828282828,
+    "fire": 0.20202020202020202,
+    "earth": 0.6060606060606061,
+    "metal": 0.8585858585858586,
+    "water": 0.31313131313131315,
+    "thunder": 0.2222222222222222,
+    "ice": 0.6666666666666666,
+    "wind": 0.3434343434343434,
+    "light": 0.6565656565656566,
+    "dark": 0.5151515151515151
+   }
+  },
+  {
+   "species": {
+    "id": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+    "symbol": "USELESS",
+    "name": "Toad USELESS",
+    "icon": "https://ipfs.io/ipfs/bafkreihsdoqkmpr5ryebaduoutyhj3nxco6wdp4s4743l2qrae4sz4hqrm",
+    "elements": [
+     "metal",
+     "light"
+    ],
+    "archetype": "toad",
+    "base": {
+     "hp": 118,
+     "atk": 91,
+     "def": 104,
+     "spd": 87
+    },
+    "movePool": [
+     "metal_strike",
+     "metal_tech",
+     "metal_break",
+     "metal_util",
+     "metal_field",
+     "metal_ult",
+     "light_strike",
+     "light_tech",
+     "light_break",
+     "light_util",
+     "light_field",
+     "light_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_toad"
+    ]
+   },
+   "market": 0.5353535353535352,
+   "traits": {
+    "wood": 0.13131313131313133,
+    "fire": 0.7171717171717171,
+    "earth": 0.5959595959595959,
+    "metal": 0.8484848484848485,
+    "water": 0.20202020202020202,
+    "thunder": 0.3838383838383838,
+    "ice": 0.4444444444444444,
+    "wind": 0.5656565656565656,
+    "light": 0.8181818181818182,
+    "dark": 0.5757575757575758
+   }
+  },
+  {
+   "species": {
+    "id": "CWZ6BsdnjkDVTGkmL6bGbJXXig6ceef12KvyGQW14cMt",
+    "symbol": "ANTFUN",
+    "name": "Serpent ANTFUN",
+    "icon": "https://ipfs.io/ipfs/bafkreifoqhlalk2dppfyedcn5elcpbsu4mnqo2zn6sn7lbq5hdt4i3s7xu",
+    "elements": [
+     "metal"
+    ],
+    "archetype": "serpent",
+    "base": {
+     "hp": 99,
+     "atk": 99,
+     "def": 93,
+     "spd": 108
+    },
+    "movePool": [
+     "metal_strike",
+     "metal_tech",
+     "metal_break",
+     "metal_util",
+     "metal_field",
+     "metal_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_serpent"
+    ]
+   },
+   "market": -0.19191919191919193,
+   "traits": {
+    "wood": 0.46464646464646464,
+    "fire": 0.43434343434343436,
+    "earth": 0.35353535353535354,
+    "metal": 0.8383838383838383,
+    "water": 0.3939393939393939,
+    "thunder": 0.36363636363636365,
+    "ice": 0.41414141414141414,
+    "wind": 0.23232323232323232,
+    "light": 0.30303030303030304,
+    "dark": 0.7272727272727273
+   }
+  },
+  {
+   "species": {
+    "id": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+    "symbol": "ZEC",
+    "name": "Tiger ZEC",
+    "icon": "https://arweave.net/QSYqnmB7NYlB7n1R6rz935Y07dlRK0tIuKe2mof5Sho",
+    "elements": [
+     "light",
+     "wood"
+    ],
+    "archetype": "tiger",
+    "base": {
+     "hp": 91,
+     "atk": 123,
+     "def": 84,
+     "spd": 101
+    },
+    "movePool": [
+     "light_strike",
+     "light_tech",
+     "light_break",
+     "light_util",
+     "light_field",
+     "light_ult",
+     "wood_strike",
+     "wood_tech",
+     "wood_break",
+     "wood_util",
+     "wood_field",
+     "wood_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_tiger"
+    ]
+   },
+   "market": 0.5151515151515151,
+   "traits": {
+    "wood": 0.8686868686868687,
+    "fire": 0.5656565656565656,
+    "earth": 0.6363636363636364,
+    "metal": 0.8282828282828283,
+    "water": 0.5858585858585859,
+    "thunder": 0.8282828282828283,
+    "ice": 0.45454545454545453,
+    "wind": 0.797979797979798,
+    "light": 0.9696969696969697,
+    "dark": 0.5959595959595959
+   }
+  },
+  {
+   "species": {
+    "id": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+    "symbol": "Fartcoin",
+    "name": "Tortoise Fartcoin",
+    "icon": "https://ipfs.io/ipfs/QmQr3Fz4h1etNsF7oLGMRHiCzhB5y9a7GjyodnF7zLHK1g",
+    "elements": [
+     "metal",
+     "light"
+    ],
+    "archetype": "turtle",
+    "base": {
+     "hp": 128,
+     "atk": 78,
+     "def": 131,
+     "spd": 63
+    },
+    "movePool": [
+     "metal_strike",
+     "metal_tech",
+     "metal_break",
+     "metal_util",
+     "metal_field",
+     "metal_ult",
+     "light_strike",
+     "light_tech",
+     "light_break",
+     "light_util",
+     "light_field",
+     "light_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_turtle"
+    ]
+   },
+   "market": 0.07070707070707072,
+   "traits": {
+    "wood": 0.31313131313131315,
+    "fire": 0.40404040404040403,
+    "earth": 0.696969696969697,
+    "metal": 0.8181818181818182,
+    "water": 0.47474747474747475,
+    "thunder": 0.32323232323232326,
+    "ice": 0.7070707070707071,
+    "wind": 0.26262626262626265,
+    "light": 0.8080808080808081,
+    "dark": 0.5858585858585859
+   }
+  },
+  {
+   "species": {
+    "id": "BCNT4t3rv5Hva8RnUtJUJLnxzeFAabcYp8CghC1SmWin",
+    "symbol": "BC",
+    "name": "Fox BC",
+    "icon": "https://crimson-brilliant-marmoset-627.mypinata.cloud/ipfs/bafkreiftax7mcya5x5bp24o54g6jvxc66j2o3rjhrj7zqkljax5icpm7re",
+    "elements": [
+     "dark",
+     "ice"
+    ],
+    "archetype": "fox",
+    "base": {
+     "hp": 95,
+     "atk": 98,
+     "def": 82,
+     "spd": 125
+    },
+    "movePool": [
+     "dark_strike",
+     "dark_tech",
+     "dark_break",
+     "dark_util",
+     "dark_field",
+     "dark_ult",
+     "ice_strike",
+     "ice_tech",
+     "ice_break",
+     "ice_util",
+     "ice_field",
+     "ice_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_fox"
+    ]
+   },
+   "market": -0.3939393939393939,
+   "traits": {
+    "wood": 0.5656565656565656,
+    "fire": 0.1111111111111111,
+    "earth": 0.030303030303030304,
+    "metal": 0.8080808080808081,
+    "water": 0.16161616161616163,
+    "thunder": 0.04040404040404041,
+    "ice": 0.8787878787878788,
+    "wind": 0.06060606060606061,
+    "light": 0.16161616161616163,
+    "dark": 0.9696969696969697
+   }
+  },
+  {
+   "species": {
+    "id": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+    "symbol": "STONK",
+    "name": "Beetle STONK",
+    "icon": "https://static.datapi.jup.ag/images/asset-icon/stonk.webp",
+    "elements": [
+     "light",
+     "earth"
+    ],
+    "archetype": "beetle",
+    "base": {
+     "hp": 99,
+     "atk": 110,
+     "def": 111,
+     "spd": 80
+    },
+    "movePool": [
+     "light_strike",
+     "light_tech",
+     "light_break",
+     "light_util",
+     "light_field",
+     "light_ult",
+     "earth_strike",
+     "earth_tech",
+     "earth_break",
+     "earth_util",
+     "earth_field",
+     "earth_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_beetle"
+    ]
+   },
+   "market": 0.7777777777777777,
+   "traits": {
+    "wood": 0.8181818181818182,
+    "fire": 0.8080808080808081,
+    "earth": 0.9090909090909091,
+    "metal": 0.797979797979798,
+    "water": 0.45454545454545453,
+    "thunder": 0.7777777777777778,
+    "ice": 0.25252525252525254,
+    "wind": 0.8787878787878788,
+    "light": 0.9595959595959596,
+    "dark": 0.23232323232323232
+   }
+  },
+  {
+   "species": {
+    "id": "METAwkXcqyXKy1AtsSgJ8JiUHwGCafnZL38n3vYmeta",
+    "symbol": "META",
+    "name": "Dragon META",
+    "icon": "https://raw.githubusercontent.com/metaDAOproject/futarchy/refs/heads/develop/scripts/assets/META/META.png",
+    "elements": [
+     "ice"
+    ],
+    "archetype": "dragon",
+    "base": {
+     "hp": 105,
+     "atk": 106,
+     "def": 99,
+     "spd": 91
+    },
+    "movePool": [
+     "ice_strike",
+     "ice_tech",
+     "ice_break",
+     "ice_util",
+     "ice_field",
+     "ice_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_dragon"
+    ]
+   },
+   "market": -0.41414141414141414,
+   "traits": {
+    "wood": 0.6767676767676768,
+    "fire": 0.050505050505050504,
+    "earth": 0.2727272727272727,
+    "metal": 0.7878787878787878,
+    "water": 0.13131313131313133,
+    "thunder": 0.030303030303030304,
+    "ice": 0.8181818181818182,
+    "wind": 0.2727272727272727,
+    "light": 0.1717171717171717,
+    "dark": 0.6565656565656566
+   }
+  },
+  {
+   "species": {
+    "id": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
+    "symbol": "ETH",
+    "name": "Beetle ETH",
+    "icon": "https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs/logo.png",
+    "elements": [
+     "ice",
+     "earth"
+    ],
+    "archetype": "beetle",
+    "base": {
+     "hp": 102,
+     "atk": 104,
+     "def": 115,
+     "spd": 79
+    },
+    "movePool": [
+     "ice_strike",
+     "ice_tech",
+     "ice_break",
+     "ice_util",
+     "ice_field",
+     "ice_ult",
+     "earth_strike",
+     "earth_tech",
+     "earth_break",
+     "earth_util",
+     "earth_field",
+     "earth_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_beetle"
+    ]
+   },
+   "market": -0.2525252525252525,
+   "traits": {
+    "wood": 0.25252525252525254,
+    "fire": 0.09090909090909091,
+    "earth": 0.9696969696969697,
+    "metal": 0.7777777777777778,
+    "water": 0.8686868686868687,
+    "thunder": 0.7575757575757576,
+    "ice": 0.98989898989899,
+    "wind": 0.6868686868686869,
+    "light": 0.9191919191919192,
+    "dark": 0.010101010101010102
+   }
+  },
+  {
+   "species": {
+    "id": "SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3",
+    "symbol": "SKR",
+    "name": "Toad SKR",
+    "icon": "https://r2.solanamobiledappstore.com/skr/seeker.png",
+    "elements": [
+     "dark"
+    ],
+    "archetype": "toad",
+    "base": {
+     "hp": 119,
+     "atk": 90,
+     "def": 102,
+     "spd": 89
+    },
+    "movePool": [
+     "dark_strike",
+     "dark_tech",
+     "dark_break",
+     "dark_util",
+     "dark_field",
+     "dark_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_toad"
+    ]
+   },
+   "market": 0.1717171717171717,
+   "traits": {
+    "wood": 0.36363636363636365,
+    "fire": 0.5050505050505051,
+    "earth": 0.24242424242424243,
+    "metal": 0.7676767676767676,
+    "water": 0.0707070707070707,
+    "thunder": 0.06060606060606061,
+    "ice": 0.46464646464646464,
+    "wind": 0.47474747474747475,
+    "light": 0.5656565656565656,
+    "dark": 0.7777777777777778
+   }
+  },
+  {
+   "species": {
+    "id": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
+    "symbol": "ORCA",
+    "name": "Tortoise ORCA",
+    "icon": "https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE/logo.png",
+    "elements": [
+     "ice"
+    ],
+    "archetype": "turtle",
+    "base": {
+     "hp": 130,
+     "atk": 78,
+     "def": 129,
+     "spd": 64
+    },
+    "movePool": [
+     "ice_strike",
+     "ice_tech",
+     "ice_break",
+     "ice_util",
+     "ice_field",
+     "ice_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_turtle"
+    ]
+   },
+   "market": -0.3535353535353535,
+   "traits": {
+    "wood": 0.40404040404040403,
+    "fire": 0.1919191919191919,
+    "earth": 0.3333333333333333,
+    "metal": 0.7575757575757576,
+    "water": 0.020202020202020204,
+    "thunder": 0.23232323232323232,
+    "ice": 0.898989898989899,
+    "wind": 0.15151515151515152,
+    "light": 0.6212121212121212,
+    "dark": 0.7171717171717171
+   }
+  },
+  {
+   "species": {
+    "id": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+    "symbol": "DBR",
+    "name": "Eagle DBR",
+    "icon": "https://cdn.debridge.foundation/images/DBR.svg",
+    "elements": [
+     "dark"
+    ],
+    "archetype": "eagle",
+    "base": {
+     "hp": 87,
+     "atk": 112,
+     "def": 76,
+     "spd": 125
+    },
+    "movePool": [
+     "dark_strike",
+     "dark_tech",
+     "dark_break",
+     "dark_util",
+     "dark_field",
+     "dark_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_eagle"
+    ]
+   },
+   "market": -0.797979797979798,
+   "traits": {
+    "wood": 0.42424242424242425,
+    "fire": 0.30303030303030304,
+    "earth": 0.0707070707070707,
+    "metal": 0.7474747474747475,
+    "water": 0.3434343434343434,
+    "thunder": 0.16161616161616163,
+    "ice": 0.7777777777777778,
+    "wind": 0.04040404040404041,
+    "light": 0.2727272727272727,
+    "dark": 0.9595959595959596
+   }
+  },
+  {
+   "species": {
+    "id": "FUAfBo2jgks6gB4Z4LfZkqSZgzNucisEHqnNebaRxM1P",
+    "symbol": "MELANIA",
+    "name": "Fox MELANIA",
+    "icon": "https://gateway.pinata.cloud/ipfs/bafkreiduq5c43xdbcbhzx3plcdtz2jwkjpzlm2hwkoxhjgmnmqbl6otyfu",
+    "elements": [
+     "dark"
+    ],
+    "archetype": "fox",
+    "base": {
+     "hp": 94,
+     "atk": 100,
+     "def": 83,
+     "spd": 123
+    },
+    "movePool": [
+     "dark_strike",
+     "dark_tech",
+     "dark_break",
+     "dark_util",
+     "dark_field",
+     "dark_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_fox"
+    ]
+   },
+   "market": 0.13131313131313127,
+   "traits": {
+    "wood": 0.5252525252525253,
+    "fire": 0.36363636363636365,
+    "earth": 0.13131313131313133,
+    "metal": 0.7373737373737373,
+    "water": 0.32323232323232326,
+    "thunder": 0,
+    "ice": 0.696969696969697,
+    "wind": 0.010101010101010102,
+    "light": 0.08080808080808081,
+    "dark": 0.9090909090909091
+   }
+  },
+  {
+   "species": {
+    "id": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+    "symbol": "ORE",
+    "name": "Toad ORE",
+    "icon": "https://ore.com/assets/icon.png",
+    "elements": [
+     "light"
+    ],
+    "archetype": "toad",
+    "base": {
+     "hp": 118,
+     "atk": 88,
+     "def": 106,
+     "spd": 88
+    },
+    "movePool": [
+     "light_strike",
+     "light_tech",
+     "light_break",
+     "light_util",
+     "light_field",
+     "light_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_toad"
+    ]
+   },
+   "market": -0.6161616161616161,
+   "traits": {
+    "wood": 0.23232323232323232,
+    "fire": 0.31313131313131315,
+    "earth": 0.5757575757575758,
+    "metal": 0.7272727272727273,
+    "water": 0.26262626262626265,
+    "thunder": 0.40404040404040403,
+    "ice": 0.7878787878787878,
+    "wind": 0.5151515151515151,
+    "light": 0.8484848484848485,
+    "dark": 0.5252525252525253
+   }
+  },
+  {
+   "species": {
+    "id": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
+    "symbol": "W",
+    "name": "Toad W",
+    "icon": "https://wormhole.com/token.png",
+    "elements": [
+     "earth"
+    ],
+    "archetype": "toad",
+    "base": {
+     "hp": 117,
+     "atk": 89,
+     "def": 108,
+     "spd": 87
+    },
+    "movePool": [
+     "earth_strike",
+     "earth_tech",
+     "earth_break",
+     "earth_util",
+     "earth_field",
+     "earth_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_toad"
+    ]
+   },
+   "market": 0.2727272727272727,
+   "traits": {
+    "wood": 0.3939393939393939,
+    "fire": 0.45454545454545453,
+    "earth": 0.7878787878787878,
+    "metal": 0.7171717171717171,
+    "water": 0.010101010101010102,
+    "thunder": 0.020202020202020204,
+    "ice": 0.7575757575757576,
+    "wind": 0.1111111111111111,
+    "light": 0.2222222222222222,
+    "dark": 0.5050505050505051
+   }
+  },
+  {
+   "species": {
+    "id": "hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux",
+    "symbol": "HNT",
+    "name": "Eagle HNT",
+    "icon": "https://entities.nft.helium.io/v2/assets/hnt.png",
+    "elements": [
+     "earth",
+     "ice"
+    ],
+    "archetype": "eagle",
+    "base": {
+     "hp": 85,
+     "atk": 109,
+     "def": 82,
+     "spd": 123
+    },
+    "movePool": [
+     "earth_strike",
+     "earth_tech",
+     "earth_break",
+     "earth_util",
+     "earth_field",
+     "earth_ult",
+     "ice_strike",
+     "ice_tech",
+     "ice_break",
+     "ice_util",
+     "ice_field",
+     "ice_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_eagle"
+    ]
+   },
+   "market": 0.010101010101010166,
+   "traits": {
+    "wood": 0.5151515151515151,
+    "fire": 0.29292929292929293,
+    "earth": 0.9393939393939394,
+    "metal": 0.7070707070707071,
+    "water": 0.030303030303030304,
+    "thunder": 0.010101010101010102,
+    "ice": 0.8686868686868687,
+    "wind": 0,
+    "light": 0.32323232323232326,
+    "dark": 0.46464646464646464
+   }
+  },
+  {
+   "species": {
+    "id": "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu",
+    "symbol": "GEOD",
+    "name": "Tiger GEOD",
+    "icon": "https://www.geodnet.com/metadataimg/GEODNET.svg",
+    "elements": [
+     "ice"
+    ],
+    "archetype": "tiger",
+    "base": {
+     "hp": 93,
+     "atk": 121,
+     "def": 84,
+     "spd": 102
+    },
+    "movePool": [
+     "ice_strike",
+     "ice_tech",
+     "ice_break",
+     "ice_util",
+     "ice_field",
+     "ice_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_tiger"
+    ]
+   },
+   "market": -0.030303030303030276,
+   "traits": {
+    "wood": 0.7070707070707071,
+    "fire": 0.18181818181818182,
+    "earth": 0.32323232323232326,
+    "metal": 0.696969696969697,
+    "water": 0.050505050505050504,
+    "thunder": 0.13131313131313133,
+    "ice": 0.8383838383838383,
+    "wind": 0.3939393939393939,
+    "light": 0.37373737373737376,
+    "dark": 0.696969696969697
+   }
+  },
+  {
+   "species": {
+    "id": "9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump",
+    "symbol": "ANSEM",
+    "name": "Ape ANSEM",
+    "icon": "Https://www.blackbullsol.com/images/icon-ansem.png",
+    "elements": [
+     "light"
+    ],
+    "archetype": "ape",
+    "base": {
+     "hp": 100,
+     "atk": 103,
+     "def": 89,
+     "spd": 109
+    },
+    "movePool": [
+     "light_strike",
+     "light_tech",
+     "light_break",
+     "light_util",
+     "light_field",
+     "light_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_ape"
+    ]
+   },
+   "market": -0.6363636363636364,
+   "traits": {
+    "wood": 0.16161616161616163,
+    "fire": 0.12121212121212122,
+    "earth": 0.2222222222222222,
+    "metal": 0.6868686868686869,
+    "water": 0.2222222222222222,
+    "thunder": 0.46464646464646464,
+    "ice": 0.494949494949495,
+    "wind": 0.2222222222222222,
+    "light": 0.8787878787878788,
+    "dark": 0.8080808080808081
+   }
+  },
+  {
+   "species": {
+    "id": "9PR7nCP9DpcUotnDPVLUBUZKu5WAYkwrCUx9wDnSpump",
+    "symbol": "Ban",
+    "name": "Crane Ban",
+    "icon": "https://ipfs.io/ipfs/QmfKEGFPjMhtMdc6Nud7yvbPS8tiXfbFu2jGMvSUTejF9V",
+    "elements": [
+     "ice",
+     "earth"
+    ],
+    "archetype": "crane",
+    "base": {
+     "hp": 103,
+     "atk": 81,
+     "def": 95,
+     "spd": 122
+    },
+    "movePool": [
+     "ice_strike",
+     "ice_tech",
+     "ice_break",
+     "ice_util",
+     "ice_field",
+     "ice_ult",
+     "earth_strike",
+     "earth_tech",
+     "earth_break",
+     "earth_util",
+     "earth_field",
+     "earth_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_crane"
+    ]
+   },
+   "market": -0.5151515151515151,
+   "traits": {
+    "wood": 0.3838383838383838,
+    "fire": 0.030303030303030304,
+    "earth": 0.8484848484848485,
+    "metal": 0.6767676767676768,
+    "water": 0.30303030303030304,
+    "thunder": 0.08080808080808081,
+    "ice": 0.9393939393939394,
+    "wind": 0.030303030303030304,
+    "light": 0.03535353535353535,
+    "dark": 0.09090909090909091
+   }
+  },
+  {
+   "species": {
+    "id": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
+    "symbol": "HYPE",
+    "name": "Dragon HYPE",
+    "icon": "https://arweave.net/QBRdRop8wI4PpScSRTKyibv-fQuYBua-WOvC7tuJyJo",
+    "elements": [
+     "light",
+     "thunder"
+    ],
+    "archetype": "dragon",
+    "base": {
+     "hp": 101,
+     "atk": 107,
+     "def": 102,
+     "spd": 90
+    },
+    "movePool": [
+     "light_strike",
+     "light_tech",
+     "light_break",
+     "light_util",
+     "light_field",
+     "light_ult",
+     "thunder_strike",
+     "thunder_tech",
+     "thunder_break",
+     "thunder_util",
+     "thunder_field",
+     "thunder_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_dragon"
+    ]
+   },
+   "market": 0.21212121212121215,
+   "traits": {
+    "wood": 0.5050505050505051,
+    "fire": 0.3434343434343434,
+    "earth": 0.7474747474747475,
+    "metal": 0.6666666666666666,
+    "water": 0.7070707070707071,
+    "thunder": 0.8484848484848485,
+    "ice": 0.5959595959595959,
+    "wind": 0.5858585858585859,
+    "light": 0.898989898989899,
+    "dark": 0.4444444444444444
+   }
+  },
+  {
+   "species": {
+    "id": "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump",
+    "symbol": "CATE",
+    "name": "Koi CATE",
+    "icon": "https://cdn.dexscreener.com/cms/images/_aILGflqFiJQJ4A-?width=64&height=64&quality=90&format=webp",
+    "elements": [
+     "earth",
+     "fire"
+    ],
+    "archetype": "koi",
+    "base": {
+     "hp": 100,
+     "atk": 97,
+     "def": 98,
+     "spd": 105
+    },
+    "movePool": [
+     "earth_strike",
+     "earth_tech",
+     "earth_break",
+     "earth_util",
+     "earth_field",
+     "earth_ult",
+     "fire_strike",
+     "fire_tech",
+     "fire_break",
+     "fire_util",
+     "fire_field",
+     "fire_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_koi"
+    ]
+   },
+   "market": 0.7373737373737375,
+   "traits": {
+    "wood": 0.21212121212121213,
+    "fire": 0.8888888888888888,
+    "earth": 0.9494949494949495,
+    "metal": 0.6565656565656566,
+    "water": 0.4444444444444444,
+    "thunder": 0.5252525252525253,
+    "ice": 0.2222222222222222,
+    "wind": 0.36363636363636365,
+    "light": 0.7070707070707071,
+    "dark": 0.1111111111111111
+   }
+  },
+  {
+   "species": {
+    "id": "HcRLc9VDgjLeK154xDawfb1dmVJ98DoSqcwTHGqiDeJR",
+    "symbol": "ZCAT",
+    "name": "Serpent ZCAT",
+    "icon": "https://static.datapi.jup.ag/images/asset-icon/zcat.jpeg",
+    "elements": [
+     "earth"
+    ],
+    "archetype": "serpent",
+    "base": {
+     "hp": 95,
+     "atk": 100,
+     "def": 97,
+     "spd": 108
+    },
+    "movePool": [
+     "earth_strike",
+     "earth_tech",
+     "earth_break",
+     "earth_util",
+     "earth_field",
+     "earth_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_serpent"
+    ]
+   },
+   "market": 0.595959595959596,
+   "traits": {
+    "wood": 0.696969696969697,
+    "fire": 0.7070707070707071,
+    "earth": 0.8282828282828283,
+    "metal": 0.6464646464646465,
+    "water": 0.15151515151515152,
+    "thunder": 0.29292929292929293,
+    "ice": 0.23232323232323232,
+    "wind": 0.40404040404040403,
+    "light": 0.7676767676767676,
+    "dark": 0.18181818181818182
+   }
+  },
+  {
+   "species": {
+    "id": "HUMA1821qVDKta3u2ovmfDQeW2fSQouSKE8fkF44wvGw",
+    "symbol": "HUMA",
+    "name": "Tiger HUMA",
+    "icon": "https://meta.huma.finance/huma.svg",
+    "elements": [
+     "dark",
+     "fire"
+    ],
+    "archetype": "tiger",
+    "base": {
+     "hp": 91,
+     "atk": 130,
+     "def": 80,
+     "spd": 99
+    },
+    "movePool": [
+     "dark_strike",
+     "dark_tech",
+     "dark_break",
+     "dark_util",
+     "dark_field",
+     "dark_ult",
+     "fire_strike",
+     "fire_tech",
+     "fire_break",
+     "fire_util",
+     "fire_field",
+     "fire_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_tiger"
+    ]
+   },
+   "market": 0.7575757575757576,
+   "traits": {
+    "wood": 0.6161616161616161,
+    "fire": 0.8484848484848485,
+    "earth": 0.08080808080808081,
+    "metal": 0.6363636363636364,
+    "water": 0.09090909090909091,
+    "thunder": 0.2727272727272727,
+    "ice": 0.3838383838383838,
+    "wind": 0.30303030303030304,
+    "light": 0.13131313131313133,
+    "dark": 0.898989898989899
+   }
+  },
+  {
+   "species": {
+    "id": "nosXBVoaCTtYdLvKY6Csb4AC8JCdQKKAaWYtx2ZMoo7",
+    "symbol": "NOS",
+    "name": "Serpent NOS",
+    "icon": "https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/nosXBVoaCTtYdLvKY6Csb4AC8JCdQKKAaWYtx2ZMoo7/logo.png",
+    "elements": [
+     "ice"
+    ],
+    "archetype": "serpent",
+    "base": {
+     "hp": 97,
+     "atk": 101,
+     "def": 94,
+     "spd": 108
+    },
+    "movePool": [
+     "ice_strike",
+     "ice_tech",
+     "ice_break",
+     "ice_util",
+     "ice_field",
+     "ice_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_serpent"
+    ]
+   },
+   "market": 0.11111111111111116,
+   "traits": {
+    "wood": 0.5959595959595959,
+    "fire": 0.5555555555555556,
+    "earth": 0.42424242424242425,
+    "metal": 0.6262626262626263,
+    "water": 0.10101010101010101,
+    "thunder": 0.12121212121212122,
+    "ice": 0.6565656565656566,
+    "wind": 0.13131313131313133,
+    "light": 0.5555555555555556,
+    "dark": 0.6161616161616161
+   }
+  },
+  {
+   "species": {
+    "id": "ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82",
+    "symbol": "BOME",
+    "name": "Crane BOME",
+    "icon": "https://bafkreihztk5poge7f2lz6logfjmhc7h7u6shvgacoktnuezks5oblmieue.ipfs.nftstorage.link",
+    "elements": [
+     "earth",
+     "water"
+    ],
+    "archetype": "crane",
+    "base": {
+     "hp": 101,
+     "atk": 84,
+     "def": 94,
+     "spd": 121
+    },
+    "movePool": [
+     "earth_strike",
+     "earth_tech",
+     "earth_break",
+     "earth_util",
+     "earth_field",
+     "earth_ult",
+     "water_strike",
+     "water_tech",
+     "water_break",
+     "water_util",
+     "water_field",
+     "water_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_crane"
+    ]
+   },
+   "market": 0.2525252525252526,
+   "traits": {
+    "wood": 0.41414141414141414,
+    "fire": 0.48484848484848486,
+    "earth": 0.9595959595959596,
+    "metal": 0.6161616161616161,
+    "water": 0.9595959595959596,
+    "thunder": 0.3434343434343434,
+    "ice": 0.7474747474747475,
+    "wind": 0.10101010101010101,
+    "light": 0.10101010101010101,
+    "dark": 0.050505050505050504
+   }
+  },
+  {
+   "species": {
+    "id": "2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+    "symbol": "Pnut",
+    "name": "Serpent Pnut",
+    "icon": "https://ipfs.io/ipfs/QmNdTtJauw39u4DzGyTaZ35rRx4VgAxqb91wE89zjyHWd2",
+    "elements": [
+     "ice"
+    ],
+    "archetype": "serpent",
+    "base": {
+     "hp": 98,
+     "atk": 98,
+     "def": 96,
+     "spd": 108
+    },
+    "movePool": [
+     "ice_strike",
+     "ice_tech",
+     "ice_break",
+     "ice_util",
+     "ice_field",
+     "ice_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_serpent"
+    ]
+   },
+   "market": -0.13131313131313127,
+   "traits": {
+    "wood": 0.48484848484848486,
+    "fire": 0.23232323232323232,
+    "earth": 0.43434343434343436,
+    "metal": 0.6060606060606061,
+    "water": 0.5959595959595959,
+    "thunder": 0.10101010101010101,
+    "ice": 0.797979797979798,
+    "wind": 0.020202020202020204,
+    "light": 0.12121212121212122,
+    "dark": 0.6262626262626263
+   }
+  },
+  {
+   "species": {
+    "id": "HNg5PYJmtqcmzXrv6S9zP1CDKk5BgDuyFBxbvNApump",
+    "symbol": "ALCH",
+    "name": "Crane ALCH",
+    "icon": "https://ipfs.io/ipfs/QmYqwkPV1p4DraqN5TfLZVhyrAusSkHfvFDZMJAWALZJxj",
+    "elements": [
+     "ice"
+    ],
+    "archetype": "crane",
+    "base": {
+     "hp": 104,
+     "atk": 83,
+     "def": 89,
+     "spd": 124
+    },
+    "movePool": [
+     "ice_strike",
+     "ice_tech",
+     "ice_break",
+     "ice_util",
+     "ice_field",
+     "ice_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_crane"
+    ]
+   },
+   "market": -0.1717171717171717,
+   "traits": {
+    "wood": 0.45454545454545453,
+    "fire": 0.13131313131313133,
+    "earth": 0.20202020202020202,
+    "metal": 0.5959595959595959,
+    "water": 0.43434343434343436,
+    "thunder": 0.1919191919191919,
+    "ice": 0.8585858585858586,
+    "wind": 0.09090909090909091,
+    "light": 0.03535353535353535,
+    "dark": 0.7878787878787878
+   }
+  },
+  {
+   "species": {
+    "id": "J3NKxxXZcnNiMjKw9hYb2K4LUxgwB6t1FtPtQVsv3KFr",
+    "symbol": "SPX",
+    "name": "Serpent SPX",
+    "icon": "https://i.imgur.com/fLpAyY4.png",
+    "elements": [
+     "earth",
+     "ice"
+    ],
+    "archetype": "serpent",
+    "base": {
+     "hp": 95,
+     "atk": 95,
+     "def": 98,
+     "spd": 112
+    },
+    "movePool": [
+     "earth_strike",
+     "earth_tech",
+     "earth_break",
+     "earth_util",
+     "earth_field",
+     "earth_ult",
+     "ice_strike",
+     "ice_tech",
+     "ice_break",
+     "ice_util",
+     "ice_field",
+     "ice_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_serpent"
+    ]
+   },
+   "market": 0.030303030303030276,
+   "traits": {
+    "wood": 0.8585858585858586,
+    "fire": 0.21212121212121213,
+    "earth": 0.8888888888888888,
+    "metal": 0.5858585858585859,
+    "water": 0.6666666666666666,
+    "thunder": 0.6868686868686869,
+    "ice": 0.8888888888888888,
+    "wind": 0.7272727272727273,
+    "light": 0.8888888888888888,
+    "dark": 0.2828282828282828
+   }
+  },
+  {
+   "species": {
+    "id": "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2",
+    "symbol": "TROLL",
+    "name": "Crane TROLL",
+    "icon": "https://ipfs.io/ipfs/QmWV8QgmH1gSw41yapzsFwkC8yPbzoSreAcJbzqfvo2sVq",
+    "elements": [
+     "earth"
+    ],
+    "archetype": "crane",
+    "base": {
+     "hp": 101,
+     "atk": 86,
+     "def": 92,
+     "spd": 121
+    },
+    "movePool": [
+     "earth_strike",
+     "earth_tech",
+     "earth_break",
+     "earth_util",
+     "earth_field",
+     "earth_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_crane"
+    ]
+   },
+   "market": 0.49494949494949503,
+   "traits": {
+    "wood": 0.37373737373737376,
+    "fire": 0.6060606060606061,
+    "earth": 0.7373737373737373,
+    "metal": 0.5757575757575758,
+    "water": 0.48484848484848486,
+    "thunder": 0.24242424242424243,
+    "ice": 0.5353535353535354,
+    "wind": 0.1717171717171717,
+    "light": 0.5858585858585859,
+    "dark": 0.47474747474747475
+   }
+  },
+  {
+   "species": {
+    "id": "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump",
+    "symbol": "neet",
+    "name": "Eagle neet",
+    "icon": "https://ipfs.io/ipfs/QmXVKWN3i56vyh4Xot9sTb3XsCu92ihypcArFJLujuwzoS",
+    "elements": [
+     "earth"
+    ],
+    "archetype": "eagle",
+    "base": {
+     "hp": 83,
+     "atk": 113,
+     "def": 81,
+     "spd": 123
+    },
+    "movePool": [
+     "earth_strike",
+     "earth_tech",
+     "earth_break",
+     "earth_util",
+     "earth_field",
+     "earth_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_eagle"
+    ]
+   },
+   "market": 0.43434343434343425,
+   "traits": {
+    "wood": 0.09090909090909091,
+    "fire": 0.5959595959595959,
+    "earth": 0.8383838383838383,
+    "metal": 0.5656565656565656,
+    "water": 0.494949494949495,
+    "thunder": 0.30303030303030304,
+    "ice": 0.5454545454545454,
+    "wind": 0.45454545454545453,
+    "light": 0.5353535353535354,
+    "dark": 0.21212121212121213
+   }
+  },
+  {
+   "species": {
+    "id": "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn",
+    "symbol": "ZEREBRO",
+    "name": "Deer ZEREBRO",
+    "icon": "https://ipfs.io/ipfs/QmZ1HDSibY2LdEmC1tPHK36ApGCQACJENqsbPsT2nc29AD",
+    "elements": [
+     "dark"
+    ],
+    "archetype": "deer",
+    "base": {
+     "hp": 108,
+     "atk": 86,
+     "def": 98,
+     "spd": 108
+    },
+    "movePool": [
+     "dark_strike",
+     "dark_tech",
+     "dark_break",
+     "dark_util",
+     "dark_field",
+     "dark_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_deer"
+    ]
+   },
+   "market": -0.7777777777777778,
+   "traits": {
+    "wood": 0.26262626262626265,
+    "fire": 0.4444444444444444,
+    "earth": 0.1717171717171717,
+    "metal": 0.5555555555555556,
+    "water": 0.5151515151515151,
+    "thunder": 0.37373737373737376,
+    "ice": 0.6868686868686869,
+    "wind": 0.16161616161616163,
+    "light": 0.23232323232323232,
+    "dark": 0.8686868686868687
+   }
+  },
+  {
+   "species": {
+    "id": "31k88G5Mq7ptbRDf3AM13HAq6wRQHXHikR8hik7wPygk",
+    "symbol": "GP",
+    "name": "Crane GP",
+    "icon": "https://arweave.net/ALLzymnuIihFPhoNUJpPxQzbGI8LodXKhNzXzbRMPbA",
+    "elements": [
+     "ice"
+    ],
+    "archetype": "crane",
+    "base": {
+     "hp": 102,
+     "atk": 85,
+     "def": 88,
+     "spd": 125
+    },
+    "movePool": [
+     "ice_strike",
+     "ice_tech",
+     "ice_break",
+     "ice_util",
+     "ice_field",
+     "ice_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_crane"
+    ]
+   },
+   "market": -0.29292929292929293,
+   "traits": {
+    "wood": 0.6464646464646465,
+    "fire": 0.37373737373737376,
+    "earth": 0.26262626262626265,
+    "metal": 0.5454545454545454,
+    "water": 0.1919191919191919,
+    "thunder": 0.050505050505050504,
+    "ice": 0.7676767676767676,
+    "wind": 0.21212121212121213,
+    "light": 0.29292929292929293,
+    "dark": 0.7070707070707071
+   }
+  },
+  {
+   "species": {
+    "id": "METAewgxyPbgwsseH8T16a39CQ5VyVxZi9zXiDPY18m",
+    "symbol": "MPLX",
+    "name": "Eagle MPLX",
+    "icon": "https://arweave.net/VRKOcXIvCxqp35RZ9I0-bDGk5qNfT46OTho-2oP9iGc",
+    "elements": [
+     "dark"
+    ],
+    "archetype": "eagle",
+    "base": {
+     "hp": 84,
+     "atk": 113,
+     "def": 76,
+     "spd": 127
+    },
+    "movePool": [
+     "dark_strike",
+     "dark_tech",
+     "dark_break",
+     "dark_util",
+     "dark_field",
+     "dark_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_eagle"
+    ]
+   },
+   "market": 0.1515151515151516,
+   "traits": {
+    "wood": 0.5858585858585859,
+    "fire": 0.47474747474747475,
+    "earth": 0.18181818181818182,
+    "metal": 0.5353535353535354,
+    "water": 0.6464646464646465,
+    "thunder": 0.45454545454545453,
+    "ice": 0.7171717171717171,
+    "wind": 0.32323232323232326,
+    "light": 0.3838383838383838,
+    "dark": 0.8484848484848485
+   }
+  },
+  {
+   "species": {
+    "id": "HuAXPyDWDaMYFKuwQHpqL1oPnj93zdzWmtvFGzCeCUa7",
+    "symbol": "MASK",
+    "name": "Dragon MASK",
+    "icon": "https://gateway.irys.xyz/7Dbdj8EPHEmf3bmRGnZMdeYTbDcKy7qGwrpDuqVzeKii",
+    "elements": [
+     "wood"
+    ],
+    "archetype": "dragon",
+    "base": {
+     "hp": 101,
+     "atk": 108,
+     "def": 97,
+     "spd": 94
+    },
+    "movePool": [
+     "wood_strike",
+     "wood_tech",
+     "wood_break",
+     "wood_util",
+     "wood_field",
+     "wood_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_dragon"
+    ]
+   },
+   "market": 0.3535353535353536,
+   "traits": {
+    "wood": 0.8787878787878788,
+    "fire": 0.32323232323232326,
+    "earth": 0.23232323232323232,
+    "metal": 0.5252525252525253,
+    "water": 0.41414141414141414,
+    "thunder": 0.47474747474747475,
+    "ice": 0.2828282828282828,
+    "wind": 0.7373737373737373,
+    "light": 0.48484848484848486,
+    "dark": 0.7474747474747475
+   }
+  },
+  {
+   "species": {
+    "id": "DvjbEsdca43oQcw2h3HW1CT7N3x5vRcr3QrvTUHnXvgV",
+    "symbol": "DOOD",
+    "name": "Tortoise DOOD",
+    "icon": "https://arweave.net/OqHnpGf36DiprL5YIC4xJHG8zRsWFV2FsZcNTfVgAPg",
+    "elements": [
+     "dark"
+    ],
+    "archetype": "turtle",
+    "base": {
+     "hp": 127,
+     "atk": 82,
+     "def": 127,
+     "spd": 64
+    },
+    "movePool": [
+     "dark_strike",
+     "dark_tech",
+     "dark_break",
+     "dark_util",
+     "dark_field",
+     "dark_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_turtle"
+    ]
+   },
+   "market": -0.9393939393939394,
+   "traits": {
+    "wood": 0.35353535353535354,
+    "fire": 0.6161616161616161,
+    "earth": 0.21212121212121213,
+    "metal": 0.5151515151515151,
+    "water": 0.24242424242424243,
+    "thunder": 0.5757575757575758,
+    "ice": 0.5050505050505051,
+    "wind": 0.1919191919191919,
+    "light": 0.6212121212121212,
+    "dark": 0.797979797979798
+   }
+  },
+  {
+   "species": {
+    "id": "y1AZt42vceCmStjW4zetK3VoNarC1VxJ5iDjpiupump",
+    "symbol": "FARTBOY",
+    "name": "Eagle FARTBOY",
+    "icon": "https://gateway.irys.xyz/Qksj4SsRL_Ru36Nu4UvL-F_c1apJ1_Cb4h5Hm_7_qM4",
+    "elements": [
+     "earth"
+    ],
+    "archetype": "eagle",
+    "base": {
+     "hp": 82,
+     "atk": 114,
+     "def": 80,
+     "spd": 124
+    },
+    "movePool": [
+     "earth_strike",
+     "earth_tech",
+     "earth_break",
+     "earth_util",
+     "earth_field",
+     "earth_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_eagle"
+    ]
+   },
+   "market": 0.6565656565656566,
+   "traits": {
+    "wood": 0.6363636363636364,
+    "fire": 0.696969696969697,
+    "earth": 0.7676767676767676,
+    "metal": 0.5050505050505051,
+    "water": 0.21212121212121213,
+    "thunder": 0.20202020202020202,
+    "ice": 0.5151515151515151,
+    "wind": 0.20202020202020202,
+    "light": 0.21212121212121213,
+    "dark": 0.0707070707070707
+   }
+  },
+  {
+   "species": {
+    "id": "G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG",
+    "symbol": "BIRB",
+    "name": "Koi BIRB",
+    "icon": "https://static.datapi.jup.ag/images/asset-icon/G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG.svg",
+    "elements": [
+     "dark"
+    ],
+    "archetype": "koi",
+    "base": {
+     "hp": 102,
+     "atk": 98,
+     "def": 91,
+     "spd": 109
+    },
+    "movePool": [
+     "dark_strike",
+     "dark_tech",
+     "dark_break",
+     "dark_util",
+     "dark_field",
+     "dark_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_koi"
+    ]
+   },
+   "market": -0.898989898989899,
+   "traits": {
+    "wood": 0.1414141414141414,
+    "fire": 0.6565656565656566,
+    "earth": 0.020202020202020204,
+    "metal": 0.494949494949495,
+    "water": 0.36363636363636365,
+    "thunder": 0.6464646464646465,
+    "ice": 0.3434343434343434,
+    "wind": 0.41414141414141414,
+    "light": 0.1919191919191919,
+    "dark": 0.9797979797979798
+   }
+  },
+  {
+   "species": {
+    "id": "GbbesPbaYh5uiAZSYNXTc7w9jty1rpg3P9L4JeN4LkKc",
+    "symbol": "TRX",
+    "name": "Eagle TRX",
+    "icon": "https://arweave.net/aO9owy2SUH92KGJ2CH3BFowep6XFAoYjjpRyDKObkww",
+    "elements": [
+     "ice",
+     "water"
+    ],
+    "archetype": "eagle",
+    "base": {
+     "hp": 85,
+     "atk": 108,
+     "def": 79,
+     "spd": 128
+    },
+    "movePool": [
+     "ice_strike",
+     "ice_tech",
+     "ice_break",
+     "ice_util",
+     "ice_field",
+     "ice_ult",
+     "water_strike",
+     "water_tech",
+     "water_break",
+     "water_util",
+     "water_field",
+     "water_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_eagle"
+    ]
+   },
+   "market": -0.5555555555555556,
+   "traits": {
+    "wood": 0.2222222222222222,
+    "fire": 0.010101010101010102,
+    "earth": 0.41414141414141414,
+    "metal": 0.48484848484848486,
+    "water": 0.9292929292929293,
+    "thunder": 0.5858585858585859,
+    "ice": 0.9595959595959596,
+    "wind": 0.5757575757575758,
+    "light": 0.03535353535353535,
+    "dark": 0.5454545454545454
+   }
+  },
+  {
+   "species": {
+    "id": "CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta",
+    "symbol": "CRED",
+    "name": "Eagle CRED",
+    "icon": "https://raw.githubusercontent.com/metaDAOproject/programs/refs/heads/develop/scripts/assets/CRED/CRED.png",
+    "elements": [
+     "dark"
+    ],
+    "archetype": "eagle",
+    "base": {
+     "hp": 84,
+     "atk": 112,
+     "def": 76,
+     "spd": 128
+    },
+    "movePool": [
+     "dark_strike",
+     "dark_tech",
+     "dark_break",
+     "dark_util",
+     "dark_field",
+     "dark_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_eagle"
+    ]
+   },
+   "market": 0.05050505050505061,
+   "traits": {
+    "wood": 0.6666666666666666,
+    "fire": 0.3333333333333333,
+    "earth": 0.10101010101010101,
+    "metal": 0.47474747474747475,
+    "water": 0.6161616161616161,
+    "thunder": 0.09090909090909091,
+    "ice": 0.3333333333333333,
+    "wind": 0.25252525252525254,
+    "light": 0.20202020202020202,
+    "dark": 0.8282828282828283
+   }
+  },
+  {
+   "species": {
+    "id": "Dfh5DzRgSvvCFDoYc2ciTkMrbDfRKybA4SoFbPmApump",
+    "symbol": "pippin",
+    "name": "Crane pippin",
+    "icon": "https://ipfs.io/ipfs/QmdcvSSBg7gWD4tvfXv3PuLtAiPyDZ5Z9w4LQVeRJKL3Lz",
+    "elements": [
+     "water"
+    ],
+    "archetype": "crane",
+    "base": {
+     "hp": 100,
+     "atk": 86,
+     "def": 91,
+     "spd": 123
+    },
+    "movePool": [
+     "water_strike",
+     "water_tech",
+     "water_break",
+     "water_util",
+     "water_field",
+     "water_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_crane"
+    ]
+   },
+   "market": 0.29292929292929304,
+   "traits": {
+    "wood": 0.5353535353535354,
+    "fire": 0.5252525252525253,
+    "earth": 0.5353535353535354,
+    "metal": 0.46464646464646464,
+    "water": 0.7373737373737373,
+    "thunder": 0.31313131313131315,
+    "ice": 0.6363636363636364,
+    "wind": 0.1414141414141414,
+    "light": 0.18181818181818182,
+    "dark": 0.5656565656565656
+   }
+  },
+  {
+   "species": {
+    "id": "1zJX5gRnjLgmTpq5sVwkq69mNDQkCemqoasyjaPW6jm",
+    "symbol": "KLED",
+    "name": "Serpent KLED",
+    "icon": "https://ipfs.io/ipfs/bafkreicxgl43yyi3xg3zvi4hxsqmsobwxm7kto7i4qrbk75i2ff7w4jebe",
+    "elements": [
+     "fire"
+    ],
+    "archetype": "serpent",
+    "base": {
+     "hp": 94,
+     "atk": 102,
+     "def": 95,
+     "spd": 109
+    },
+    "movePool": [
+     "fire_strike",
+     "fire_tech",
+     "fire_break",
+     "fire_util",
+     "fire_field",
+     "fire_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_serpent"
+    ]
+   },
+   "market": 0.7171717171717171,
+   "traits": {
+    "wood": 0.6262626262626263,
+    "fire": 0.7777777777777778,
+    "earth": 0.5555555555555556,
+    "metal": 0.45454545454545453,
+    "water": 0.3333333333333333,
+    "thunder": 0.42424242424242425,
+    "ice": 0.42424242424242425,
+    "wind": 0.37373737373737376,
+    "light": 0.494949494949495,
+    "dark": 0.35353535353535354
+   }
+  },
+  {
+   "species": {
+    "id": "Eg2ymQ2aQqjMcibnmTt8erC6Tvk9PVpJZCxvVPJz2agu",
+    "symbol": "PUMPCADE",
+    "name": "Koi PUMPCADE",
+    "icon": "https://ipfs.io/ipfs/bafkreidzq3j3vg6grhoqx2ejfwk6tkordeickhbe5uqlcgfo3suj5d5iny",
+    "elements": [
+     "wood"
+    ],
+    "archetype": "koi",
+    "base": {
+     "hp": 99,
+     "atk": 97,
+     "def": 93,
+     "spd": 111
+    },
+    "movePool": [
+     "wood_strike",
+     "wood_tech",
+     "wood_break",
+     "wood_util",
+     "wood_field",
+     "wood_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_koi"
+    ]
+   },
+   "market": -0.7373737373737373,
+   "traits": {
+    "wood": 0.7777777777777778,
+    "fire": 0.7676767676767676,
+    "earth": 0.37373737373737376,
+    "metal": 0.4444444444444444,
+    "water": 0.2727272727272727,
+    "thunder": 0.26262626262626265,
+    "ice": 0.3939393939393939,
+    "wind": 0.4444444444444444,
+    "light": 0.35353535353535354,
+    "dark": 0.41414141414141414
+   }
+  },
+  {
+   "species": {
+    "id": "DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP",
+    "symbol": "SI",
+    "name": "Eagle SI",
+    "icon": "https://axiomtrading.sfo3.cdn.digitaloceanspaces.com/7ovByu4CKE2ogdbYTRx8o9z1XarkNMA3hXyxThWamoon.webp",
+    "elements": [
+     "fire",
+     "earth"
+    ],
+    "archetype": "eagle",
+    "base": {
+     "hp": 80,
+     "atk": 115,
+     "def": 79,
+     "spd": 126
+    },
+    "movePool": [
+     "fire_strike",
+     "fire_tech",
+     "fire_break",
+     "fire_util",
+     "fire_field",
+     "fire_ult",
+     "earth_strike",
+     "earth_tech",
+     "earth_break",
+     "earth_util",
+     "earth_field",
+     "earth_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_eagle"
+    ]
+   },
+   "market": 0.9191919191919191,
+   "traits": {
+    "wood": 0.8383838383838383,
+    "fire": 0.9696969696969697,
+    "earth": 0.9292929292929293,
+    "metal": 0.43434343434343436,
+    "water": 0.6363636363636364,
+    "thunder": 0.7878787878787878,
+    "ice": 0.04040404040404041,
+    "wind": 0.6161616161616161,
+    "light": 0.8686868686868687,
+    "dark": 0.04040404040404041
+   }
+  },
+  {
+   "species": {
+    "id": "3ZLekZYq2qkZiSpnSvabjit34tUkjSwD1JFuW9as9wBG",
+    "symbol": "wNEAR",
+    "name": "Serpent wNEAR",
+    "icon": "https://bafkreiekxdv4uxm7ctijvj7wql6bto3cokws6xvfdbg7ylrvt2vtimnqri.ipfs.w3s.link",
+    "elements": [
+     "water",
+     "thunder"
+    ],
+    "archetype": "serpent",
+    "base": {
+     "hp": 94,
+     "atk": 99,
+     "def": 97,
+     "spd": 110
+    },
+    "movePool": [
+     "water_strike",
+     "water_tech",
+     "water_break",
+     "water_util",
+     "water_field",
+     "water_ult",
+     "thunder_strike",
+     "thunder_tech",
+     "thunder_break",
+     "thunder_util",
+     "thunder_field",
+     "thunder_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_serpent"
+    ]
+   },
+   "market": 0.33333333333333326,
+   "traits": {
+    "wood": 0.20202020202020202,
+    "fire": 0.46464646464646464,
+    "earth": 0.6666666666666666,
+    "metal": 0.42424242424242425,
+    "water": 0.9090909090909091,
+    "thunder": 0.898989898989899,
+    "ice": 0.6464646464646465,
+    "wind": 0.8080808080808081,
+    "light": 0.7575757575757576,
+    "dark": 0.30303030303030304
+   }
+  },
+  {
+   "species": {
+    "id": "3vgopg7xm3EWkXfxmWPUpcf7g939hecfqg18sLuXDzVt",
+    "symbol": "HAROLD",
+    "name": "Deer HAROLD",
+    "icon": "https://gateway.pinata.cloud/ipfs/QmckbMgM3EAGxSKHnpFbUAc4cgfrnGwXic1ixWWxCR9abD",
+    "elements": [
+     "dark",
+     "fire"
+    ],
+    "archetype": "deer",
+    "base": {
+     "hp": 104,
+     "atk": 90,
+     "def": 95,
+     "spd": 111
+    },
+    "movePool": [
+     "dark_strike",
+     "dark_tech",
+     "dark_break",
+     "dark_util",
+     "dark_field",
+     "dark_ult",
+     "fire_strike",
+     "fire_tech",
+     "fire_break",
+     "fire_util",
+     "fire_field",
+     "fire_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_deer"
+    ]
+   },
+   "market": 0.8585858585858586,
+   "traits": {
+    "wood": 0.6868686868686869,
+    "fire": 0.9292929292929293,
+    "earth": 0.050505050505050504,
+    "metal": 0.41414141414141414,
+    "water": 0.35353535353535354,
+    "thunder": 0.5353535353535354,
+    "ice": 0.35353535353535354,
+    "wind": 0.3838383838383838,
+    "light": 0.03535353535353535,
+    "dark": 0.9292929292929293
+   }
+  },
+  {
+   "species": {
+    "id": "XtogpWjiAgvkemc5gr1auxkh77w3vKgSQN1nxJeJfHt",
+    "symbol": "",
+    "name": "Koi ",
+    "icon": "https://gateway.pinata.cloud/ipfs/QmPrx5JbvWAP1QFuYKzWEdeAK71caVmDQgaxZT8wLaykpJ",
+    "elements": [
+     "wood",
+     "fire"
+    ],
+    "archetype": "koi",
+    "base": {
+     "hp": 96,
+     "atk": 97,
+     "def": 94,
+     "spd": 112
+    },
+    "movePool": [
+     "wood_strike",
+     "wood_tech",
+     "wood_break",
+     "wood_util",
+     "wood_field",
+     "wood_ult",
+     "fire_strike",
+     "fire_tech",
+     "fire_break",
+     "fire_util",
+     "fire_field",
+     "fire_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_koi"
+    ]
+   },
+   "market": -0.7575757575757576,
+   "traits": {
+    "wood": 0.9292929292929293,
+    "fire": 0.898989898989899,
+    "earth": 0.6565656565656566,
+    "metal": 0.40404040404040403,
+    "water": 0.12121212121212122,
+    "thunder": 0.494949494949495,
+    "ice": 0.030303030303030304,
+    "wind": 0.8383838383838383,
+    "light": 0.1111111111111111,
+    "dark": 0.030303030303030304
+   }
+  },
+  {
+   "species": {
+    "id": "5z3EqYQo9HiCEs3R84RCDMu2n7anpDMxRhdK8PSWmrRC",
+    "symbol": "PONKE",
+    "name": "Eagle PONKE",
+    "icon": "https://gateway.irys.xyz/YBMDVBvnfgO1gXCSmmc8p0RQhc69WWe8_kOkoT8w7nE",
+    "elements": [
+     "ice"
+    ],
+    "archetype": "eagle",
+    "base": {
+     "hp": 83,
+     "atk": 110,
+     "def": 81,
+     "spd": 125
+    },
+    "movePool": [
+     "ice_strike",
+     "ice_tech",
+     "ice_break",
+     "ice_util",
+     "ice_field",
+     "ice_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_eagle"
+    ]
+   },
+   "market": -0.6767676767676767,
+   "traits": {
+    "wood": 0.5454545454545454,
+    "fire": 0.26262626262626265,
+    "earth": 0.7171717171717171,
+    "metal": 0.3939393939393939,
+    "water": 0.5555555555555556,
+    "thunder": 0.1111111111111111,
+    "ice": 0.8484848484848485,
+    "wind": 0.050505050505050504,
+    "light": 0.25252525252525254,
+    "dark": 0.494949494949495
+   }
+  },
+  {
+   "species": {
+    "id": "nxPqZ4F7ux8Vph5NFu25rEP6Kx9Gr1U6Fmj36Rjpump",
+    "symbol": "Dacity",
+    "name": "Eagle Dacity",
+    "icon": "https://axiomtrading-v2.axiom-cdn.io/Gr8tMCGZFksM9ntigms2xjdSyMbSmmvDPbLNDcZQpump.webp",
+    "elements": [
+     "fire"
+    ],
+    "archetype": "eagle",
+    "base": {
+     "hp": 81,
+     "atk": 115,
+     "def": 79,
+     "spd": 124
+    },
+    "movePool": [
+     "fire_strike",
+     "fire_tech",
+     "fire_break",
+     "fire_util",
+     "fire_field",
+     "fire_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_eagle"
+    ]
+   },
+   "market": -0.8787878787878788,
+   "traits": {
+    "wood": 0.10101010101010101,
+    "fire": 0.8282828282828283,
+    "earth": 0.7272727272727273,
+    "metal": 0.3838383838383838,
+    "water": 0.696969696969697,
+    "thunder": 0.7171717171717171,
+    "ice": 0.06060606060606061,
+    "wind": 0.7474747474747475,
+    "light": 0.5757575757575758,
+    "dark": 0.25252525252525254
+   }
+  },
+  {
+   "species": {
+    "id": "CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump",
+    "symbol": "Kimchi",
+    "name": "Beetle Kimchi",
+    "icon": "https://axiomtrading-v2.axiom-cdn.io/Am8iBffqgaedfdK5XhtorbcRrKzwH9nyL3ySikQfpump.webp",
+    "elements": [
+     "dark"
+    ],
+    "archetype": "beetle",
+    "base": {
+     "hp": 100,
+     "atk": 113,
+     "def": 106,
+     "spd": 80
+    },
+    "movePool": [
+     "dark_strike",
+     "dark_tech",
+     "dark_break",
+     "dark_util",
+     "dark_field",
+     "dark_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_beetle"
+    ]
+   },
+   "market": -0.9191919191919192,
+   "traits": {
+    "wood": 0,
+    "fire": 0.5454545454545454,
+    "earth": 0.06060606060606061,
+    "metal": 0.37373737373737376,
+    "water": 0.5656565656565656,
+    "thunder": 0.6262626262626263,
+    "ice": 0.08080808080808081,
+    "wind": 0.7575757575757576,
+    "light": 0.40404040404040403,
+    "dark": 0.9393939393939394
+   }
+  },
+  {
+   "species": {
+    "id": "69LjZUUzxj3Cb3Fxeo1X4QpYEQTboApkhXTysPpbpump",
+    "symbol": "CODEC",
+    "name": "Tiger CODEC",
+    "icon": "https://ipfs.io/ipfs/QmXibCaGQdyqPrec5TUhv47awcY7pk5v5bBqe4Ez7QNeES",
+    "elements": [
+     "fire"
+    ],
+    "archetype": "tiger",
+    "base": {
+     "hp": 88,
+     "atk": 129,
+     "def": 82,
+     "spd": 101
+    },
+    "movePool": [
+     "fire_strike",
+     "fire_tech",
+     "fire_break",
+     "fire_util",
+     "fire_field",
+     "fire_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_tiger"
+    ]
+   },
+   "market": 0.797979797979798,
+   "traits": {
+    "wood": 0.7575757575757576,
+    "fire": 0.8686868686868687,
+    "earth": 0.29292929292929293,
+    "metal": 0.36363636363636365,
+    "water": 0.40404040404040403,
+    "thunder": 0.5050505050505051,
+    "ice": 0.36363636363636365,
+    "wind": 0.5252525252525253,
+    "light": 0.3333333333333333,
+    "dark": 0.6363636363636364
+   }
+  },
+  {
+   "species": {
+    "id": "SoLo9oxzLDpcq1dpqAgMwgce5WqkRDtNXK7EPnbmeta",
+    "symbol": "SOLO",
+    "name": "Eagle SOLO",
+    "icon": "https://solomonlabs.org/assets/solo.png",
+    "elements": [
+     "water",
+     "dark"
+    ],
+    "archetype": "eagle",
+    "base": {
+     "hp": 83,
+     "atk": 113,
+     "def": 76,
+     "spd": 128
+    },
+    "movePool": [
+     "water_strike",
+     "water_tech",
+     "water_break",
+     "water_util",
+     "water_field",
+     "water_ult",
+     "dark_strike",
+     "dark_tech",
+     "dark_break",
+     "dark_util",
+     "dark_field",
+     "dark_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_eagle"
+    ]
+   },
+   "market": -0.2727272727272727,
+   "traits": {
+    "wood": 0.24242424242424243,
+    "fire": 0.42424242424242425,
+    "earth": 0.09090909090909091,
+    "metal": 0.35353535353535354,
+    "water": 0.898989898989899,
+    "thunder": 0.35353535353535354,
+    "ice": 0.5555555555555556,
+    "wind": 0.5555555555555556,
+    "light": 0.03535353535353535,
+    "dark": 0.8585858585858586
+   }
+  },
+  {
+   "species": {
+    "id": "Hg5Ja55T5wESq4vyFoiVCMeHXtGyVA69X2UHq8hgpump",
+    "symbol": "baton",
+    "name": "Toad baton",
+    "icon": "https://axiomtrading.sfo3.cdn.digitaloceanspaces.com/41UrTGwAokUi5y9qXvHtG82fYsHgCnQE7oFtLhYRwYMP.webp",
+    "elements": [
+     "fire"
+    ],
+    "archetype": "toad",
+    "base": {
+     "hp": 111,
+     "atk": 93,
+     "def": 107,
+     "spd": 90
+    },
+    "movePool": [
+     "fire_strike",
+     "fire_tech",
+     "fire_break",
+     "fire_util",
+     "fire_field",
+     "fire_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_toad"
+    ]
+   },
+   "market": 0.8383838383838385,
+   "traits": {
+    "wood": 0.7878787878787878,
+    "fire": 0.9090909090909091,
+    "earth": 0.797979797979798,
+    "metal": 0.3434343434343434,
+    "water": 0.7676767676767676,
+    "thunder": 0.6666666666666666,
+    "ice": 0.1414141414141414,
+    "wind": 0.5959595959595959,
+    "light": 0.5454545454545454,
+    "dark": 0.1717171717171717
+   }
+  },
+  {
+   "species": {
+    "id": "74SBV4zDXxTRgv1pEMoECskKBkZHc2yGPnc7GYVepump",
+    "symbol": "swarms",
+    "name": "Dragon swarms",
+    "icon": "https://ipfs.io/ipfs/QmYhYx1r94b8apSJpRjUujCE5xXhzLXzXaR3ZmdGfUkvGb",
+    "elements": [
+     "ice"
+    ],
+    "archetype": "dragon",
+    "base": {
+     "hp": 99,
+     "atk": 109,
+     "def": 103,
+     "spd": 88
+    },
+    "movePool": [
+     "ice_strike",
+     "ice_tech",
+     "ice_break",
+     "ice_util",
+     "ice_field",
+     "ice_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_dragon"
+    ]
+   },
+   "market": 0.19191919191919182,
+   "traits": {
+    "wood": 0.47474747474747475,
+    "fire": 0.35353535353535354,
+    "earth": 0.6767676767676768,
+    "metal": 0.3333333333333333,
+    "water": 0.7171717171717171,
+    "thunder": 0.3333333333333333,
+    "ice": 0.7373737373737373,
+    "wind": 0.0707070707070707,
+    "light": 0.03535353535353535,
+    "dark": 0.3838383838383838
+   }
+  },
+  {
+   "species": {
+    "id": "MukLDtJ8Cx9DxLbeyLRSWPSposTMWuwHANbuaudpump",
+    "symbol": "OTC",
+    "name": "Tiger OTC",
+    "icon": "https://desperate-moccasin-minnow.myfilebase.com/ipfs/QmP1qukvUAheQpqCccr4qsrWrytkJiGCxzgYMcaAWGGGCw",
+    "elements": [
+     "fire"
+    ],
+    "archetype": "tiger",
+    "base": {
+     "hp": 88,
+     "atk": 127,
+     "def": 85,
+     "spd": 101
+    },
+    "movePool": [
+     "fire_strike",
+     "fire_tech",
+     "fire_break",
+     "fire_util",
+     "fire_field",
+     "fire_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_tiger"
+    ]
+   },
+   "market": 0.39393939393939403,
+   "traits": {
+    "wood": 0.5555555555555556,
+    "fire": 0.6767676767676768,
+    "earth": 0.494949494949495,
+    "metal": 0.32323232323232326,
+    "water": 0.6565656565656566,
+    "thunder": 0.6767676767676768,
+    "ice": 0.24242424242424243,
+    "wind": 0.6060606060606061,
+    "light": 0.6666666666666666,
+    "dark": 0.48484848484848486
+   }
+  },
+  {
+   "species": {
+    "id": "BCdwQBAn8dYB5YjTsoB6TdHAWokxv28k2oZUodERpump",
+    "symbol": "MANIFEST",
+    "name": "Deer MANIFEST",
+    "icon": "https://www.manifesting.meme/logo.png",
+    "elements": [
+     "earth"
+    ],
+    "archetype": "deer",
+    "base": {
+     "hp": 102,
+     "atk": 86,
+     "def": 103,
+     "spd": 109
+    },
+    "movePool": [
+     "earth_strike",
+     "earth_tech",
+     "earth_break",
+     "earth_util",
+     "earth_field",
+     "earth_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_deer"
+    ]
+   },
+   "market": -0.7171717171717171,
+   "traits": {
+    "wood": 0.6060606060606061,
+    "fire": 0.7272727272727273,
+    "earth": 0.8585858585858586,
+    "metal": 0.31313131313131315,
+    "water": 0.42424242424242425,
+    "thunder": 0.6565656565656566,
+    "ice": 0.29292929292929293,
+    "wind": 0.42424242424242425,
+    "light": 0.26262626262626265,
+    "dark": 0.16161616161616163
+   }
+  },
+  {
+   "species": {
+    "id": "8RVBk8vxLiUHueLUW1f4izFVqN3nWippLhkohKg6EGkS",
+    "symbol": "KNOTS",
+    "name": "Beetle KNOTS",
+    "icon": "https://gateway.irys.xyz/3KNgu99JvZ961wXUxcZ8LXDXjaWK4651Wo9oUZSA5U4L",
+    "elements": [
+     "fire"
+    ],
+    "archetype": "beetle",
+    "base": {
+     "hp": 96,
+     "atk": 114,
+     "def": 110,
+     "spd": 80
+    },
+    "movePool": [
+     "fire_strike",
+     "fire_tech",
+     "fire_break",
+     "fire_util",
+     "fire_field",
+     "fire_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_beetle"
+    ]
+   },
+   "market": 0.8787878787878789,
+   "traits": {
+    "wood": 0.7373737373737373,
+    "fire": 0.9494949494949495,
+    "earth": 0.6262626262626263,
+    "metal": 0.30303030303030304,
+    "water": 0.5050505050505051,
+    "thunder": 0.5454545454545454,
+    "ice": 0.09090909090909091,
+    "wind": 0.46464646464646464,
+    "light": 0.6212121212121212,
+    "dark": 0.31313131313131315
+   }
+  },
+  {
+   "species": {
+    "id": "Cm6fNnMk7NfzStP9CZpsQA2v3jjzbcYGAxdJySmHpump",
+    "symbol": "Buttcoin",
+    "name": "Fox Buttcoin",
+    "icon": "https://ipfs.io/ipfs/bafkreiftg7kl6h2aflu3i6je2vdsdnrtbxiyuxr6n6pk6txpkigbz7cmvq",
+    "elements": [
+     "earth"
+    ],
+    "archetype": "fox",
+    "base": {
+     "hp": 88,
+     "atk": 99,
+     "def": 89,
+     "spd": 124
+    },
+    "movePool": [
+     "earth_strike",
+     "earth_tech",
+     "earth_break",
+     "earth_util",
+     "earth_field",
+     "earth_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_fox"
+    ]
+   },
+   "market": -0.21212121212121215,
+   "traits": {
+    "wood": 0.3434343434343434,
+    "fire": 0.3939393939393939,
+    "earth": 0.8181818181818182,
+    "metal": 0.29292929292929293,
+    "water": 0.6060606060606061,
+    "thunder": 0.5151515151515151,
+    "ice": 0.5252525252525253,
+    "wind": 0.35353535353535354,
+    "light": 0.3434343434343434,
+    "dark": 0.08080808080808081
+   }
+  },
+  {
+   "species": {
+    "id": "2sY7rkMCQyFNcSpHm3fciJf2ptYRg3cYpn4srN6Bpump",
+    "symbol": "IOF",
+    "name": "Deer IOF",
+    "icon": "https://gateway.irys.xyz/TWnGL60xC7xFllUDX9rJUF4ofReLRQZs4DGKOPDLEpY",
+    "elements": [
+     "fire",
+     "wood"
+    ],
+    "archetype": "deer",
+    "base": {
+     "hp": 101,
+     "atk": 88,
+     "def": 100,
+     "spd": 111
+    },
+    "movePool": [
+     "fire_strike",
+     "fire_tech",
+     "fire_break",
+     "fire_util",
+     "fire_field",
+     "fire_ult",
+     "wood_strike",
+     "wood_tech",
+     "wood_break",
+     "wood_util",
+     "wood_field",
+     "wood_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_deer"
+    ]
+   },
+   "market": -0.696969696969697,
+   "traits": {
+    "wood": 0.8484848484848485,
+    "fire": 0.8585858585858586,
+    "earth": 0.5858585858585859,
+    "metal": 0.2828282828282828,
+    "water": 0.23232323232323232,
+    "thunder": 0.4444444444444444,
+    "ice": 0.13131313131313133,
+    "wind": 0.5353535353535354,
+    "light": 0.03535353535353535,
+    "dark": 0.06060606060606061
+   }
+  },
+  {
+   "species": {
+    "id": "4kjruqGHDsSqkMdFfCjV7Vb62HPFhtXyWc2t6JpQzDnz",
+    "symbol": "GTA6",
+    "name": "Beetle GTA6",
+    "icon": "https://gateway.irys.xyz/BrrVpKz9tVFg1sbjmV2fNgMhYKuUPBggTsmBar6T4ino",
+    "elements": [
+     "wood",
+     "fire"
+    ],
+    "archetype": "beetle",
+    "base": {
+     "hp": 95,
+     "atk": 113,
+     "def": 111,
+     "spd": 82
+    },
+    "movePool": [
+     "wood_strike",
+     "wood_tech",
+     "wood_break",
+     "wood_util",
+     "wood_field",
+     "wood_ult",
+     "fire_strike",
+     "fire_tech",
+     "fire_break",
+     "fire_util",
+     "fire_field",
+     "fire_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_beetle"
+    ]
+   },
+   "market": 0.898989898989899,
+   "traits": {
+    "wood": 0.9595959595959596,
+    "fire": 0.9393939393939394,
+    "earth": 0.7777777777777778,
+    "metal": 0.2727272727272727,
+    "water": 0.5353535353535354,
+    "thunder": 0.9191919191919192,
+    "ice": 0.1919191919191919,
+    "wind": 0.9090909090909091,
+    "light": 0.6868686868686869,
+    "dark": 0.2222222222222222
+   }
+  },
+  {
+   "species": {
+    "id": "C5xph2yL6gMdxmuLGxJBkGpmuDFfyi5fqkBNhvL6pump",
+    "symbol": "BTC",
+    "name": "Ape BTC",
+    "icon": "https://axiomtrading-v2.axiom-cdn.io/FQtqFpHSnAUcXrtXpFHL9EpjoF6FAmrXwQpWd1FMpump.webp",
+    "elements": [
+     "water",
+     "wind"
+    ],
+    "archetype": "ape",
+    "base": {
+     "hp": 91,
+     "atk": 109,
+     "def": 86,
+     "spd": 114
+    },
+    "movePool": [
+     "water_strike",
+     "water_tech",
+     "water_break",
+     "water_util",
+     "water_field",
+     "water_ult",
+     "wind_strike",
+     "wind_tech",
+     "wind_break",
+     "wind_util",
+     "wind_field",
+     "wind_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_ape"
+    ]
+   },
+   "market": -0.9797979797979798,
+   "traits": {
+    "wood": 0.898989898989899,
+    "fire": 0.8787878787878788,
+    "earth": 0.16161616161616163,
+    "metal": 0.26262626262626265,
+    "water": 0.9393939393939394,
+    "thunder": 0.8585858585858586,
+    "ice": 0.15151515151515152,
+    "wind": 0.9292929292929293,
+    "light": 0.7171717171717171,
+    "dark": 0.8383838383838383
+   }
+  },
+  {
+   "species": {
+    "id": "J8PSdNP3QewKq2Z1JJJFDMaqF7KcaiJhR7gbr5KZpump",
+    "symbol": "TripleT",
+    "name": "Crane TripleT",
+    "icon": "https://ipfs.io/ipfs/bafkreicawa6mpcpotae2va2b5ru43kssdaxoaiildlovfrhaxh7dd67t4e",
+    "elements": [
+     "earth"
+    ],
+    "archetype": "crane",
+    "base": {
+     "hp": 98,
+     "atk": 86,
+     "def": 94,
+     "spd": 122
+    },
+    "movePool": [
+     "earth_strike",
+     "earth_tech",
+     "earth_break",
+     "earth_util",
+     "earth_field",
+     "earth_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_crane"
+    ]
+   },
+   "market": -0.33333333333333337,
+   "traits": {
+    "wood": 0.1111111111111111,
+    "fire": 0.5353535353535354,
+    "earth": 0.7575757575757576,
+    "metal": 0.25252525252525254,
+    "water": 0.5757575757575758,
+    "thunder": 0.48484848484848486,
+    "ice": 0.43434343434343436,
+    "wind": 0.31313131313131315,
+    "light": 0.36363636363636365,
+    "dark": 0.2727272727272727
+   }
+  },
+  {
+   "species": {
+    "id": "HsprHxBRgiVaQdRf3TnKNuZZtaX9JUSPgMFdAkk6pump",
+    "symbol": "GATO",
+    "name": "Dragon GATO",
+    "icon": "https://plain-apac-prod-public.komododecks.com/202608/31/BELzRKzAfKLBsVfiFIEA/image.png",
+    "elements": [
+     "wind",
+     "wood"
+    ],
+    "archetype": "dragon",
+    "base": {
+     "hp": 96,
+     "atk": 111,
+     "def": 100,
+     "spd": 94
+    },
+    "movePool": [
+     "wind_strike",
+     "wind_tech",
+     "wind_break",
+     "wind_util",
+     "wind_field",
+     "wind_ult",
+     "wood_strike",
+     "wood_tech",
+     "wood_break",
+     "wood_util",
+     "wood_field",
+     "wood_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_dragon"
+    ]
+   },
+   "market": 0.696969696969697,
+   "traits": {
+    "wood": 0.9191919191919192,
+    "fire": 0.6464646464646465,
+    "earth": 0.5454545454545454,
+    "metal": 0.24242424242424243,
+    "water": 0.29292929292929293,
+    "thunder": 0.7474747474747475,
+    "ice": 0.26262626262626265,
+    "wind": 0.9393939393939394,
+    "light": 0.4444444444444444,
+    "dark": 0.1919191919191919
+   }
+  },
+  {
+   "species": {
+    "id": "CARSsxWPkpQWvfyRBwfGMGvysJBHdHGfE46X5MNgmeta",
+    "symbol": "CARS",
+    "name": "Ape CARS",
+    "icon": "https://raw.githubusercontent.com/metaDAOproject/futarchy/refs/heads/develop/scripts/assets/CARS/CARS.png",
+    "elements": [
+     "dark"
+    ],
+    "archetype": "ape",
+    "base": {
+     "hp": 94,
+     "atk": 110,
+     "def": 87,
+     "spd": 109
+    },
+    "movePool": [
+     "dark_strike",
+     "dark_tech",
+     "dark_break",
+     "dark_util",
+     "dark_field",
+     "dark_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_ape"
+    ]
+   },
+   "market": 0.4545454545454546,
+   "traits": {
+    "wood": 0.0707070707070707,
+    "fire": 0.7373737373737373,
+    "earth": 0.04040404040404041,
+    "metal": 0.23232323232323232,
+    "water": 0.37373737373737376,
+    "thunder": 0.41414141414141414,
+    "ice": 0.2727272727272727,
+    "wind": 0.5050505050505051,
+    "light": 0.03535353535353535,
+    "dark": 0.8888888888888888
+   }
+  },
+  {
+   "species": {
+    "id": "96egraTCizRpzNx4WvMMhPJf7TKS7W5kUHeenmd1XfuN",
+    "symbol": "XFEE",
+    "name": "Eagle XFEE",
+    "icon": "https://gateway.irys.xyz/Cohq3DBWZr4k5AM3tvKyq55MksbGiW3wrm9faDndc5a6",
+    "elements": [
+     "dark"
+    ],
+    "archetype": "eagle",
+    "base": {
+     "hp": 81,
+     "atk": 114,
+     "def": 74,
+     "spd": 131
+    },
+    "movePool": [
+     "dark_strike",
+     "dark_tech",
+     "dark_break",
+     "dark_util",
+     "dark_field",
+     "dark_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_eagle"
+    ]
+   },
+   "market": -0.07070707070707072,
+   "traits": {
+    "wood": 0.8080808080808081,
+    "fire": 0.5151515151515151,
+    "earth": 0,
+    "metal": 0.2222222222222222,
+    "water": 0.5454545454545454,
+    "thunder": 0.6161616161616161,
+    "ice": 0.37373737373737376,
+    "wind": 0.494949494949495,
+    "light": 0.15151515151515152,
+    "dark": 1
+   }
+  },
+  {
+   "species": {
+    "id": "SATqS9DYpLQsM2z51P4QCoqJRHa5wboV4qjJerJRUSH",
+    "symbol": "RUSH",
+    "name": "Dragon RUSH",
+    "icon": "https://static.satrush.io/rush.png",
+    "elements": [
+     "wind",
+     "wood"
+    ],
+    "archetype": "dragon",
+    "base": {
+     "hp": 96,
+     "atk": 113,
+     "def": 96,
+     "spd": 95
+    },
+    "movePool": [
+     "wind_strike",
+     "wind_tech",
+     "wind_break",
+     "wind_util",
+     "wind_field",
+     "wind_ult",
+     "wood_strike",
+     "wood_tech",
+     "wood_break",
+     "wood_util",
+     "wood_field",
+     "wood_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_dragon"
+    ]
+   },
+   "market": 0.8181818181818181,
+   "traits": {
+    "wood": 0.9494949494949495,
+    "fire": 0.7474747474747475,
+    "earth": 0.1414141414141414,
+    "metal": 0.21212121212121213,
+    "water": 0.9191919191919192,
+    "thunder": 0.8787878787878788,
+    "ice": 0.21212121212121213,
+    "wind": 0.9696969696969697,
+    "light": 0.46464646464646464,
+    "dark": 0.8181818181818182
+   }
+  },
+  {
+   "species": {
+    "id": "BZFYNPeQAEW3HWQ4DNsTVahC1n4ZjTgn6jB2nnBbB96W",
+    "symbol": "SAPLING",
+    "name": "Serpent SAPLING",
+    "icon": "https://gateway.pinata.cloud/ipfs/bafkreiabgef5lumlqu57ndpkneexqhbfe6ikvnv6yqg6cdtz44os6e4mim",
+    "elements": [
+     "fire",
+     "wood"
+    ],
+    "archetype": "serpent",
+    "base": {
+     "hp": 90,
+     "atk": 104,
+     "def": 92,
+     "spd": 114
+    },
+    "movePool": [
+     "fire_strike",
+     "fire_tech",
+     "fire_break",
+     "fire_util",
+     "fire_field",
+     "fire_ult",
+     "wood_strike",
+     "wood_tech",
+     "wood_break",
+     "wood_util",
+     "wood_field",
+     "wood_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_serpent"
+    ]
+   },
+   "market": 1,
+   "traits": {
+    "wood": 0.9696969696969697,
+    "fire": 1,
+    "earth": 0.3838383838383838,
+    "metal": 0.20202020202020202,
+    "water": 0.7575757575757576,
+    "thunder": 0.8686868686868687,
+    "ice": 0.010101010101010102,
+    "wind": 0.9494949494949495,
+    "light": 0.6767676767676768,
+    "dark": 0.40404040404040403
+   }
+  },
+  {
+   "species": {
+    "id": "CSRRgTwf9o5KLgguS2M16aEAhV5PUUzfshrAAQ8opump",
+    "symbol": "RIO",
+    "name": "Tortoise RIO",
+    "icon": "https://ipfs.io/ipfs/QmT9JJT3ygAPERZuWfUrMkb94xAYhzH2oYVEzrRpq1DyN5",
+    "elements": [
+     "wood",
+     "wind"
+    ],
+    "archetype": "turtle",
+    "base": {
+     "hp": 120,
+     "atk": 84,
+     "def": 126,
+     "spd": 69
+    },
+    "movePool": [
+     "wood_strike",
+     "wood_tech",
+     "wood_break",
+     "wood_util",
+     "wood_field",
+     "wood_ult",
+     "wind_strike",
+     "wind_tech",
+     "wind_break",
+     "wind_util",
+     "wind_field",
+     "wind_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_turtle"
+    ]
+   },
+   "market": 0.9797979797979799,
+   "traits": {
+    "wood": 1,
+    "fire": 0.9595959595959596,
+    "earth": 0.25252525252525254,
+    "metal": 0.1919191919191919,
+    "water": 0.6262626262626263,
+    "thunder": 0.9090909090909091,
+    "ice": 0.10101010101010101,
+    "wind": 0.9797979797979798,
+    "light": 0.5151515151515151,
+    "dark": 0.6666666666666666
+   }
+  },
+  {
+   "species": {
+    "id": "taoC6xyv2v8tDLcev4uaGUgV4vdQsWJrGft2kcBRrBY",
+    "symbol": "TAO",
+    "name": "Deer TAO",
+    "icon": "https://uploader.irys.xyz/7SFpGUjuHFbfs5XGevkyN4n9inFuVbSGJAgwqMtKtSbc",
+    "elements": [
+     "thunder"
+    ],
+    "archetype": "deer",
+    "base": {
+     "hp": 102,
+     "atk": 83,
+     "def": 100,
+     "spd": 114
+    },
+    "movePool": [
+     "thunder_strike",
+     "thunder_tech",
+     "thunder_break",
+     "thunder_util",
+     "thunder_field",
+     "thunder_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_deer"
+    ]
+   },
+   "market": 0.09090909090909083,
+   "traits": {
+    "wood": 0.7676767676767676,
+    "fire": 0.2828282828282828,
+    "earth": 0.47474747474747475,
+    "metal": 0.18181818181818182,
+    "water": 0.797979797979798,
+    "thunder": 0.8080808080808081,
+    "ice": 0.47474747474747475,
+    "wind": 0.7676767676767676,
+    "light": 0.45454545454545453,
+    "dark": 0.37373737373737376
+   }
+  },
+  {
+   "species": {
+    "id": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+    "symbol": "CLAUDIA",
+    "name": "Tortoise CLAUDIA",
+    "icon": "https://axiomtrading-v2.axiom-cdn.io/BoUkJMzJqhGjGq84D79NhmkWgvcyzmS7A8vjEkMdBAGS.webp",
+    "elements": [
+     "fire"
+    ],
+    "archetype": "turtle",
+    "base": {
+     "hp": 120,
+     "atk": 83,
+     "def": 133,
+     "spd": 64
+    },
+    "movePool": [
+     "fire_strike",
+     "fire_tech",
+     "fire_break",
+     "fire_util",
+     "fire_field",
+     "fire_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_turtle"
+    ]
+   },
+   "market": -0.8585858585858586,
+   "traits": {
+    "wood": 0.020202020202020204,
+    "fire": 0.7878787878787878,
+    "earth": 0.6464646464646465,
+    "metal": 0.1717171717171717,
+    "water": 0.7272727272727273,
+    "thunder": 0.7676767676767676,
+    "ice": 0.1111111111111111,
+    "wind": 0.7777777777777778,
+    "light": 0.43434343434343436,
+    "dark": 0.12121212121212122
+   }
+  },
+  {
+   "species": {
+    "id": "98kfF7rmsg1QDUEoCqNE7g7M1FdrTt92TEp2CLzypump",
+    "symbol": "PAID",
+    "name": "Toad PAID",
+    "icon": "https://desperate-moccasin-minnow.myfilebase.com/ipfs/QmfUMmXdXkJ4oyV2NGbgiKkh7qhnhmUZ1toN2kQKD4UDxM",
+    "elements": [
+     "earth"
+    ],
+    "archetype": "toad",
+    "base": {
+     "hp": 110,
+     "atk": 93,
+     "def": 110,
+     "spd": 87
+    },
+    "movePool": [
+     "earth_strike",
+     "earth_tech",
+     "earth_break",
+     "earth_util",
+     "earth_field",
+     "earth_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_toad"
+    ]
+   },
+   "market": 0.3737373737373737,
+   "traits": {
+    "wood": 0.12121212121212122,
+    "fire": 0.7575757575757576,
+    "earth": 0.8787878787878788,
+    "metal": 0.16161616161616163,
+    "water": 0.6868686868686869,
+    "thunder": 0.696969696969697,
+    "ice": 0.20202020202020202,
+    "wind": 0.3333333333333333,
+    "light": 0.41414141414141414,
+    "dark": 0.1414141414141414
+   }
+  },
+  {
+   "species": {
+    "id": "EicWvteVi2fWepEzS3FYWsnuPoP6caZfjnKqNvydLjCH",
+    "symbol": "LIT",
+    "name": "Tiger LIT",
+    "icon": "https://arweave.net/tShwtnzLqUjqtZc-Ysok67ppQcOUIHhX3PgEYlO02mE",
+    "elements": [
+     "thunder"
+    ],
+    "archetype": "tiger",
+    "base": {
+     "hp": 89,
+     "atk": 124,
+     "def": 86,
+     "spd": 101
+    },
+    "movePool": [
+     "thunder_strike",
+     "thunder_tech",
+     "thunder_break",
+     "thunder_util",
+     "thunder_field",
+     "thunder_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_tiger"
+    ]
+   },
+   "market": -0.31313131313131315,
+   "traits": {
+    "wood": 0.32323232323232326,
+    "fire": 0.2222222222222222,
+    "earth": 0.40404040404040403,
+    "metal": 0.15151515151515152,
+    "water": 0.5252525252525253,
+    "thunder": 0.6363636363636364,
+    "ice": 0.6060606060606061,
+    "wind": 0.43434343434343436,
+    "light": 0.31313131313131315,
+    "dark": 0.5353535353535354
+   }
+  },
+  {
+   "species": {
+    "id": "33jENUQnjoitkMFpvNJcSHyLAHFWJuHwT6E3E8CNpump",
+    "symbol": "DOPE",
+    "name": "Koi DOPE",
+    "icon": "https://axiomtrading-v2.axiom-cdn.io/E1Ay5MFuK4ADYgQDp3QmR1Q45UW3HQyfwQHeVotNmDMv.webp",
+    "elements": [
+     "water",
+     "wind"
+    ],
+    "archetype": "koi",
+    "base": {
+     "hp": 96,
+     "atk": 98,
+     "def": 96,
+     "spd": 110
+    },
+    "movePool": [
+     "water_strike",
+     "water_tech",
+     "water_break",
+     "water_util",
+     "water_field",
+     "water_ult",
+     "wind_strike",
+     "wind_tech",
+     "wind_break",
+     "wind_util",
+     "wind_field",
+     "wind_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_koi"
+    ]
+   },
+   "market": -0.8181818181818181,
+   "traits": {
+    "wood": 0.04040404040404041,
+    "fire": 0.6666666666666666,
+    "earth": 0.5151515151515151,
+    "metal": 0.1414141414141414,
+    "water": 0.8383838383838383,
+    "thunder": 0.797979797979798,
+    "ice": 0.12121212121212122,
+    "wind": 0.8181818181818182,
+    "light": 0.5252525252525253,
+    "dark": 0.29292929292929293
+   }
+  },
+  {
+   "species": {
+    "id": "H74CYmXgMkYHYuSRsZt6RJb4NYp2u72Vw8BS5huApump",
+    "symbol": "LMAO!",
+    "name": "Crane LMAO!",
+    "icon": "https://ipfs.io/ipfs/bafkreic2k6vq5rorto4kll3gtpux6yfllmioipbrt3uebwaovghmjajr5m",
+    "elements": [
+     "wind",
+     "thunder"
+    ],
+    "archetype": "crane",
+    "base": {
+     "hp": 95,
+     "atk": 87,
+     "def": 89,
+     "spd": 130
+    },
+    "movePool": [
+     "wind_strike",
+     "wind_tech",
+     "wind_break",
+     "wind_util",
+     "wind_field",
+     "wind_ult",
+     "thunder_strike",
+     "thunder_tech",
+     "thunder_break",
+     "thunder_util",
+     "thunder_field",
+     "thunder_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_crane"
+    ]
+   },
+   "market": -0.9595959595959596,
+   "traits": {
+    "wood": 0.8888888888888888,
+    "fire": 0.8181818181818182,
+    "earth": 0.46464646464646464,
+    "metal": 0.13131313131313133,
+    "water": 0.8484848484848485,
+    "thunder": 0.8888888888888888,
+    "ice": 0.32323232323232326,
+    "wind": 0.9191919191919192,
+    "light": 0.696969696969697,
+    "dark": 0.45454545454545453
+   }
+  },
+  {
+   "species": {
+    "id": "8nnaeWCw8mUypcGAgbmSuzAT85uWx4UN12adDrMhXrGF",
+    "symbol": "HOTBOT",
+    "name": "Tiger HOTBOT",
+    "icon": "https://pbs.twimg.com/profile_images/2100951249441202177/y8YRZ6JX_400x400.jpg",
+    "elements": [
+     "fire",
+     "wind"
+    ],
+    "archetype": "tiger",
+    "base": {
+     "hp": 86,
+     "atk": 131,
+     "def": 84,
+     "spd": 99
+    },
+    "movePool": [
+     "fire_strike",
+     "fire_tech",
+     "fire_break",
+     "fire_util",
+     "fire_field",
+     "fire_ult",
+     "wind_strike",
+     "wind_tech",
+     "wind_break",
+     "wind_util",
+     "wind_field",
+     "wind_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_tiger"
+    ]
+   },
+   "market": -1,
+   "traits": {
+    "wood": 0.08080808080808081,
+    "fire": 0.9191919191919192,
+    "earth": 0.4444444444444444,
+    "metal": 0.12121212121212122,
+    "water": 0.7878787878787878,
+    "thunder": 0.8383838383838383,
+    "ice": 0.0707070707070707,
+    "wind": 0.8585858585858586,
+    "light": 0.42424242424242425,
+    "dark": 0.32323232323232326
+   }
+  },
+  {
+   "species": {
+    "id": "6UpQcMAb5xMzxc7ZfPaVMgx3KqsvKZdT5U718BzD5We2",
+    "symbol": "wXRP",
+    "name": "Eagle wXRP",
+    "icon": "https://cdn.prod.website-files.com/61a0a50381fdccb6c37927e5/692521b55b7c02a5da964dc3_wXRP-token-logo.svg",
+    "elements": [
+     "thunder",
+     "water"
+    ],
+    "archetype": "eagle",
+    "base": {
+     "hp": 79,
+     "atk": 109,
+     "def": 79,
+     "spd": 133
+    },
+    "movePool": [
+     "thunder_strike",
+     "thunder_tech",
+     "thunder_break",
+     "thunder_util",
+     "thunder_field",
+     "thunder_ult",
+     "water_strike",
+     "water_tech",
+     "water_break",
+     "water_util",
+     "water_field",
+     "water_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_eagle"
+    ]
+   },
+   "market": 0.41414141414141414,
+   "traits": {
+    "wood": 0.9090909090909091,
+    "fire": 0.24242424242424243,
+    "earth": 0.5656565656565656,
+    "metal": 0.1111111111111111,
+    "water": 0.9696969696969697,
+    "thunder": 0.9696969696969697,
+    "ice": 0.5656565656565656,
+    "wind": 0.898989898989899,
+    "light": 0.7272727272727273,
+    "dark": 0.42424242424242425
+   }
+  },
+  {
+   "species": {
+    "id": "WXMRyRZhsa19ety5erZhHg4N3xj3EVN92u94422teJp",
+    "symbol": "XMR",
+    "name": "Beetle XMR",
+    "icon": "https://wxmr.io/xmr.png",
+    "elements": [
+     "water",
+     "thunder"
+    ],
+    "archetype": "beetle",
+    "base": {
+     "hp": 97,
+     "atk": 105,
+     "def": 117,
+     "spd": 81
+    },
+    "movePool": [
+     "water_strike",
+     "water_tech",
+     "water_break",
+     "water_util",
+     "water_field",
+     "water_ult",
+     "thunder_strike",
+     "thunder_tech",
+     "thunder_break",
+     "thunder_util",
+     "thunder_field",
+     "thunder_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_beetle"
+    ]
+   },
+   "market": -0.595959595959596,
+   "traits": {
+    "wood": 0.1717171717171717,
+    "fire": 0,
+    "earth": 0.8686868686868687,
+    "metal": 0.10101010101010101,
+    "water": 1,
+    "thunder": 0.9595959595959596,
+    "ice": 0.8282828282828283,
+    "wind": 0.7171717171717171,
+    "light": 0.7373737373737373,
+    "dark": 0.24242424242424243
+   }
+  },
+  {
+   "species": {
+    "id": "5tCju6YNxHq5zrA6tGndr6F7TK42mpUFmeE31cSFpump",
+    "symbol": "swordcat",
+    "name": "Toad swordcat",
+    "icon": "https://pump.mypinata.cloud/ipfs/bafkreie3hkfzcthamfsfvhvoxerizyn45w2tik6nhdz225hxmrogi3h5ui",
+    "elements": [
+     "water"
+    ],
+    "archetype": "toad",
+    "base": {
+     "hp": 111,
+     "atk": 93,
+     "def": 106,
+     "spd": 90
+    },
+    "movePool": [
+     "water_strike",
+     "water_tech",
+     "water_break",
+     "water_util",
+     "water_field",
+     "water_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_toad"
+    ]
+   },
+   "market": -0.5757575757575757,
+   "traits": {
+    "wood": 0.010101010101010102,
+    "fire": 0.6868686868686869,
+    "earth": 0.48484848484848486,
+    "metal": 0.09090909090909091,
+    "water": 0.8080808080808081,
+    "thunder": 0.7373737373737373,
+    "ice": 0.18181818181818182,
+    "wind": 0.7070707070707071,
+    "light": 0.47474747474747475,
+    "dark": 0.3434343434343434
+   }
+  },
+  {
+   "species": {
+    "id": "AhBidGAgv6QbKSWfrSCegGrzFLcBx4E5FNYTKHNQQj6C",
+    "symbol": "LAUNCH",
+    "name": "Eagle LAUNCH",
+    "icon": "https://gateway.pinata.cloud/ipfs/bafybeiakrhg23g63t32btsl3huolq5l6smh36ovywrlw7wmjhlsjhntldm",
+    "elements": [
+     "thunder",
+     "wind"
+    ],
+    "archetype": "eagle",
+    "base": {
+     "hp": 78,
+     "atk": 112,
+     "def": 78,
+     "spd": 132
+    },
+    "movePool": [
+     "thunder_strike",
+     "thunder_tech",
+     "thunder_break",
+     "thunder_util",
+     "thunder_field",
+     "thunder_ult",
+     "wind_strike",
+     "wind_tech",
+     "wind_break",
+     "wind_util",
+     "wind_field",
+     "wind_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_eagle"
+    ]
+   },
+   "market": 0.6767676767676767,
+   "traits": {
+    "wood": 0.9393939393939394,
+    "fire": 0.6363636363636364,
+    "earth": 0.6161616161616161,
+    "metal": 0.08080808080808081,
+    "water": 0.8888888888888888,
+    "thunder": 1,
+    "ice": 0.020202020202020204,
+    "wind": 1,
+    "light": 0.6212121212121212,
+    "dark": 0.13131313131313133
+   }
+  },
+  {
+   "species": {
+    "id": "1NJMqVM4PadjuzYmeB7zV7q7DV8oB3ExaQCd9x6KsLz",
+    "symbol": "INJ",
+    "name": "Serpent INJ",
+    "icon": "https://turbo-gateway.com/rmtLlMruXZfggPXQmlfyMhI4uvPJEx-HBLkeRs0dIjo",
+    "elements": [
+     "water",
+     "thunder"
+    ],
+    "archetype": "serpent",
+    "base": {
+     "hp": 93,
+     "atk": 98,
+     "def": 96,
+     "spd": 113
+    },
+    "movePool": [
+     "water_strike",
+     "water_tech",
+     "water_break",
+     "water_util",
+     "water_field",
+     "water_ult",
+     "thunder_strike",
+     "thunder_tech",
+     "thunder_break",
+     "thunder_util",
+     "thunder_field",
+     "thunder_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_serpent"
+    ]
+   },
+   "market": -0.4949494949494949,
+   "traits": {
+    "wood": 0.18181818181818182,
+    "fire": 0.0707070707070707,
+    "earth": 0.30303030303030304,
+    "metal": 0.0707070707070707,
+    "water": 0.9494949494949495,
+    "thunder": 0.9292929292929293,
+    "ice": 0.31313131313131315,
+    "wind": 0.7878787878787878,
+    "light": 0.3939393939393939,
+    "dark": 0.6464646464646465
+   }
+  },
+  {
+   "species": {
+    "id": "DoGEV7LASBkQbibMc5k5vKnTZoMg423GpJ5QtJEGfm7R",
+    "symbol": "DOGE",
+    "name": "Tiger DOGE",
+    "icon": "https://arweave.net/ygw21WEL7f1phnN2lLWqv4LERCdMFuVd8AflgWo1sfE",
+    "elements": [
+     "thunder",
+     "water"
+    ],
+    "archetype": "tiger",
+    "base": {
+     "hp": 86,
+     "atk": 121,
+     "def": 88,
+     "spd": 105
+    },
+    "movePool": [
+     "thunder_strike",
+     "thunder_tech",
+     "thunder_break",
+     "thunder_util",
+     "thunder_field",
+     "thunder_ult",
+     "water_strike",
+     "water_tech",
+     "water_break",
+     "water_util",
+     "water_field",
+     "water_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_tiger"
+    ]
+   },
+   "market": -0.0505050505050505,
+   "traits": {
+    "wood": 0.7272727272727273,
+    "fire": 0.1717171717171717,
+    "earth": 0.6868686868686869,
+    "metal": 0.06060606060606061,
+    "water": 0.9797979797979798,
+    "thunder": 0.9797979797979798,
+    "ice": 0.30303030303030304,
+    "wind": 0.8484848484848485,
+    "light": 0.8282828282828283,
+    "dark": 0.3939393939393939
+   }
+  },
+  {
+   "species": {
+    "id": "PEPEqnuuCDbBC89p1u9vpnP1KQ2oj1xTcQBsjt9X55m",
+    "symbol": "PEPE",
+    "name": "Toad PEPE",
+    "icon": "https://arweave.net/FyNde0I6M7gOYB6Ui_wnCFPraX4AQIaEcr6rB9gWPAQ",
+    "elements": [
+     "water",
+     "thunder"
+    ],
+    "archetype": "toad",
+    "base": {
+     "hp": 108,
+     "atk": 93,
+     "def": 107,
+     "spd": 92
+    },
+    "movePool": [
+     "water_strike",
+     "water_tech",
+     "water_break",
+     "water_util",
+     "water_field",
+     "water_ult",
+     "thunder_strike",
+     "thunder_tech",
+     "thunder_break",
+     "thunder_util",
+     "thunder_field",
+     "thunder_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_toad"
+    ]
+   },
+   "market": 0.6363636363636365,
+   "traits": {
+    "wood": 0.797979797979798,
+    "fire": 0.797979797979798,
+    "earth": 0.7070707070707071,
+    "metal": 0.050505050505050504,
+    "water": 0.98989898989899,
+    "thunder": 0.9494949494949495,
+    "ice": 0.1717171717171717,
+    "wind": 0.6464646464646465,
+    "light": 0.5050505050505051,
+    "dark": 0.3333333333333333
+   }
+  },
+  {
+   "species": {
+    "id": "4Zp52aF4hZi9fzH19xpbWKYKQvgLyCN67KFbrQDqeTKh",
+    "symbol": "ZAMA",
+    "name": "Koi ZAMA",
+    "icon": "https://cdn.prod.website-files.com/61bc21e3a843412266a08eb3/6a30676ebd0f55b05237f70e_logo-zama-zsquareyellow%201.svg",
+    "elements": [
+     "dark"
+    ],
+    "archetype": "koi",
+    "base": {
+     "hp": 97,
+     "atk": 98,
+     "def": 94,
+     "spd": 111
+    },
+    "movePool": [
+     "dark_strike",
+     "dark_tech",
+     "dark_break",
+     "dark_util",
+     "dark_field",
+     "dark_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_koi"
+    ]
+   },
+   "market": 0.4747474747474747,
+   "traits": {
+    "wood": 0.030303030303030304,
+    "fire": 0.5757575757575758,
+    "earth": 0.1919191919191919,
+    "metal": 0.04040404040404041,
+    "water": 0.6767676767676768,
+    "thunder": 0.6060606060606061,
+    "ice": 0.40404040404040403,
+    "wind": 0.6666666666666666,
+    "light": 0.09090909090909091,
+    "dark": 0.7575757575757576
+   }
+  },
+  {
+   "species": {
+    "id": "CrAr4RRJMBVwRsZtT62pEhfA9H5utymC2mVx8e7FreP2",
+    "symbol": "MON",
+    "name": "Ape MON",
+    "icon": "https://imagedelivery.net/cBNDGgkrsEA-b_ixIp9SkQ/I_t8rg_V_400x400.jpg/public",
+    "elements": [
+     "water"
+    ],
+    "archetype": "ape",
+    "base": {
+     "hp": 92,
+     "atk": 105,
+     "def": 92,
+     "spd": 111
+    },
+    "movePool": [
+     "water_strike",
+     "water_tech",
+     "water_break",
+     "water_util",
+     "water_field",
+     "water_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_ape"
+    ]
+   },
+   "market": -0.5353535353535354,
+   "traits": {
+    "wood": 0.050505050505050504,
+    "fire": 0.25252525252525254,
+    "earth": 0.45454545454545453,
+    "metal": 0.030303030303030304,
+    "water": 0.8282828282828283,
+    "thunder": 0.5959595959595959,
+    "ice": 0.6262626262626263,
+    "wind": 0.5454545454545454,
+    "light": 0.1414141414141414,
+    "dark": 0.43434343434343436
+   }
+  },
+  {
+   "species": {
+    "id": "DvdmEnztCmXwBnAbedD48XVGZJSxq31zNvnyftXdpump",
+    "symbol": "pill",
+    "name": "Fox pill",
+    "icon": "https://metadata.j7tracker.io/m/kWdud9h3TW-img",
+    "elements": [
+     "fire"
+    ],
+    "archetype": "fox",
+    "base": {
+     "hp": 84,
+     "atk": 104,
+     "def": 85,
+     "spd": 127
+    },
+    "movePool": [
+     "fire_strike",
+     "fire_tech",
+     "fire_break",
+     "fire_util",
+     "fire_field",
+     "fire_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_fox"
+    ]
+   },
+   "market": 0.6161616161616161,
+   "traits": {
+    "wood": 0.7474747474747475,
+    "fire": 0.8383838383838383,
+    "earth": 0.5252525252525253,
+    "metal": 0.020202020202020204,
+    "water": 0.7777777777777778,
+    "thunder": 0.7070707070707071,
+    "ice": 0.16161616161616163,
+    "wind": 0.6363636363636364,
+    "light": 0.24242424242424243,
+    "dark": 0.26262626262626265
+   }
+  },
+  {
+   "species": {
+    "id": "MsGDybWRSNdNXkdDZhEksgzugT5CbVWUG2wkhwgpump",
+    "symbol": "MeiMei",
+    "name": "Deer MeiMei",
+    "icon": "https://desperate-moccasin-minnow.myfilebase.com/ipfs/QmRnFYrjbJhGL8XcjwciQUC5fkqM2ZjM85R7nTZavL6zF3",
+    "elements": [
+     "fire",
+     "wood"
+    ],
+    "archetype": "deer",
+    "base": {
+     "hp": 98,
+     "atk": 89,
+     "def": 98,
+     "spd": 115
+    },
+    "movePool": [
+     "fire_strike",
+     "fire_tech",
+     "fire_break",
+     "fire_util",
+     "fire_field",
+     "fire_ult",
+     "wood_strike",
+     "wood_tech",
+     "wood_break",
+     "wood_util",
+     "wood_field",
+     "wood_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_deer"
+    ]
+   },
+   "market": 0.9393939393939394,
+   "traits": {
+    "wood": 0.9797979797979798,
+    "fire": 0.98989898989899,
+    "earth": 0.36363636363636365,
+    "metal": 0.010101010101010102,
+    "water": 0.8181818181818182,
+    "thunder": 0.9393939393939394,
+    "ice": 0.050505050505050504,
+    "wind": 0.9595959595959596,
+    "light": 0.2828282828282828,
+    "dark": 0.36363636363636365
+   }
+  },
+  {
+   "species": {
+    "id": "51SfaAyrYaR8FpibXT4TXtxEpnZSNoDwYVRojtKupump",
+    "symbol": "Nothing",
+    "name": "Tortoise Nothing",
+    "icon": "https://ipfs.launchblitz.ai/async/5fa92abe-06a7-4252-8d48-672ba255cc04.jpg",
+    "elements": [
+     "thunder",
+     "wind"
+    ],
+    "archetype": "turtle",
+    "base": {
+     "hp": 117,
+     "atk": 84,
+     "def": 130,
+     "spd": 69
+    },
+    "movePool": [
+     "thunder_strike",
+     "thunder_tech",
+     "thunder_break",
+     "thunder_util",
+     "thunder_field",
+     "thunder_ult",
+     "wind_strike",
+     "wind_tech",
+     "wind_break",
+     "wind_util",
+     "wind_field",
+     "wind_ult",
+     "n_strike",
+     "n_break",
+     "n_focus",
+     "sig_turtle"
+    ]
+   },
+   "market": 0.9595959595959596,
+   "traits": {
+    "wood": 0.98989898989899,
+    "fire": 0.9797979797979798,
+    "earth": 0.5050505050505051,
+    "metal": 0,
+    "water": 0.8787878787878788,
+    "thunder": 0.98989898989899,
+    "ice": 0,
+    "wind": 0.98989898989899,
+    "light": 0.6212121212121212,
+    "dark": 0.20202020202020202
+   }
+  }
+ ]
+}
