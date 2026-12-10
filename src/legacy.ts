@@ -1,6 +1,4 @@
-// Creature Legacy: what one on-chain Xomu has done in battles the server ran and raids it
-// joined. The record belongs to the creature, so it travels with the NFT when it is sold, and
-// the titles it earns can never be bought any other way.
+// Creature Legacy: what one on-chain Xomu has done; it travels with the NFT
 
 export interface Legacy {
   /// counted battles: rated ones, and Coin Squad games against bots

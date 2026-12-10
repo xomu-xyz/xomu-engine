@@ -68,7 +68,7 @@ export interface BattleState {
   rng: Rng;
   winner: 0 | 1 | 2 | null; // 2 = draw
   log: BattleEvent[] | null;
-  /// balance overrides (see rules.ts); only our internal balance tuner, which is not in this repo, sets them
+  /// balance overrides (see rules.ts), set only by an internal tuner not in this repo
   rules?: RuleOverrides;
 }
 
@@ -540,8 +540,7 @@ export function step(s: BattleState, actions: [Action, Action], trusted = false)
 
 export const HIDDEN_MOVE = '?';
 
-// what one player is allowed to see: foe moves and trait stay
-// hidden until used, and the rng never leaves the server
+// what one player may see: foe moves and trait stay hidden until used, the rng stays on the server
 export function publicView(s: BattleState, viewer: 0 | 1): BattleState {
   const v = cloneState(s);
   v.rng = [0, 0, 0, 0];

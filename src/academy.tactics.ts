@@ -1,8 +1,4 @@
-// The Tactics track: Xomu Tactics on the 6x7 board, one rule of the board per lesson. Most are
-// one-turn positions where the coach walks the move through (each gate names the unit, tile and
-// skill), then the Altar, and a last match against the board bot. Turn goals count your own turns.
-// Our board checker prints each lesson and confirms that every first-turn win uses the
-// rule it teaches; the tests here hold the result. Never rename a shipped id.
+// The Tactics track: one rule of the 6x7 board per lesson, then a match. Never rename a shipped id.
 import type { TacticsLesson } from './academy';
 import { WARMUP } from './puzzle';
 

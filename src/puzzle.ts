@@ -1,6 +1,4 @@
-// Daily Puzzle: a fixed Xomu Tactics position where you get one turn to knock out every
-// foe. Everyone plays the same board on the same day, like Wordle. The engine has no
-// variance, so a puzzle's solutions are fixed and a script can check each one has some.
+// Daily Puzzle: one Tactics turn to knock out every foe, the same board for everyone each day
 import { ARCHETYPES, deriveChainSpecies, type ArchetypeId, type Xomu } from './species';
 import { ELEMENTS, type Element } from './elements';
 import type { StatusId } from './moves';
@@ -33,9 +31,7 @@ export interface Puzzle {
 
 // the pool itself lives in '@xomu/engine/puzzles' so apps load it only with the puzzle screen
 
-/// a first puzzle for players who have never solved one: one Xomu, one hit, and the foe
-/// already carries a Fire mark, so a Thunder hit sets off Overload. Without the reaction the
-/// hit falls short, which is the lesson
+/// a first puzzle: one hit on a Fire-marked foe, so Thunder sets off Overload
 export const WARMUP: Puzzle = {
   id: -1,
   title: 'Set off Overload',

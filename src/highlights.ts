@@ -1,7 +1,4 @@
-// The moments of a finished match worth showing a viewer: a knockout in one hit, a run of
-// knockouts by one Xomu, a comeback from behind, a win held on the last sliver of HP, an
-// evolution mid-fight. A match is rebuilt from its MatchLog, so the moments are exact and cost
-// nothing to keep: the result card, a share post and the replay's "jump to" marks read them.
+// The moments of a finished match worth showing, rebuilt exactly from its MatchLog
 import type { BattleEvent, BattleState } from './battle';
 import { replay, type MatchLog } from './replay';
 

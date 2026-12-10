@@ -1,8 +1,4 @@
-// Chapter 3, Class Mastery: one short track per class, each taught by a Xomu of that class in its
-// own voice. Meet shows the signature move working with a gated walkthrough, Use it asks for it
-// in a fight with the foe's next move shown, and Master is a puzzle whose three-star line needs
-// it. Our lesson checker searches every line of each lesson to confirm that; the tests here
-// hold the result. Ids are stored with progress: never rename one that has shipped.
+// Chapter 3, Class Mastery: one track per class, Meet, Use it, Master. Never rename a shipped id.
 import type { ClassTrack, ClassicInput, ClassicLesson, FoeMove } from './academy';
 import { ARCHETYPES, type ArchetypeId } from './species';
 

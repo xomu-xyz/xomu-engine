@@ -6,7 +6,7 @@ const mine = [xomu(0, 1, 3), xomu(1, 4, 5), xomu(5, 0, 7)];
 const foes = [xomu(2, 3, 11), xomu(13, 2, 13)];
 const spec: ChallengeSpec = { title: 'Beat the herd', blurb: '', level: 1, rule: null, seed: 4242 };
 
-/// the browser's side of a fight: some policy picks the player's actions, the challenge bot the foe's
+/// the browser's side of a fight: a policy picks the player's actions, the bot the foe's
 function play(policy: tactics.TacticsPolicy) {
   let s = challengeStart(mine, foes, spec);
   const bot = challengeBot(spec);

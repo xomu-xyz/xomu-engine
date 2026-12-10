@@ -14,11 +14,7 @@ export const ELEMENT_NAME: Record<Element, string> = {
   poison: 'Poison', sound: 'Sound', spirit: 'Spirit', crystal: 'Crystal',
 };
 
-// each element beats exactly two and is beaten by exactly two, and no two
-// share both targets. The Wu Xing cycle is untouched; the four newer elements
-// took over four side links (acid eats metal, wind scatters sound, heat cracks
-// crystal, thunder smites spirits) and close a ring of their own. Metal
-// shatters ice, and crystal walls stop the wind
+// each element beats exactly two and is beaten by exactly two; Wu Xing is kept as is
 export const STRONG: Record<Element, readonly Element[]> = {
   wood: ['earth', 'thunder'],
   fire: ['metal', 'crystal'],

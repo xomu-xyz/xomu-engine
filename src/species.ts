@@ -25,7 +25,7 @@ export const ARCHETYPES = [
   { id: 'deer', name: 'Deer', role: 'Healer', shape: { hp: 1.05, atk: 0.85, def: 1.0, spd: 1.1 } },
   { id: 'beetle', name: 'Beetle', role: 'Breaker', shape: { hp: 1.0, atk: 1.1, def: 1.1, spd: 0.8 } },
   { id: 'koi', name: 'Koi', role: 'Evolver', shape: { hp: 1.0, atk: 0.95, def: 0.95, spd: 1.1 } },
-  // the Vietnamese zodiac completes the set (cat, not rabbit); append-only, the program stores classes by index
+  // the Vietnamese zodiac (cat, not rabbit); append-only, stored by index on chain
   { id: 'rat', name: 'Rat', role: 'Scavenger', shape: { hp: 0.85, atk: 1.0, def: 0.8, spd: 1.35 } },
   { id: 'buffalo', name: 'Buffalo', role: 'Bruiser', shape: { hp: 1.2, atk: 1.15, def: 1.1, spd: 0.55 } },
   { id: 'cat', name: 'Cat', role: 'Survivor', shape: { hp: 0.95, atk: 1.1, def: 0.85, spd: 1.1 } },
@@ -90,7 +90,7 @@ export interface Xomu {
   shiny?: boolean;
   /// the creature account, for Xomu that live in a wallet as NFTs
   creature?: string;
-  /// the evolution stage its art shows, from its coin's curve (curveStage); looks only, stats stay the same
+  /// the evolution stage its art shows (curveStage); looks only, stats stay the same
   stage?: 1 | 2 | 3;
   /// the day's Market Weather, set by the server for ranked battles
   weather?: Weather;

@@ -1,15 +1,4 @@
-// Check a finished Xomu match on your own machine.
-//
-// Before a match the server sends a commitment (a hash of its secret seed). When the match
-// ends it reveals the seed, along with every player's seed and the full move log. verifyMatch
-// checks that the revealed seed matches the commitment, that the battle seed really came from
-// all of the seeds, and that replaying the log gives the winner the server announced.
-//
-//   npx tsx examples/verify-match.ts --id <match id>     fetch a real match from xomu.xyz and check it
-//   npx tsx examples/verify-match.ts path/to/match.json  check a match saved to a file
-//   npx tsx examples/verify-match.ts --demo              play a bot match locally, save it, then check it
-//
-// Set XOMU_API to point --id at another server (default https://xomu.xyz).
+// Checks a Xomu match locally: --id <match id>, <match.json> or --demo
 import { randomBytes } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import {

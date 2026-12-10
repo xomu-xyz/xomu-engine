@@ -39,7 +39,7 @@ function careless(l: ClassicLesson): ClassicInput[] {
 const MASTERY = LESSONS.filter((l): l is ClassicLesson => l.chapter === 'mastery' && l.kind === 'classic');
 for (const l of MASTERY) WRONG[l.id] = careless(l);
 
-/// the later chapters' careless line: the first legal action every turn, the first Xomu in after a faint
+/// the later chapters' careless line: the first legal action every turn
 function firstEvery(l: ClassicLesson): ClassicInput[] {
   const s = lessonBattle(l);
   const line: ClassicInput[] = [];
@@ -61,8 +61,7 @@ for (const l of LESSONS) if (l.kind === 'classic' && LATER.includes(l.chapter)) 
 // on the board the careless player just ends the turn
 for (const l of LESSONS) if (l.kind === 'tactics') WRONG[l.id] = [{ type: 'end' }] as never;
 
-/// what every three-star line of a lesson must do: the idea it teaches. Lessons left out are either
-/// walked through by gates that already force the idea, or (the final exams) too long to search
+/// what every three-star line of a lesson must do: play the idea it teaches
 const MUST: Record<string, (x: LessonLine) => boolean> = {
   'elements-1': (x) => ['wood_strike', 'earth_strike', 'fire_strike'].every((m) => x.played.includes(m)),
   // arrive by the feeding circle: Wood into Fire, then Fire into Earth

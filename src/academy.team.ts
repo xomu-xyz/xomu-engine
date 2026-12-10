@@ -1,8 +1,4 @@
-// Chapter 4, Team Building: a team is more than three good Xomu. Each lesson shows one real
-// synergy from the battle rules (a tank beside a healer, an afflictor before a breaker, a pivot
-// into a fed teammate, speed control), then what changes in a ranked match: the day's Market
-// Weather and each coin's momentum. Our lesson checker confirms that every
-// three-star line uses the pairing; the tests here hold the result. Never rename a shipped id.
+// Chapter 4, Team Building: real synergies, then Weather. Never rename a shipped id.
 import type { ClassicInput, ClassicLesson, FoeMove } from './academy';
 
 const M = (slot: number, pivotTo?: number): ClassicInput => (pivotTo === undefined ? { type: 'move', slot } : { type: 'move', slot, pivotTo });

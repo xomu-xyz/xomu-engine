@@ -1,7 +1,4 @@
-// Checking a finished match from what the server published about it. For 1v1 and Coin Squad the
-// server commits to a secret seed before the match and reveals it at the end, so we can check the
-// battle seed as well as the result. A Tactics board is full information and has no hidden seed to
-// commit to, so for Tactics only the replay is checked.
+// Checks a finished match from what the server published about it
 import { replaySquad, type SquadLog } from './battle2';
 import { commitSeed, verifySeed } from './fairness';
 import type { EndReason } from './protocol';
@@ -36,9 +33,7 @@ export interface MatchCheck {
   pass: boolean;
 }
 
-/// every check that applies to the match, in order; `ok` only when all of them pass. `rules` says
-/// which rules the match was played on and which this engine has: when they differ, the replay
-/// needs the engine release with the match's rules (see the releases of xomu-xyz/xomu-engine)
+/// every check that applies to the match; `rules` says if the replay needs an older engine
 export function verifyMatch(m: PublishedMatch): { ok: boolean; checks: MatchCheck[]; rules: { match: string | null; engine: string } } {
   const checks: MatchCheck[] = [];
   const add = (what: string, pass: boolean) => checks.push({ what, pass });
@@ -53,8 +48,7 @@ export function verifyMatch(m: PublishedMatch): { ok: boolean; checks: MatchChec
   }
   add('the log was played on that seed', m.log.seed === m.seed);
 
-  // a walkout (forfeit, disconnect, an idle clock) ends the match before the board does, so the
-  // replay has no winner to compare; 'turns' and 'time' are the turn limits of each board
+  // a walkout ends the match before the board does, so there is no winner to replay
   const onBoard = ['ko', 'turns', 'altar', 'time'].includes(m.reason);
   let winner: 0 | 1 | 2 | null = null;
   try {

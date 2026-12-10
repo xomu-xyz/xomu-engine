@@ -1,8 +1,4 @@
-// Chapter 2, Elements: the fourteen elements in four families, one short lesson each, then a
-// review with no hints. Each family lesson teaches the real table in elements.ts (who beats whom,
-// who feeds whom) or an element's own effect in battle.ts, gated where it walks through it.
-// Our lesson checker confirms that every three-star line plays the idea;
-// the tests here hold the result. Ids are stored with progress: never rename one that has shipped.
+// Chapter 2, Elements: the fourteen elements, then a review. Never rename a shipped id.
 import type { ClassicInput, ClassicLesson, FoeMove } from './academy';
 
 const M = (slot: number): ClassicInput => ({ type: 'move', slot });

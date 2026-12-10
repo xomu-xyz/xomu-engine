@@ -1,6 +1,4 @@
-// Firsts and pull history: the first Xomu of each high rarity a coin ever hatched keeps that
-// mark for good, and a coin's recent pulls tell how long since its last big one. Both read
-// only the hatch order (each creature's index), so anyone can check them on chain.
+// Firsts and pull history, read only from hatch order so anyone can check them on chain
 
 export const FIRST_KINDS = ['Epic', 'Legendary', 'Mythic', 'Shiny'] as const;
 export type FirstKind = (typeof FIRST_KINDS)[number];
@@ -39,8 +37,7 @@ export function firstMarks(rows: PullLike[]): Map<string, FirstKind[]> {
   return out;
 }
 
-/// how many hatches since the last of each kind; `null` when the coin never had one (then
-/// `total` is how many hatched without one)
+/// hatches since the last of each kind; null when the coin never had one
 export function droughtOf(rows: PullLike[]): { total: number; since: Record<DroughtKind, number | null> } {
   const all = revealed(rows);
   const since = {} as Record<DroughtKind, number | null>;

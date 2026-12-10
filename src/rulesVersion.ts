@@ -1,7 +1,4 @@
-// A short fingerprint of the battle rules. It is the hash of a few fixed bot matches (3v3, Coin
-// Squad and Tactics) played to the end, so any change that could alter a result, from a damage
-// number to how a bot breaks a tie, gives a new fingerprint. Match logs carry the fingerprint they
-// were played on; a log replays exactly only on an engine with the same one.
+// A short fingerprint of the battle rules, the hash of a few fixed bot matches
 import { ARCHETYPES, type Xomu } from './species';
 import { ELEMENTS } from './elements';
 import { deriveChainSpecies } from './species';

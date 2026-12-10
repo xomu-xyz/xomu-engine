@@ -1,7 +1,4 @@
-// The Academy's chapters and lessons. Each lesson teaches one idea in under a minute and a
-// half; engine tests check that its `solution` earns three stars and a careless line does not.
-// New chapters add a Chapter here and lessons with its id; ids are stored with progress, so
-// never rename one that has shipped.
+// The Academy's chapters and lessons, one idea each; ids are saved with progress, never rename one.
 import type { Chapter, Lesson } from './academy';
 import { ADVANCED_LESSONS } from './academy.advanced';
 import { ELEMENT_LESSONS } from './academy.elements';

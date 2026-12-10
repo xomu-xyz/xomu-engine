@@ -1,6 +1,4 @@
-// Creator Challenge: a coin's creator sets a weekly Tactics fight for its holders (a foe team,
-// the bot's skill and a rule), and holders take it on with their own Xomu. The browser plays it;
-// the server plays the same line again against the same bot, so a score stands only if it is real.
+// Creator Challenge: a creator's weekly Tactics fight, replayed by the server
 import { tacticsBot } from './tactics-ai';
 import { applyAction, newTacticsMatch, RULES, type RuleId, type TacticsAction, type TacticsState } from './tactics';
 import type { Xomu } from './species';
@@ -30,8 +28,7 @@ export const CHALLENGE_BLURB_MAX = 160;
 /// more actions than any real fight takes
 const MAX_LINE = 400;
 
-/// both sides fight as they are, without the day's market swing or weather, so a fight played
-/// on Monday replays the same on Sunday
+/// challenge fights ignore market swing and weather, so they replay the same all week
 export const challengeTeam = (xs: Xomu[]): Xomu[] => xs.map((x) => ({ ...x, market: 0, weather: undefined }));
 
 export const isRule = (r: unknown): r is RuleId => typeof r === 'string' && r in RULES;
@@ -45,8 +42,7 @@ export function challengeStart(mine: Xomu[], foes: Xomu[], spec: Pick<ChallengeS
 
 export const challengeBot = (spec: Pick<ChallengeSpec, 'level' | 'seed'>) => tacticsBot(spec.level, spec.seed);
 
-/// plays the player's line against the challenge's bot from the start; null when the line is
-/// not legal, runs out before the fight ends, or goes on after it
+/// plays the player's line against the challenge bot; null when the line is not legal or complete
 export function playChallenge(mine: Xomu[], foes: Xomu[], spec: ChallengeSpec, line: TacticsAction[]): ChallengeResult | null {
   if (!Array.isArray(line) || line.length > MAX_LINE) return null;
   let s: TacticsState;

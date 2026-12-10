@@ -74,6 +74,8 @@ Take an `id` from the list and check it:
 npx tsx examples/verify-match.ts --id <id>
 ```
 
+Set `XOMU_API` to check a match from another server (the default is https://xomu.xyz).
+
 Matches saved before 7 December 2026 were played on older rules, so their replay step may fail on this release. See [Rules versions](#rules-versions).
 
 Or from your own code:

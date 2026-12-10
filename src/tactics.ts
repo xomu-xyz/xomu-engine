@@ -7,8 +7,7 @@ import type { TraitId } from './traits';
 
 export * from './tactics-ai';
 
-// Xomu Tactics: a 6x7 grid battle. Pure and deterministic: no variance, and the
-// seeded rng only breaks the initiative tie, so a match replays from its action log.
+// Xomu Tactics: a 6x7 grid battle with no variance, so a match replays from its action log
 
 export type SideId = 0 | 1;
 export type Pos = [number, number];
@@ -56,8 +55,7 @@ export const BRAWL_SUDDEN_FROM = 15;
 
 export const COLS = 6;
 export const ROWS = 7;
-/// the Coin Altar: the two centre tiles and the six touching them. Whoever has more Xomu on it
-/// at their own turn end holds it, so filling the centre two is not enough to lock it
+/// the Coin Altar: the two centre tiles and the six touching them
 export const ALTAR: readonly Pos[] = [[2, 2], [3, 2], [1, 3], [2, 3], [3, 3], [4, 3], [2, 4], [3, 4]];
 export const MAX_UNITS = 4;
 export const MAX_ENERGY = 6;
@@ -68,10 +66,9 @@ export const MAX_TURNS = 30;
 export const ALTAR_TURNS = 3;
 /// Altar holds only count at the end of this turn and later, so nobody wins by a rush
 export const ALTAR_FROM = 6;
-/// battle HP times this: a free strike takes about an eighth of a unit, so fights last several rounds
+/// battle HP times this, so a fight on the board lasts several rounds
 export const HP_SCALE = 3.3;
-/// Guard banks this much, once per turn, the same as in Quick Battle; a second Guard that turn
-/// still braces but banks nothing, so four Guards cannot fund an Ultimate on their own
+/// Guard banks this much once per turn, so four Guards cannot fund an Ultimate alone
 export const GUARD_ENERGY = GUARD_KHI;
 export const FIELD_TURNS = 3;
 export const LINE_RANGE = 3;
@@ -90,10 +87,7 @@ export const COLLISION = 0.1;
 /// an element mark lasts through the foe's turn and into the marker's next one
 export const MARK_TURNS = 3;
 
-// ---------- element reactions ----------
-// Every elemental hit leaves its element on the target as a mark. A hit of a reacting element
-// on a marked target sets off a reaction and uses the mark up, Genshin style. Statuses carry
-// their element too, so Soak then a Thunder hit is Electrocharge.
+// Element reactions: a hit on a target marked by a reacting element sets one off
 export type ReactionId = 'vaporize' | 'melt' | 'electrocharge' | 'freeze' | 'overload' | 'superconduct' | 'swirl' | 'crystallize' | 'wildfire' | 'bloom' | 'eclipse'
   | 'shatter' | 'conduct' | 'blight' | 'haunt';
 export const REACTIONS: Record<ReactionId, { name: string; mult: number; blurb: string }> = {
@@ -782,8 +776,7 @@ function hurt(s: TacticsState, ev: TacticsEvent[] | null, t: TacticsUnit, raw: n
 function strike(s: TacticsState, ev: TacticsEvent[] | null, a: TacticsUnit, t: TacticsUnit, m: Move, melee: boolean) {
   const { n, flank, eff, reaction } = rawHit(s, a, t, m, a.x, a.y);
   const stance = m.intent === 'break' ? null : t.stance;
-  // the stances keep their Quick Battle promise: Counter dodges a melee Strike and sends it back,
-  // Absorb turns a super-effective hit into healing; anything else into a stance is halved
+  // Counter returns a melee Strike, Absorb heals from a super-effective hit, others halve it
   const bounced = stance === 'counter' && melee && m.intent === 'strike';
   const eaten = stance === 'absorb' && eff > 1;
   const lands = !bounced && !eaten;
@@ -926,9 +919,7 @@ function paint(s: TacticsState, ev: TacticsEvent[] | null, cx: number, cy: numbe
   emit(ev, { k: 'terrain', op: 'paint', element, owner, tiles });
 }
 
-// Mapped from battle: status/heal/teamHeal/shield/buff/khi/drain/cleanse/evolve; force = +1 knockback,
-// pivot = may still move after acting, spd buff = +1 step, chill = -1 step, shock = no Energy from this unit.
-// Not mapped (no switching or global field here): punishSwitch, reflect, repeatable, the field's turn count.
+// battle effects mapped onto the board; switching and field effects do not apply here
 function resolveSkill(s: TacticsState, ev: TacticsEvent[] | null, u: TacticsUnit, m: Move, target: Pos) {
   const side = u.side;
   const [tx, ty] = target;
@@ -1197,7 +1188,7 @@ export interface PreviewHit {
   to?: Pos;
 }
 
-/// predicted outcome of a skill from where the unit stands, without touching the state (exact: no variance)
+/// the exact outcome of a skill from where the unit stands, without touching the state
 export function previewSkill(state: TacticsState, unitId: number, moveId: string, target: Pos): { hits: PreviewHit[]; events: TacticsEvent[] } {
   const u0 = state.units[unitId];
   const m = MOVES[moveId];

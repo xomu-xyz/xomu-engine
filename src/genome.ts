@@ -71,8 +71,7 @@ export function rollVisual(rng: Rng, s: Species): VisualGenes {
   };
 }
 
-// one hatch seed fully determines an individual. Generation 1 Xomu roll from the first 16
-// traits so a trait added later never changes one already hatched; generation 2 rolls them all
+// one hatch seed fully determines an individual; gen 1 rolls only the first 16 traits
 export function hatch(s: Species, market: number, seed: number, gen: 1 | 2 = 1): Xomu {
   const rng = seedRng(hash32(`${s.id}:${seed}`));
   return {
@@ -102,13 +101,10 @@ export const GENOME_SPACE =
 /// the eight accent colors a coin creator can pick, as hues
 export const PALETTE_HUES = [0, 28, 52, 130, 172, 212, 272, 322] as const;
 
-/// the evolution stage every creature of a Living Coin shows: Hatchling, Warrior once a quarter
-/// of the curve is sold, Legend when the coin graduates (NFT images and the game both use it)
+/// a Living Coin's stage: Hatchling, Warrior at a quarter of the curve, Legend at graduation
 export const curveStage = (coin: { graduated: boolean; progress?: number }): 1 | 2 | 3 => (coin.graduated ? 3 : (coin.progress ?? 0) >= 0.25 ? 2 : 1);
 
-/// a Living Coin creature: its on-chain DNA seeds every gene, while rarity
-/// and shiny come straight from the program's roll; the creator's palette
-/// sets the accent color every creature of the species shares
+/// a Living Coin creature: DNA seeds the genes, the program's roll sets rarity and shiny
 export function chainXomu(s: Species, dna: ArrayLike<number>, rarity: number, shiny: boolean, palette?: number, market = 0, bornAt = 0): Xomu {
   const seed = (dna[8] | (dna[9] << 8) | (dna[10] << 16) | (dna[11] << 24)) >>> 0;
   const x = hatch(s, market, seed, bornAt >= TRAITS_GEN2_AT ? 2 : 1);

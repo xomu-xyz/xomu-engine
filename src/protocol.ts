@@ -32,8 +32,7 @@ export interface PreviewMon {
   stage?: 1 | 2 | 3;
 }
 
-// open: full stats; standard: genes, rarity and pulse normalized
-/// Open and Standard are the Eternal ladders (every Xomu); Season takes only Xomu from coins in rotation (rotation.ts)
+// Open and Standard take every Xomu with full or normalized stats; Season only coins in rotation
 export type Ladder = 'open' | 'standard' | 'season';
 
 export interface RatingView {
@@ -115,8 +114,7 @@ export interface SquadMates {
 
 export type ClientMsg =
   | { type: 'hello'; name: string; token?: string }
-  /// `room`: a friend challenge code; only the same code matches, and the game is unrated.
-  /// `challenge`: accept an Open Challenge (or join your own once accepted); `friendly` plays it unrated
+  /// `room`: a friend code, unrated; `challenge`: accept an Open Challenge, `friendly` for unrated
   | { type: 'queue'; team: TeamPick[]; ladder?: Ladder; room?: string; challenge?: string; friendly?: boolean }
   /// follow the Open Challenge list and your own challenge on this socket
   | { type: 'challenge_watch' }
@@ -130,9 +128,7 @@ export type ClientMsg =
   | { type: 'replace'; to: number }
   | { type: 'resume'; matchId: string; token: string }
   | { type: 'forfeit' }
-  /// Coin Squad 2v2 with the first 2 Xomu of `team`; `party` is a friend's invite code (both
-  /// players send the same one), otherwise solo queue; `rematch` names the match just played, so
-  /// the same four meet again when they all ask in time
+  /// Coin Squad 2v2 with the first 2 Xomu; `party` is a friend's code, `rematch` the last match
   | { type: 'squad_queue'; team: TeamPick[]; party?: string; rematch?: string }
   | { type: 'squad_cancel' }
   | { type: 'squad_ready'; lead: number; clientSeed: string }
@@ -141,8 +137,7 @@ export type ClientMsg =
   /// leave the match: your Xomu stand and Guard, your teammate plays on
   | { type: 'squad_forfeit' }
   | { type: 'squad_resume'; matchId: string; token: string }
-  /// Xomu Tactics online with 4 Xomu: `room` is a friend's invite code (the first to send it
-  /// hosts, the second joins; unrated); `ranked` queues for the Tactics ladder
+  /// Xomu Tactics online with 4 Xomu: `room` is a friend's code (unrated), `ranked` for the ladder
   | { type: 'tactics_queue'; team: TeamPick[]; room?: string; ranked?: boolean }
   | { type: 'tactics_cancel' }
   /// `seq` is the number of actions the sender has seen; a stale one is refused with the true board
@@ -185,8 +180,7 @@ export type ServerMsg =
   | { type: 'challenge_waiting'; id: string; host: string; deadline: number }
   /// `ready` carries the private challenge both players join for the rematch
   | { type: 'rematch'; matchId: string; state: RematchState; from?: string; challenge?: string }
-  /// in the squad queue: `waiting` is the party still missing a friend; bots fill seats at `botAt`,
-  /// `botMs` after the squad is complete
+  /// in the squad queue: `waiting` is a party missing a friend; bots fill seats at `botAt`
   | { type: 'squad_queued'; party: string | null; mates: { name: string; coin: SquadCoin }[]; coin: SquadCoin; waiting: boolean; botAt: number | null; botMs: number }
   | {
       type: 'squad_matched';
@@ -222,7 +216,7 @@ export type ServerMsg =
       seq: number;
       deadline: number | null;
     }
-  /// one accepted action (`by` the side that sent it; null when the clock ended a turn) and the board after it
+  /// one accepted action (`by` null when the clock ended a turn) and the board after it
   | { type: 'tactics_state'; seq: number; by: TacticsSide | null; action: TacticsAction | null; state: TacticsState; events: TacticsEvent[]; deadline: number | null }
   | { type: 'tactics_reject'; message: string; seq: number; state: TacticsState }
   | { type: 'tactics_end'; matchId: string; winner: 0 | 1 | 2; reason: TacticsWin | 'disconnect' | 'timeout' }

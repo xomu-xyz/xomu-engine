@@ -140,8 +140,7 @@ export const MOVES: Record<string, Move> = Object.fromEntries(
   [...ELEMENTS.flatMap(elementMoves), ...NEUTRAL, ...SIGNATURES, GUARD].map((m) => [m.id, m]),
 );
 
-/// the slot a move fills. Every element shares one kit of six (Basic, Power, Breaker, a Hex or
-/// Boon, Terrain, Ultimate), so learning one element's kit teaches all fourteen
+/// the slot a move fills; every element shares the same kit of six
 export type MoveRole = 'basic' | 'power' | 'breaker' | 'hex' | 'boon' | 'terrain' | 'ultimate' | 'signature' | 'stance';
 export const ROLE_NAME: Record<MoveRole, string> = {
   basic: 'Basic', power: 'Power', breaker: 'Breaker', hex: 'Hex', boon: 'Boon', terrain: 'Terrain', ultimate: 'Ultimate', signature: 'Signature', stance: 'Stance',

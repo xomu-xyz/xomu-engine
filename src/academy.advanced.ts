@@ -1,8 +1,4 @@
-// Chapter 5, Advanced: reading an opponent who hides their moves. No telegraphs here: the player
-// reads the Opponent tendencies bar, the rules about Guard, the setup turns a Guard cannot stop,
-// the turn limit, and finally a full match against the Trainer bot on a fixed seed.
-// Our lesson checker searches every line of the puzzles; the tests here hold the result.
-// Ids are stored with progress: never rename one that has shipped.
+// Chapter 5, Advanced: read an opponent who hides their moves. Never rename a shipped lesson id.
 import type { ClassicInput, ClassicLesson, FoeMove } from './academy';
 
 const M = (slot: number): ClassicInput => ({ type: 'move', slot });

@@ -1,5 +1,4 @@
-// Coin Squad 2v2: two players a side, each with their own two Xomu, one of each on the
-// field at once. Damage, stances, traits and statuses are the 1v1 rules; only targeting is new
+// Coin Squad 2v2: two players a side, two Xomu each; the 1v1 rules with new targeting
 import { effectiveness, generates, type Element } from './elements';
 import {
   BREAK_INTERRUPTED, BREAK_VS_GUARD, COUNTER_REFLECT, GUARD_KHI, GUARD_ULT, HIDDEN_MOVE, effSpeed, gainKhi, makeFighter, priorityOf, reveal, rollDamage,
@@ -42,8 +41,7 @@ export interface SquadState {
   log: SquadEvent[] | null;
 }
 
-/// `target` picks a foe slot for a single-target move; `ally` aims a support move at the
-/// teammate; a Guard with `cover` also takes single-target hits meant for the teammate
+/// `target` picks a foe slot, `ally` aims a support move, a Guard with `cover` shields the teammate
 export type SquadAction =
   | { type: 'move'; slot: number; pivotTo?: number; target?: Slot; ally?: boolean }
   | { type: 'guard'; cover?: boolean }
@@ -209,8 +207,7 @@ function doSwitch(s: SquadState, seat: number, to: number) {
   }
 }
 
-/// who a move lands on: both foes for a spread move, else the chosen foe, moved to the other
-/// one when it is down, and onto a covering teammate's Guard when one stands beside it
+/// who a move lands on: both foes for a spread move, else the chosen foe or a covering Guard
 function targetsOf(s: SquadState, seat: number, ctx: Ctx[], m: Move): number[] {
   if (!targetsFoe(m)) return [];
   const foe = sideOf(seat) === 0 ? 1 : 0;
@@ -470,8 +467,7 @@ export function stepSquad(s: SquadState, actions: readonly SquadAction[], truste
   endOfTurn(s);
 }
 
-/// what one side may see: the foes' moves and traits stay hidden until used; teammates share
-/// everything; the rng never leaves the server
+/// what one side may see: foe moves and traits hidden until used, teammates share everything
 export function publicSquadView(s: SquadState, viewer: 0 | 1): SquadState {
   const v = cloneSquad(s);
   v.rng = [0, 0, 0, 0];
@@ -531,8 +527,7 @@ export interface SquadPolicy {
 const PASS: SquadAction = { type: 'pass' };
 const hpFrac = (f: Fighter) => f.hp / f.maxHp;
 
-/// what one action is worth if everyone else stood still: damage to foes, help to the
-/// teammate, a status or buff landed, Energy banked
+/// what one action is worth if everyone else stood still
 function worth(s: SquadState, seat: number, a: SquadAction, needy = false): number {
   const c = cloneSquad(s);
   const acts = SEATS.map((i) => (i === seat ? a : PASS));
@@ -560,8 +555,7 @@ function foeCanUlt(s: SquadState, seat: number): boolean {
   });
 }
 
-/// the one-step greedy bot the squads first shipped with: best immediate value, Guards when an
-/// Ultimate is loaded. Kept as the yardstick the sims measure the squad bot against
+/// the first one-step greedy squad bot, kept as the yardstick for the newer one
 export function greedySquadBot(level: 0 | 1 | 2 = 1): SquadPolicy {
   return {
     name: `greedy-${['rookie', 'veteran', 'master'][level]}`,
@@ -583,8 +577,7 @@ export function greedySquadBot(level: 0 | 1 | 2 = 1): SquadPolicy {
   };
 }
 
-/// the hardest blow `a` could land on `t` this turn, as a share of t's max HP. A throwaway rng,
-/// so sizing up a threat never moves the real one
+/// the hardest blow `a` could land on `t` this turn, as a share of t's max HP
 function blow(s: SquadState, a: Fighter, t: Fighter, intents: readonly Intent[] = ['strike', 'ult', 'break']): number {
   if (a.hp === 0 || t.hp === 0 || a.stunned) return 0;
   const probe = { field: s.field, rng: [...s.rng] as Rng };
@@ -600,8 +593,7 @@ function blow(s: SquadState, a: Fighter, t: Fighter, intents: readonly Intent[] 
 const foesOf = (s: SquadState, seat: number) => ([0, 1] as const).map((sl) => seatAt(sideOf(seat) === 0 ? 1 : 0, sl)).filter((x) => onField(s, x));
 const hitsHard = (s: SquadState, seat: number, from: number) => blow(s, fighterAt(s, from), fighterAt(s, seat), ['strike', 'ult']);
 
-/// the foe both teammates go after: the one closest to falling, weighted by how hard it hits
-/// back. No dice, so two squad bots on one side always agree without talking
+/// the foe both teammates go after: closest to falling, weighted by how hard it hits back
 export function squadFocus(s: SquadState, seat: number): Slot | null {
   const foes = foesOf(s, seat);
   if (!foes.length) return null;
@@ -629,8 +621,7 @@ function likely(s: SquadState, seat: number): SquadAction {
   return best;
 }
 
-/// how good a board is for one side: every Xomu standing, its HP on a curve that makes the last
-/// hit on a weak foe and a heal on a weak teammate count most, minus the same for the foes
+/// how good a board is for one side: HP left on both sides, weighted toward low HP
 function boardFor(s: SquadState, side: 0 | 1): number {
   const of = (sd: Side[]) => sd.reduce((n, x) => n + x.team.reduce((m, f, i) => {
     if (f.hp === 0) return m;
@@ -640,11 +631,7 @@ function boardFor(s: SquadState, side: 0 | 1): number {
   return of(s.sides[side]) - of(s.sides[side === 0 ? 1 : 0]);
 }
 
-/// a teammate bot. Each pick is played out against what the other three most likely do (their
-/// greedy picks), and again against foes that Guard, so Strikes into a Guard and Breaks that get
-/// interrupted cost what they should. On top: both teammates go after the same foe, Cover goes
-/// up when the foes can finish the teammate, and support lands where HP is lowest. The rookie
-/// still misplays now and then; the dice only break near-ties, so a seed replays exactly
+/// a teammate bot: plays each pick out against likely replies; dice only break near-ties
 export function squadBot(level: 0 | 1 | 2 = 1): SquadPolicy {
   return {
     name: ['rookie', 'veteran', 'master'][level],

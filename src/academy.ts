@@ -1,9 +1,4 @@
-// The Academy: short hand-made lessons, one idea each, played on the real rules. A lesson is
-// data: a fixed position (teams, HP, Energy, seed), a scripted opponent, coach steps that
-// point at the screen and may hold back every action but one, and three star goals. The
-// same pure `playLesson` replays a player's line in the browser and on the server, so a
-// result can be checked the way a puzzle is. Classic 3v3 lessons and Tactics-board lessons
-// share the format; `kind` says which board a lesson is played on.
+// The Academy: short lessons played on the real rules, replayed the same way in browser and server
 import {
   active, applyReplacement, cloneState, createBattle, isLegal, legalActions, needsReplacement, replacements, sameAction, step,
   type Action, type BattleState,
@@ -36,8 +31,7 @@ export type FoeMove = string | { switch: number };
 export interface FoePlan {
   /// one entry per battle turn, from turn 1
   script?: FoeMove[];
-  /// what plays once the script runs out or a scripted move is not legal (default 'novice');
-  /// 'intermediate' is the Trainer bot: it swaps out of bad matchups and guards big hits
+  /// what plays once the script runs out (default 'novice'); 'intermediate' is the Trainer bot
   then?: 'novice' | 'intermediate' | 'pass';
   /// show the player the foe's next move before they pick (Into the Breach style)
   telegraph?: boolean;
@@ -67,8 +61,7 @@ export type ClassicGate = { type: 'move'; move: string } | { type: 'guard' } | {
 export type TacticsGate = Partial<TacticsAction> & { type: TacticsAction['type'] };
 
 export interface CoachStep<G = ClassicGate, S = ClassicSpot> {
-  /// the battle turn it shows on; turn 1 is before the first move. On the Tactics board it is
-  /// your own turn: 1 is your first
+  /// the turn it shows on (1 is before the first move); on the Tactics board, your own turn
   turn: number;
   /// 'action' (default) while picking a move, 'replace' while picking who comes in next
   phase?: 'action' | 'replace';
@@ -124,8 +117,7 @@ export interface TacticsLesson extends LessonBase {
   rocks?: Pos[];
   /// your Energy on the first turn
   energy?: number;
-  /// the board turn the lesson starts on (odd: you act on odd turns), 1 when unset; later turns
-  /// skip the opening, so the Altar can already be awake
+  /// the board turn the lesson starts on (odd: you act on odd turns), 1 when unset
   turn?: number;
   rule?: RuleId;
   /// the bot that answers: 0 random, 1 greedy, 2 lookahead
@@ -175,7 +167,7 @@ export interface LessonResult {
   illegal?: boolean;
 }
 
-/// the lobby's answer to a ranked queue from a player who has neither finished Basics nor played rated
+/// the lobby's answer to a ranked queue from a player who is not ready for rated yet
 export const RANKED_LOCKED = 'Finish Basics in the Academy to unlock Ranked.';
 
 /// longest line a server will replay
@@ -228,8 +220,7 @@ export function foeAction(l: ClassicLesson, s: BattleState): Action {
   return (l.foe.then === 'intermediate' ? intermediate : novice).choose(s, 1, seedRng(l.seed + s.turn));
 }
 
-/// one turn of a lesson in place: the player's action against the script, then the foe's
-/// replacement if one of theirs fainted
+/// one lesson turn in place: the player's action, the script's reply, then any foe replacement
 export function lessonTurn(l: ClassicLesson, s: BattleState, a: Action) {
   step(s, [a, foeAction(l, s)]);
   if (needsReplacement(s, 1)) applyReplacement(s, 1, (l.foe.then === 'intermediate' ? intermediate : novice).replace(s, 1, seedRng(0)));
@@ -295,10 +286,7 @@ export interface LessonLine {
   result: LessonResult;
 }
 
-/// walks every line of up to `depth` player inputs from the lesson's start (each legal move,
-/// guard, swap and replacement) and hands each finished or cut-off line to `visit`. Authoring
-/// and tests use it to show a lesson's solution is needed: few lines earn three stars, and
-/// those that do play the move the lesson teaches.
+/// walks every line of up to `depth` inputs and hands each finished line to `visit`
 export function searchLesson(l: ClassicLesson, depth: number, visit: (x: LessonLine) => void) {
   const line: ClassicInput[] = [];
   const played: string[] = [];
@@ -414,15 +402,14 @@ export function chapterOpen(pool: readonly Lesson[], chapters: readonly Chapter[
   return !c?.after || chapterDone(pool, c.after, stars);
 }
 
-/// a lesson opens once the one before it on its path (or class track) is won, and its chapter is open
+/// a lesson opens once the one before it is won and its chapter is open
 export function unlocked(pool: readonly Lesson[], l: Lesson, stars: Stars, chapters?: readonly Chapter[]): boolean {
   if (chapters && !chapterOpen(pool, chapters, l.chapter, stars)) return false;
   const prev = lessonsOf(pool, l.chapter).filter((x) => x.order < l.order && x.track === l.track).pop();
   return !prev || (stars[prev.id] ?? 0) > 0;
 }
 
-/// the first lesson not yet won, in path order, in a chapter that is open; track chapters are
-/// picked from, not walked
+/// the first lesson not yet won, in path order, in an open chapter (tracks are picked, not walked)
 export function nextLesson(pool: readonly Lesson[], chapters: readonly Chapter[], stars: Stars): Lesson | null {
   for (const c of chapters)
     if (!c.tracks && chapterOpen(pool, chapters, c.id, stars)) for (const l of lessonsOf(pool, c.id)) if (!(stars[l.id] ?? 0)) return l;

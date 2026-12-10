@@ -44,8 +44,7 @@ export function evaluateTactics(s: TacticsState, side: SideId): number {
     }
     v += mine ? x : -x;
   }
-  // the foe scores if it still holds when our turn ends, and a third straight hold wins, so treat
-  // that like a loss; our own hold only counts if it survives their turn. A dormant Altar is just a good spot
+  // a foe's hold that survives our turn counts like a loss; a dormant Altar is just a good spot
   if (s.turn < ALTAR_FROM - 1) mineOn = foeOn = false;
   if (mineOn) v += 0.6 * (s.altar[side] + 1);
   if (foeOn) v -= s.altar[foe] >= ALTAR_TURNS - 1 ? 50 : 0.6 * (s.altar[foe] + 1);

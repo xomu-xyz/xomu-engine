@@ -1,6 +1,4 @@
-/// A coin's signature gear: one item every Xomu of the coin wears, picked by its creator, so
-/// a species is known by its look (the crowned tiger, the one in the red scarf). Looks only.
-/// Neckwear first, then what sits on the head.
+/// A coin's signature gear: one item every Xomu of the coin wears, looks only
 export const GEAR_ITEMS = ['scarf', 'bandana', 'bell', 'pendant', 'spikes', 'crown', 'headphones', 'halo'] as const;
 export const GEAR_COLORS = ['gold', 'red', 'blue', 'green', 'purple', 'pink', 'white', 'black'] as const;
 export type GearItem = (typeof GEAR_ITEMS)[number];

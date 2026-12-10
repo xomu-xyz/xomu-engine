@@ -1,10 +1,7 @@
 import type { Element } from './elements';
 import type { ArchetypeId } from './species';
 
-/// Numbers our internal balance tuner (not in this repo) may change for one simulated battle.
-/// Every field is optional, and a missing field means the constant the game ships with.
-/// Pass it through createBattle's `rules` option; the engine never stores it globally, so
-/// production battles, which never pass it, run the exact same arithmetic as before.
+/// Numbers an internal balance tuner (not in this repo) may change for one simulated battle
 export interface RuleOverrides {
   /// damage multiplier against a weak element (SUPER, 1.5)
   super?: number;
@@ -36,8 +33,8 @@ export interface RuleOverrides {
   geneRange?: number;
   /// market momentum swing in finalStats (BALANCE.marketRange, 0.06)
   marketRange?: number;
-  /// per element multiplier on the damage of that element's moves (neutral moves untouched); 1 when missing
+  /// per element multiplier on that element's move damage; 1 when missing
   elementPower?: Partial<Record<Element, number>>;
-  /// per class multiplier on final HP, Attack and Defense (Speed untouched, so turn order holds); 1 when missing
+  /// per class multiplier on HP, Attack and Defense (not Speed); 1 when missing
   archetypePower?: Partial<Record<ArchetypeId, number>>;
 }
