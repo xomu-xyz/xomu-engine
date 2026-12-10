@@ -1,6 +1,6 @@
 {
   "name": "@xomu/engine",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The deterministic battle engine behind Xomu: rules, seeded RNG, commit-reveal fairness and replays anyone can verify.",
   "license": "MIT",
   "type": "module",
