@@ -106,6 +106,7 @@ If they differ, use the release whose fingerprint matches:
 | --- | --- |
 | [v0.1.0](https://github.com/xomu-xyz/xomu-engine/releases/tag/v0.1.0) | `428f6777a49c` |
 | [0.1.1](https://www.npmjs.com/package/@xomu/engine/v/0.1.1) | `428f6777a49c` |
+| [0.1.2](https://github.com/xomu-xyz/xomu-engine/releases/tag/v0.1.2) | `428f6777a49c` |
 
 Matches saved before 7 December 2026 have no fingerprint. Their seeds still check out, but they were played on earlier rules, so the replay step may fail on this release, and the verifier says why.
 
