@@ -14,7 +14,7 @@ export const ELEMENT_NAME: Record<Element, string> = {
   poison: 'Poison', sound: 'Sound', spirit: 'Spirit', crystal: 'Crystal',
 };
 
-// each element beats exactly two and is beaten by exactly two; Wu Xing is kept as is
+// each element beats two and is beaten by two, except Light and Dark, which only beat each other; Wu Xing is kept as is
 export const STRONG: Record<Element, readonly Element[]> = {
   wood: ['earth', 'thunder'],
   fire: ['metal', 'crystal'],

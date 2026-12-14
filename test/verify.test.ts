@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   applyReplacement, applySquadReplacement, ARCHETYPES, commitSeed, createBattle, createSquad, deriveChainSpecies, deriveSeed, ELEMENTS, hatch,
   intermediate, needsReplacement, needsSquadReplacement, newLog, newSquadLog, novice, seedRng, squadBot, squadReplacements, step, stepSquad,
-  rulesVersion, tactics, verifyMatch, type Action, type PublishedMatch, type SquadTeams, type Xomu,
+  rulesVersion, tactics, verifyMatch, type Action, type PublishedMatch, type SquadTeams, type TacticsMatchLog, type Xomu,
 } from '../src';
 
 const species = (cls: number, el: number) => deriveChainSpecies({ id: `s${cls}-${el}`, name: ARCHETYPES[cls].name, symbol: 'X', class: cls, elements: [el] });
@@ -57,11 +57,11 @@ function twoVsTwo(): PublishedMatch {
   return roundTrip({ format: '2v2', winner: s.winner, reason: 'ko', ...c, log });
 }
 
-function onTheBoard(): PublishedMatch {
+function onTheBoard(opts: tactics.TacticsOpts = {}): PublishedMatch {
   const seed = 41;
   const teams: [Xomu[], Xomu[]] = [team(7, 4), team(8, 4)];
   const bots = [tactics.tacticsBot(2, seed), tactics.tacticsBot(1, seed + 1)];
-  let s = tactics.newTacticsMatch(teams, seed);
+  let s = tactics.newTacticsMatch(teams, seed, opts);
   const entries: tactics.TacticsLogEntry[] = [];
   for (let n = 0; s.winner === null && n < 1000; n++) {
     const side = s.toAct;
@@ -70,7 +70,7 @@ function onTheBoard(): PublishedMatch {
     s = tactics.applyAction(s, side, action).state;
   }
   // Tactics publishes no commitment, like the server's own record
-  return roundTrip({ format: 'tactics', winner: s.winner, reason: s.reason ?? 'ko', commitment: '', serverSeed: '', clientSeeds: [], seed, log: { teams, seed, entries } });
+  return roundTrip({ format: 'tactics', winner: s.winner, reason: s.reason ?? 'ko', commitment: '', serverSeed: '', clientSeeds: [], seed, log: { teams, seed, entries, ...opts } });
 }
 
 describe('verifyMatch', () => {
@@ -113,6 +113,18 @@ describe('verifyMatch', () => {
     const other = verifyMatch({ ...m, log: { ...m.log, rules: '000000000000' } });
     expect(other.ok).toBe(false);
     expect(other.checks[0].what).toContain('played on rules 000000000000');
+  });
+
+  it('replays a Tactics match with the weekly rule and board it started with', () => {
+    for (const rule of Object.keys(tactics.RULES) as tactics.RuleId[]) {
+      const m = onTheBoard({ rule, rocks: [[2, 3], [3, 3]] });
+      expect(verifyMatch(m).ok).toBe(true);
+    }
+    const sudden = onTheBoard({ rule: 'sudden', rocks: [[2, 3], [3, 3]] });
+    const { rule, rocks, ...bare } = sudden.log as TacticsMatchLog;
+    expect(rule).toBe('sudden');
+    expect(rocks).toEqual([[2, 3], [3, 3]]);
+    expect(verifyMatch({ ...sudden, log: bare }).ok).toBe(false);
   });
 
   it('reports a log that cannot be replayed instead of throwing', () => {

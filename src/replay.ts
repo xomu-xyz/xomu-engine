@@ -10,7 +10,7 @@ export interface MatchLog {
   seed: number;
   maxTurns: number;
   entries: LogEntry[];
-  /// rulesVersion() of the engine that played it; logs saved before Dec 2026 have none
+  /// rulesVersion() of the engine that played it; logs saved before 7 December 2026 have none
   rules?: string;
 }
 

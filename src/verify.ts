@@ -5,9 +5,10 @@ import type { EndReason } from './protocol';
 import { replay, type MatchLog } from './replay';
 import { rulesVersion } from './rulesVersion';
 import type { Xomu } from './species';
-import { replayTactics, type TacticsLogEntry } from './tactics';
+import { replayTactics, type TacticsLogEntry, type TacticsOpts } from './tactics';
 
-export interface TacticsMatchLog {
+/// a Tactics log; `rule`, `rocks`, `deploy`, `mods` and `maxTurns` are the options the match started with
+export interface TacticsMatchLog extends TacticsOpts {
   teams: [Xomu[], Xomu[]];
   seed: number;
   entries: TacticsLogEntry[];
@@ -33,6 +34,9 @@ export interface MatchCheck {
   pass: boolean;
 }
 
+/// the options a Tactics log started with, ready for newTacticsMatch or replayTactics
+export const tacticsOpts = ({ rule, rocks, deploy, mods, maxTurns }: TacticsMatchLog): TacticsOpts => ({ rule, rocks, deploy, mods, maxTurns });
+
 /// every check that applies to the match; `rules` says if the replay needs an older engine
 export function verifyMatch(m: PublishedMatch): { ok: boolean; checks: MatchCheck[]; rules: { match: string | null; engine: string } } {
   const checks: MatchCheck[] = [];
@@ -56,7 +60,7 @@ export function verifyMatch(m: PublishedMatch): { ok: boolean; checks: MatchChec
     else if (m.format === '2v2') winner = replaySquad(m.log as SquadLog).winner;
     else {
       const t = m.log as TacticsMatchLog;
-      winner = replayTactics(t.teams, t.seed, t.entries).winner;
+      winner = replayTactics(t.teams, t.seed, t.entries, tacticsOpts(t)).winner;
     }
     add(onBoard ? 'replaying the log ends with the announced winner' : `the log replays (ended by ${m.reason}, so the winner came from the walkout)`, onBoard ? winner === m.winner : true);
   } catch {

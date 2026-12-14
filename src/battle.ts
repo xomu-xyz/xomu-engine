@@ -103,6 +103,7 @@ export function createBattle(
   teams: [Xomu[], Xomu[]], seed: number, opts: { log?: boolean; maxTurns?: number; rules?: RuleOverrides } = {},
 ): BattleState {
   const rules = opts.rules;
+  for (const i of [0, 1]) if (!teams[i]?.length) throw new Error(`side ${i} needs at least one Xomu`);
   return {
     turn: 1,
     maxTurns: opts.maxTurns ?? 30,
@@ -359,13 +360,15 @@ function execute(s: BattleState, side: 0 | 1, ctx: Ctx, opp: Ctx) {
       hits = false;
     }
     if (hits) {
-      if (t.trait === 'last_stand' && !t.sturdyUsed && t.hp === t.maxHp && dmg >= t.hp + t.shield) {
-        dmg = t.hp + t.shield - 1;
+      const pierce = hasEffect(m, 'pierceShield');
+      const cover = pierce ? 0 : t.shield;
+      if (t.trait === 'last_stand' && !t.sturdyUsed && t.hp === t.maxHp && dmg >= t.hp + cover) {
+        dmg = t.hp + cover - 1;
         t.sturdyUsed = true;
         traitFired(s, tSide, t);
       }
       const before = t.hp;
-      hurt(s, tSide, t, dmg, hasEffect(m, 'pierceShield'));
+      hurt(s, tSide, t, dmg, pierce);
       const dealt = before - t.hp;
       if (blows) opp.hitByStrike = true;
       if (a.trait === 'lifesteal' && dealt > 0 && a.hp > 0) heal(s, side, a, dealt * 0.15);

@@ -25,7 +25,7 @@ export const TRAITS = [
   { id: 'riposte', name: 'Riposte', desc: 'After a successful Guard, its next attack deals +30%.' },
   { id: 'last_stand', name: 'Last Stand', desc: 'At full HP, survives a lethal hit with 1 HP.' },
   { id: 'lifesteal', name: 'Lifesteal', desc: 'Heals 15% of damage dealt.' },
-  { id: 'thorns', name: 'Thorns', desc: 'Attackers using Strike take 15% of the damage back.' },
+  { id: 'thorns', name: 'Thorns', desc: 'Attackers using a Strike or an Ultimate take 15% of the damage back.' },
   { id: 'momentum', name: 'Momentum', desc: 'Gains +1 Energy every time it switches in.' },
   { id: 'attunement', name: 'Attunement', desc: 'Same-type moves deal ×1.35 instead of ×1.2.' },
   { id: 'versatile', name: 'Versatile', desc: 'Moves of other types deal +15%.' },

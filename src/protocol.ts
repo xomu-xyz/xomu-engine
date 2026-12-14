@@ -89,6 +89,24 @@ export type RematchState = 'waiting' | 'offered' | 'ready' | 'gone';
 export const PINGS = ['focus_left', 'focus_right', 'guard_me', 'swapping'] as const;
 export type Ping = (typeof PINGS)[number];
 
+/// quick reactions in a live match, in place of chat: a fixed set, so there is nothing to moderate
+export const EMOTES = ['gg', 'nice', 'oops', 'wow', 'thanks', 'hmm'] as const;
+export type Emote = (typeof EMOTES)[number];
+export const EMOTE_TEXT: Record<Emote, string> = { gg: 'GG', nice: 'Nice!', oops: 'Oops', wow: 'Wow', thanks: 'Thanks', hmm: 'Hmm...' };
+export const isEmote = (v: unknown): v is Emote => typeof v === 'string' && (EMOTES as readonly string[]).includes(v);
+
+/// a live board match anyone may watch, as the watch list shows it
+export interface LiveTactics {
+  id: string;
+  names: [string, string];
+  ratings: [number | null, number | null];
+  /// each side's lead Xomu, for the card
+  leads: [Xomu | null, Xomu | null];
+  turn: number;
+  startedAt: number;
+  watchers: number;
+}
+
 /// the coin a player squads for: their lead Xomu's species
 export interface SquadCoin {
   id: string;
@@ -143,7 +161,12 @@ export type ClientMsg =
   /// `seq` is the number of actions the sender has seen; a stale one is refused with the true board
   | { type: 'tactics_action'; seq: number; action: TacticsAction }
   | { type: 'tactics_forfeit' }
-  | { type: 'tactics_resume'; matchId: string; token: string };
+  | { type: 'tactics_resume'; matchId: string; token: string }
+  | { type: 'tactics_emote'; emote: Emote }
+  /// follow a live ranked board match without a seat
+  | { type: 'tactics_watch'; matchId: string }
+  | { type: 'tactics_unwatch' }
+  | { type: 'emote'; emote: Emote };
 
 export type Awaiting = 'action' | 'replace' | 'wait' | 'none';
 export type EndReason = 'ko' | 'turns' | 'forfeit' | 'disconnect';
@@ -221,4 +244,18 @@ export type ServerMsg =
   | { type: 'tactics_reject'; message: string; seq: number; state: TacticsState }
   | { type: 'tactics_end'; matchId: string; winner: 0 | 1 | 2; reason: TacticsWin | 'disconnect' | 'timeout' }
   | { type: 'tactics_rating'; before: RatingView; after: RatingView }
+  | { type: 'tactics_emote'; side: TacticsSide; emote: Emote }
+  /// what a watcher gets on joining: the match as it stands, then every tactics_state, emote and end
+  | {
+      type: 'tactics_watching';
+      matchId: string;
+      names: [string, string];
+      ratings: [number | null, number | null];
+      teams: [Xomu[], Xomu[]];
+      state: TacticsState;
+      seq: number;
+      deadline: number | null;
+      watchers: number;
+    }
+  | { type: 'emote'; side: 0 | 1; emote: Emote }
   | { type: 'error'; message: string };

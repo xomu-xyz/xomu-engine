@@ -6,11 +6,11 @@
 
 The battle rules behind [Xomu](https://xomu.xyz), a launchpad on Solana where every coin hatches its own beasts and holders battle with them. This is the same code the game server and the browser run. If you want to check that a match was fair, build a bot, or read how damage really works, it is all here.
 
-Plain TypeScript, no runtime dependencies, no network, no clock. Given the same teams, seed and inputs it produces the same match on any machine.
+Plain TypeScript with no runtime dependencies and no network calls. Battles never read the clock or `Math.random`: given the same teams, seed and inputs they play out the same on any machine. (A few calendar helpers, such as `season0Ended()`, use the current time when you pass none.)
 
 ## Try it in a minute
 
-Needs Node 20 or newer.
+Needs Node 22.12 or newer.
 
 ```bash
 git clone https://github.com/xomu-xyz/xomu-engine
@@ -36,7 +36,9 @@ verified: side 0 won
 
 The player seeds are random, so the length and the winner change from run to run.
 
-The match is saved to `demo-match.json`. Change one character of a seed or one move in it and run `npx tsx examples/verify-match.ts demo-match.json`: the check fails.
+The match is saved to `demo-match.json`. Change one character of a seed in it and run `npx tsx examples/verify-match.ts demo-match.json`: the check fails.
+
+What the check proves: the seeds match the commitment the server sent before the match, and replaying the log gives the announced winner. It does not prove that every move in the log is the one a player sent. An edited move that leaves the winner unchanged still replays to the same result, and so does an illegal move, which counts as a pass.
 
 ## What is in it
 
@@ -68,15 +70,15 @@ The game client does step 4 after every online match. You can do it for any matc
 curl -s "https://xomu.xyz/api/v1/matches?limit=5"
 ```
 
-Take an `id` from the list and check it:
+Take an `id` from the list and check it, for example:
 
 ```bash
-npx tsx examples/verify-match.ts --id <id>
+npx tsx examples/verify-match.ts --id qmw2jsj094
 ```
 
 Set `XOMU_API` to check a match from another server (the default is https://xomu.xyz).
 
-Matches saved before 7 December 2026 were played on older rules, so their replay step may fail on this release. See [Rules versions](#rules-versions).
+Matches saved before 7 December 2026 carry no rules fingerprint. Their seeds always check out, but the replay only matches if the rules they were played on have not changed since. `qmw2jsj094` above still replays. `qmw2jx0fd8` does not: it was played on 5 November 2026, and on 7 November Metal stopped beating Wind and started beating Ice, which changes its Metal-against-Ice fights. See [Rules versions](#rules-versions).
 
 Or from your own code:
 
@@ -92,17 +94,18 @@ const { ok, checks, rules } = verifyMatch(match);
 A few details:
 
 - A match that ended by forfeit or disconnect still has its seeds checked and its log replayed, but its winner came from the walkout, not the board.
-- Xomu Tactics is full information and has no hidden seed, so for Tactics only the replay is checked.
+- Xomu Tactics is full information and has no hidden seed, so for Tactics only the replay is checked. A Tactics log also records the options the board started with (`rule`, `rocks`, `deploy`, `mods`, `maxTurns`), and the replay uses them.
 
 ## Rules versions
 
-The rules change as the game is balanced, and a match only replays exactly on the rules it was played on. `rulesVersion()` is a 12-character fingerprint of the rules: the hash of a few fixed bot matches played to the end, so any change that could alter a result changes it. Every match the server saves carries the fingerprint it was played on (`log.rules`), and `verifyMatch` compares it with its own.
+The rules change as the game is balanced, and a match only replays exactly on the rules it was played on. `rulesVersion()` is a 12-character fingerprint of the rules: the hash of a few fixed reference matches between bots, played to the end. Most rule changes alter one of those matches and so change the fingerprint, but not every one does: a change to a move, trait or status those matches never use keeps the same fingerprint. Treat a matching fingerprint as a strong hint, not a proof, and check the release notes. Every match the server saves carries the fingerprint it was played on (`log.rules`), and `verifyMatch` compares it with its own.
 
 If they differ, use the release whose fingerprint matches:
 
 | Release | Rules |
 | --- | --- |
 | [v0.1.0](https://github.com/xomu-xyz/xomu-engine/releases/tag/v0.1.0) | `428f6777a49c` |
+| [0.1.1](https://www.npmjs.com/package/@xomu/engine/v/0.1.1) | `428f6777a49c` |
 
 Matches saved before 7 December 2026 have no fingerprint. Their seeds still check out, but they were played on earlier rules, so the replay step may fail on this release, and the verifier says why.
 
@@ -130,7 +133,7 @@ To read coins and creatures from Solana and turn them into teams, see [xomu-clie
 
 ```bash
 npm install
-npm test           # 675 tests
+npm test           # 681 tests
 npm run typecheck
 npm run build      # dist/: ESM, CommonJS and types
 ```
@@ -141,7 +144,7 @@ A few things to keep in mind when changing code:
 
 - `elements.ts` is append-only. The on-chain program stores elements by index.
 - Lesson and puzzle ids are saved with player progress. Never rename one that has shipped.
-- Anything that changes a result changes `rulesVersion()`. That is expected: tag a new release and add its fingerprint to the table above.
+- A change that alters a reference match changes `rulesVersion()`. That is expected: tag a new release and add its fingerprint to the table above. A rule change the reference matches never reach keeps the fingerprint, so say so in the release notes.
 
 ## Status
 

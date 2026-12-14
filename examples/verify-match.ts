@@ -32,7 +32,9 @@ function demoMatch(): PublishedMatch {
     step(s, a);
     log.entries.push({ t: 'turn', a });
   }
-  return JSON.parse(JSON.stringify({ format: '1v1', winner: s.winner, reason: 'ko', commitment: commitSeed(serverSeed), serverSeed, clientSeeds, seed, log }));
+  // a side with nobody standing lost by knockout; otherwise the turn limit decided it
+  const reason = s.sides.some((sd) => sd.team.every((f) => f.hp === 0)) ? 'ko' : 'turns';
+  return JSON.parse(JSON.stringify({ format: '1v1', winner: s.winner, reason, commitment: commitSeed(serverSeed), serverSeed, clientSeeds, seed, log }));
 }
 
 async function load(args: string[]): Promise<PublishedMatch> {
@@ -58,7 +60,13 @@ if (!args.length) {
   console.log('usage: npx tsx examples/verify-match.ts --id <match id> | <match.json> | --demo');
   process.exit(1);
 }
-const match = await load(args);
+let match: PublishedMatch;
+try {
+  match = await load(args);
+} catch (e) {
+  console.error(`error: ${e instanceof Error ? e.message : e}`);
+  process.exit(1);
+}
 const { ok, checks, rules } = verifyMatch(match);
 console.log(`rules: match ${rules.match ?? 'not recorded'}, this engine ${rules.engine}\n`);
 for (const c of checks) console.log(`${c.pass ? 'ok  ' : 'FAIL'}  ${c.what}`);

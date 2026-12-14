@@ -93,7 +93,7 @@ export function genomeHash(x: Xomu): string {
   return hash32(JSON.stringify(core)).toString(16).padStart(8, '0').toUpperCase();
 }
 
-// distinct looks + builds one species can hatch, before move choice
+// rough count of looks + builds one species can hatch, before move choice; a float near 4e22, not an exact integer
 export const GENOME_SPACE =
   45 * 31 * 21 * 13 * PATTERNS.length * 61 * EYES.length * 12 * HORNS.length * TAILS.length * CRESTS.length * MARKS.length * 9 * 6 *
   16 ** 4 * NATURES.length * TRAITS.length * 5;

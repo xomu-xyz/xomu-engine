@@ -13,7 +13,7 @@ import { tacticsBot } from './tactics-ai';
 
 let memo: string | null = null;
 
-/// 12 hex characters; worked out once, on first use (a few tens of ms)
+/// 12 hex characters; worked out once, on first use (under 100 ms)
 export function rulesVersion(): string {
   if (memo) return memo;
   const species = (k: number) => deriveChainSpecies({ id: `rules-${k}`, name: ARCHETYPES[(k * 7) % ARCHETYPES.length].name, symbol: 'R', class: (k * 7) % ARCHETYPES.length, elements: [(k * 3) % ELEMENTS.length] });
