@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   HIDDEN_MOVE, SPREAD_MULT, applySquadReplacement, createSquad, fighterAt, hatch, idleSquadAction, isLegalSquad, legalSquad, needsSquadReplacement,
-  greedySquadBot, newSquadLog, publicSquadView, randInt, replaySquad, rollDamage, seedRng, squadBot, squadFocus, squadReplacements, stepSquad,
+  greedySquadBot, newSquadLog, publicSquadView, randInt, replaySquad, rollDamage, seedRng, squadReplacements, stepSquad,
   type SquadAction, type SquadTeams, type Species, type Xomu,
 } from '../src';
 
@@ -31,7 +31,7 @@ function playLogged(seed: number) {
   const t = teams(seed);
   const log = newSquadLog(t, seed);
   const s = createSquad(t, seed);
-  const bots = [squadBot(0), squadBot(1), squadBot(2), squadBot(1)];
+  const bots = [greedySquadBot(0), greedySquadBot(1), greedySquadBot(2), greedySquadBot(1)];
   const r = seedRng(seed ^ 0xbeef);
   for (let guard = 0; s.winner === null && guard < 200; guard++) {
     for (const seat of [0, 1, 2, 3]) {
@@ -149,27 +149,5 @@ describe('Coin Squad 2v2', () => {
   it('idle seats Guard', () => {
     const s = createSquad(teams(4), 4);
     expect(idleSquadAction(s, 1)).toEqual({ type: 'guard' });
-  });
-
-  it('the squad bot beats the old greedy bot, agrees on a focus and stays deterministic', () => {
-    const play = (seed: number, flip: boolean) => {
-      const s = createSquad(teams(seed), seed);
-      const pol = [squadBot(1), greedySquadBot(1)];
-      const r = seedRng(seed);
-      const picks: string[] = [];
-      for (let g = 0; s.winner === null && g < 60; g++) {
-        for (const seat of [0, 1, 2, 3]) if (needsSquadReplacement(s, seat)) applySquadReplacement(s, seat, squadReplacements(s, seat)[0]);
-        const a = [0, 1, 2, 3].map((seat) => pol[(seat < 2) !== flip ? 0 : 1].choose(s, seat, r));
-        picks.push(JSON.stringify(a));
-        stepSquad(s, a);
-      }
-      return { win: s.winner === (flip ? 1 : 0), picks };
-    };
-    let wins = 0;
-    for (let g = 0; g < 40; g++) if (play(100 + (g >> 1), g % 2 === 1).win) wins++;
-    expect(wins).toBeGreaterThanOrEqual(24);
-    expect(play(5, false).picks).toEqual(play(5, false).picks);
-    const s = createSquad(teams(8), 8);
-    expect(squadFocus(s, 0)).toBe(squadFocus(s, 1));
   });
 });

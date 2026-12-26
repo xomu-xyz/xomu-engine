@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ARCHETYPES, ELEMENTS, deriveChainSpecies, hatch, tactics, type ArchetypeId, type Element, type Xomu } from '../src';
+import { anyLegal } from './bots';
 
 type Pos = tactics.Pos;
 type State = tactics.TacticsState;
@@ -398,13 +399,13 @@ describe('tactics turn flow', () => {
   });
 });
 
-describe('tactics bots and replay', () => {
+describe('tactics replay', () => {
   const species = (cls: number, el: number) => deriveChainSpecies({ id: `s${cls}-${el}`, name: ARCHETYPES[cls].name, symbol: 'X', class: cls, elements: [el] });
   const team = (seed: number): Xomu[] => [0, 1, 2, 3].map((i) => hatch(species((seed * 7 + i * 5) % 20, (seed * 3 + i) % ELEMENTS.length), 0, seed * 10 + i));
 
-  function match(seed: number, levels: [0 | 1 | 2, 0 | 1 | 2]) {
+  function match(seed: number) {
     const teams: [Xomu[], Xomu[]] = [team(seed), team(seed + 100)];
-    const bots = [tactics.tacticsBot(levels[0], seed), tactics.tacticsBot(levels[1], seed + 1)];
+    const bots = [anyLegal(seed), anyLegal(seed + 1)];
     let s = tactics.newTacticsMatch(teams, seed);
     const log: tactics.TacticsLogEntry[] = [];
     for (let n = 0; s.winner === null && n < 1000; n++) {
@@ -416,30 +417,20 @@ describe('tactics bots and replay', () => {
     return { s, log, teams };
   }
 
-  it('replays a bot match to the identical final state', () => {
-    const { s, log, teams } = match(7, [1, 2]);
-    expect(s.winner).not.toBe(null);
-    expect(JSON.parse(JSON.stringify(s))).toEqual(s);
-    expect(tactics.replayTactics(teams, 7, JSON.parse(JSON.stringify(log)))).toEqual(s);
+  it('replays 20 matches to the identical final state', () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const { s, log, teams } = match(seed);
+      expect(s.winner).not.toBe(null);
+      expect(JSON.parse(JSON.stringify(s))).toEqual(s);
+      expect(tactics.replayTactics(teams, seed, JSON.parse(JSON.stringify(log)))).toEqual(s);
+    }
   });
 
-  it('level 2 beats random in most of 20 games', () => {
-    let wins = 0;
-    for (let seed = 1; seed <= 20; seed++) {
-      const smart = seed % 2;
-      const { s } = match(seed, smart === 0 ? [2, 0] : [0, 2]);
-      if (s.winner === smart) wins++;
-    }
-    expect(wins).toBeGreaterThanOrEqual(15);
-  }, 60_000);
-
-  it('only offers actions to the side to act and never forfeits for a bot', () => {
+  it('only offers actions to the side to act, and each one is playable', () => {
     const s = tactics.newTacticsMatch([team(1), team(2)], 5);
     expect(tactics.legalActions(s, s.toAct === 0 ? 1 : 0)).toEqual([]);
     expect(tactics.legalActions(s, s.toAct).length).toBeGreaterThan(2);
-    const a = tactics.tacticsBot(2).choose(s, s.toAct);
-    expect(a.type).not.toBe('forfeit');
-    expect(() => tactics.applyAction(s, s.toAct, a)).not.toThrow();
+    for (const a of tactics.legalActions(s, s.toAct)) expect(() => tactics.applyAction(s, s.toAct, a)).not.toThrow();
   });
 });
 
@@ -600,42 +591,5 @@ describe('element reactions', () => {
     r = play(s, { type: 'skill', unit: 0, move: 'spirit_strike', target: [2, 3] });
     expect(r.state.energy[1]).toBe(foe - 1);
     expect(r.state.energy[0]).toBe(Math.min(tactics.MAX_ENERGY, mine + 1 + 1));
-  });
-});
-
-describe('daily puzzles', () => {
-  it('every puzzle has a winning line that needs both Xomu', async () => {
-    const { puzzles } = await import('../src');
-    const { PUZZLES } = await import('../src/puzzles.data');
-    expect(PUZZLES.length).toBeGreaterThanOrEqual(30);
-    for (const p of PUZZLES) {
-      const s = puzzles.puzzleState(p);
-      expect(s.toAct).toBe(0);
-      const end = puzzles.playLine(s, p.solution);
-      expect(end && puzzles.puzzleSolved(end), `puzzle ${p.id}`).toBe(true);
-      // the first Xomu's half of the line is never enough on its own
-      const firstSkill = p.solution.findIndex((a) => a.type === 'skill');
-      const half = puzzles.playLine(s, p.solution.slice(0, firstSkill + 1));
-      expect(half && puzzles.puzzleSolved(half)).toBe(false);
-    }
-  });
-
-  it('the warm-up is won by its reaction and lost without it', async () => {
-    const { puzzles } = await import('../src');
-    const w = puzzles.WARMUP;
-    const won = puzzles.playLine(puzzles.puzzleState(w), w.solution);
-    expect(won && puzzles.puzzleSolved(won)).toBe(true);
-    const plain = { ...w, foes: w.foes.map((f) => ({ ...f, mark: undefined })) };
-    const short = puzzles.playLine(puzzles.puzzleState(plain), w.solution);
-    expect(short && puzzles.puzzleSolved(short)).toBe(false);
-  });
-
-  it('one puzzle a day, the same for everyone, rotating through the pool', async () => {
-    const { puzzles } = await import('../src');
-    const { PUZZLES } = await import('../src/puzzles.data');
-    const day = puzzles.PUZZLE_EPOCH + 3 * 86_400_000;
-    expect(puzzles.puzzleOf(PUZZLES, day).id).toBe(3);
-    expect(puzzles.puzzleOf(PUZZLES, day + 3_600_000)).toBe(puzzles.puzzleOf(PUZZLES, day));
-    expect(puzzles.puzzleOf(PUZZLES, puzzles.PUZZLE_EPOCH + PUZZLES.length * 86_400_000).id).toBe(0);
   });
 });

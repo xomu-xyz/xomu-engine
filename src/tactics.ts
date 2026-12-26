@@ -5,7 +5,6 @@ import { randInt, seedRng, type Rng } from './rng';
 import { finalStats, type ArchetypeId, type Xomu } from './species';
 import type { TraitId } from './traits';
 
-export * from './tactics-ai';
 
 // Xomu Tactics: a 6x7 grid battle with no variance, so a match replays from its action log
 

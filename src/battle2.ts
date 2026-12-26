@@ -557,7 +557,7 @@ function foeCanUlt(s: SquadState, seat: number): boolean {
   });
 }
 
-/// the first one-step greedy squad bot, kept as the yardstick for the newer one
+/// a one-step greedy squad bot, enough to play test matches
 export function greedySquadBot(level: 0 | 1 | 2 = 1): SquadPolicy {
   return {
     name: `greedy-${['rookie', 'veteran', 'master'][level]}`,
@@ -572,110 +572,6 @@ export function greedySquadBot(level: 0 | 1 | 2 = 1): SquadPolicy {
       for (const a of legal) {
         if (a.type === 'switch' || a.type === 'pass') continue;
         const v = a.type === 'guard' ? (a.cover ? 0.04 : 0.08) : worth(s, seat, a) + randFloat(rng) * (level === 2 ? 0.02 : 0.08);
-        if (v > bestV) { bestV = v; best = a; }
-      }
-      return best;
-    },
-  };
-}
-
-/// the hardest blow `a` could land on `t` this turn, as a share of t's max HP
-function blow(s: SquadState, a: Fighter, t: Fighter, intents: readonly Intent[] = ['strike', 'ult', 'break']): number {
-  if (a.hp === 0 || t.hp === 0 || a.stunned) return 0;
-  const probe = { field: s.field, rng: [...s.rng] as Rng };
-  let best = 0;
-  for (const id of a.moves) {
-    const m = MOVES[id];
-    if (!m || m.power <= 0 || a.khi < m.cost || !intents.includes(m.intent)) continue;
-    best = Math.max(best, rollDamage(probe, a, t, m, false) * (isSpread(m) ? SPREAD_MULT : 1));
-  }
-  return best / t.maxHp;
-}
-
-const foesOf = (s: SquadState, seat: number) => ([0, 1] as const).map((sl) => seatAt(sideOf(seat) === 0 ? 1 : 0, sl)).filter((x) => onField(s, x));
-const hitsHard = (s: SquadState, seat: number, from: number) => blow(s, fighterAt(s, from), fighterAt(s, seat), ['strike', 'ult']);
-
-/// the foe both teammates go after: closest to falling, weighted by how hard it hits back
-export function squadFocus(s: SquadState, seat: number): Slot | null {
-  const foes = foesOf(s, seat);
-  if (!foes.length) return null;
-  const mine = [seat, allyOf(seat)].filter((x) => onField(s, x));
-  const score = (x: number) => {
-    const f = fighterAt(s, x);
-    const reach = Math.max(0, ...mine.map((m) => blow(s, fighterAt(s, m), f)));
-    const danger = Math.max(0, ...mine.map((m) => hitsHard(s, m, x)));
-    return (reach >= hpFrac(f) ? 1 : 0) + (1 - hpFrac(f)) * 0.6 + danger * 0.5;
-  };
-  return slotOf(foes.reduce((a, b) => (score(b) > score(a) + 1e-9 ? b : a)));
-}
-
-/// the greedy pick with no dice: what a seat most likely does next, for the look-ahead
-function likely(s: SquadState, seat: number): SquadAction {
-  const legal = legalSquad(s, seat);
-  if (legal.length === 1) return legal[0];
-  let best = legal[0];
-  let bestV = -Infinity;
-  for (const a of legal) {
-    if (a.type === 'switch' || a.type === 'pass') continue;
-    const v = a.type === 'guard' ? (a.cover ? 0.04 : 0.08) : worth(s, seat, a);
-    if (v > bestV) { bestV = v; best = a; }
-  }
-  return best;
-}
-
-/// how good a board is for one side: HP left on both sides, weighted toward low HP
-function boardFor(s: SquadState, side: 0 | 1): number {
-  const of = (sd: Side[]) => sd.reduce((n, x) => n + x.team.reduce((m, f, i) => {
-    if (f.hp === 0) return m;
-    const now = i === x.active;
-    return m + 0.35 + Math.sqrt(f.hp / f.maxHp) + Math.min(0.3, f.shield / f.maxHp) * 0.6 + (now ? 0.025 * f.khi + 0.04 * f.buffs.length - (f.status ? 0.06 : 0) - (f.stunned ? 0.08 : 0) : 0);
-  }, 0), 0);
-  return of(s.sides[side]) - of(s.sides[side === 0 ? 1 : 0]);
-}
-
-/// a teammate bot: plays each pick out against likely replies; dice only break near-ties
-export function squadBot(level: 0 | 1 | 2 = 1): SquadPolicy {
-  return {
-    name: ['rookie', 'veteran', 'master'][level],
-    choose(s, seat, rng) {
-      const legal = legalSquad(s, seat);
-      if (legal.length === 1) return legal[0];
-      if (level === 0 && randFloat(rng) < 0.25) return legal[Math.floor(randFloat(rng) * legal.length)];
-      const side = sideOf(seat);
-      const foes = foesOf(s, seat);
-      const focus = squadFocus(s, seat);
-      const me = fighterAt(s, seat);
-      const guess = SEATS.map((x) => (x === seat || !onField(s, x) ? PASS : likely(s, x)));
-      const guarded = guess.map((g, x) => {
-        if (sideOf(x) === side || g === PASS) return g;
-        return legalSquad(s, x).find((b) => b.type === 'guard' && !b.cover) ?? g;
-      });
-      // and foes that read a Guard coming: a Break at whoever they meant to hit
-      const breaking = guess.map((g, x) => {
-        if (sideOf(x) === side || g === PASS) return g;
-        const f = fighterAt(s, x);
-        const want = g.type === 'move' ? g.target : slotOf(seat);
-        const opts = legalSquad(s, x).filter((b) => b.type === 'move' && MOVES[f.moves[b.slot]]?.intent === 'break');
-        return opts.find((b) => b.type === 'move' && b.target === want) ?? opts[0] ?? g;
-      });
-      const base = boardFor(s, side);
-      const play = (acts: SquadAction[]) => {
-        const c = cloneSquad(s);
-        stepSquad(c, acts, true);
-        return boardFor(c, side) - base;
-      };
-      const noise = level === 2 ? 0.01 : 0.04;
-      let best = legal[0];
-      let bestV = -Infinity;
-      for (const a of legal) {
-        if (a.type === 'pass') continue;
-        const with_ = (g: SquadAction[]) => g.map((x, i) => (i === seat ? a : x));
-        let v = 0.6 * play(with_(guess)) + 0.25 * play(with_(guarded)) + 0.15 * play(with_(breaking));
-        if (a.type === 'move') {
-          const m = MOVES[me.moves[a.slot]];
-          if (m && targetsFoe(m) && !isSpread(m) && foes.length === 2 && a.target === focus) v += 0.04;
-        }
-        v += randFloat(rng) * noise;
         if (v > bestV) { bestV = v; best = a; }
       }
       return best;

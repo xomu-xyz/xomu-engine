@@ -1,6 +1,6 @@
 {
   "name": "@xomu/engine",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "The deterministic battle engine behind Xomu: rules, seeded RNG, commit-reveal fairness and replays anyone can verify.",
   "license": "MIT",
   "type": "module",
@@ -23,11 +23,6 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
-    },
-    "./puzzles": {
-      "types": "./dist/puzzles.d.ts",
-      "import": "./dist/puzzles.js",
-      "require": "./dist/puzzles.cjs"
     }
   },
   "files": [

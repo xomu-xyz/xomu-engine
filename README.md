@@ -4,7 +4,7 @@
 [![npm](https://img.shields.io/npm/v/@xomu/engine.svg)](https://www.npmjs.com/package/@xomu/engine)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-The battle rules behind [Xomu](https://xomu.xyz), a launchpad on Solana where every coin hatches its own beasts and holders battle with them. This is the same code the game server and the browser run. If you want to check that a match was fair, build a bot, or read how damage really works, it is all here.
+The battle rules behind [Xomu](https://xomu.xyz), a launchpad on Solana where every coin hatches its own beasts and holders battle with them. These are the same rules the game server and the browser run. If you want to check that a match was fair or read how damage really works, it is all here. The game's own bots, lessons and puzzles are not part of this package.
 
 Plain TypeScript with no runtime dependencies and no network calls. Battles never read the clock or `Math.random`: given the same teams, seed and inputs they play out the same on any machine. (A few calendar helpers, such as `season0Ended()`, use the current time when you pass none.)
 
@@ -53,9 +53,8 @@ What the check proves: the seeds match the commitment the server sent before the
 | `fairness.ts` | commit-reveal seeds and a small SHA-256 |
 | `replay.ts` | the match log (a few KB) and `replay()` to rebuild any match |
 | `verify.ts`, `rulesVersion.ts` | `verifyMatch()` checks a published match end to end; `rulesVersion()` names the rules |
-| `ai.ts`, `tactics-ai.ts` | the bots, from Novice up to the regret-matching Expert |
+| `ai.ts` | two simple bots, enough to play a test match |
 | `highlights.ts`, `legacy.ts`, `firsts.ts` | facts read back from finished matches and hatch order |
-| `puzzle.ts`, `academy*.ts` | the Daily Puzzle and the Academy lessons, checked by the tests |
 
 ## How a match stays honest
 
@@ -98,7 +97,7 @@ A few details:
 
 ## Rules versions
 
-The rules change as the game is balanced, and a match only replays exactly on the rules it was played on. `rulesVersion()` is a 12-character fingerprint of the rules: the hash of a few fixed reference matches between bots, played to the end. Most rule changes alter one of those matches and so change the fingerprint, but not every one does: a change to a move, trait or status those matches never use keeps the same fingerprint. Treat a matching fingerprint as a strong hint, not a proof, and check the release notes. Every match the server saves carries the fingerprint it was played on (`log.rules`), and `verifyMatch` compares it with its own.
+The rules change as the game is balanced, and a match only replays exactly on the rules it was played on. `rulesVersion()` is a 12-character fingerprint of the rules: the hash of a few fixed reference matches, recorded move by move and played again. Most rule changes alter one of those matches and so change the fingerprint, but not every one does: a change to a move, trait or status those matches never use keeps the same fingerprint. Treat a matching fingerprint as a strong hint, not a proof, and check the release notes. Every match the server saves carries the fingerprint it was played on (`log.rules`), and `verifyMatch` compares it with its own.
 
 If they differ, use the release whose fingerprint matches:
 
@@ -107,6 +106,7 @@ If they differ, use the release whose fingerprint matches:
 | [v0.1.0](https://github.com/xomu-xyz/xomu-engine/releases/tag/v0.1.0) | `428f6777a49c` |
 | [0.1.1](https://www.npmjs.com/package/@xomu/engine/v/0.1.1) | `428f6777a49c` |
 | [0.1.2](https://github.com/xomu-xyz/xomu-engine/releases/tag/v0.1.2) | `428f6777a49c` |
+| [0.2.0](https://github.com/xomu-xyz/xomu-engine/releases/tag/v0.2.0) | `428f6777a49c` |
 
 Matches saved before 7 December 2026 have no fingerprint. Their seeds still check out, but they were played on earlier rules, so the replay step may fail on this release, and the verifier says why.
 
@@ -116,7 +116,7 @@ Matches saved before 7 December 2026 have no fingerprint. Their seeds still chec
 npm install @xomu/engine
 ```
 
-It ships ESM, CommonJS and TypeScript types. The Daily Puzzle pool is a separate entry, `@xomu/engine/puzzles`, so apps load it only where they need it.
+It ships ESM, CommonJS and TypeScript types.
 
 ```ts
 import { createBattle, deriveSeed, step } from '@xomu/engine';
@@ -134,17 +134,14 @@ To read coins and creatures from Solana and turn them into teams, see [xomu-clie
 
 ```bash
 npm install
-npm test           # 681 tests
+npm test
 npm run typecheck
 npm run build      # dist/: ESM, CommonJS and types
 ```
 
-Every Academy lesson and Daily Puzzle is played out in the tests, so a rules change that breaks a lesson's three-star line fails here first.
-
 A few things to keep in mind when changing code:
 
 - `elements.ts` is append-only. The on-chain program stores elements by index.
-- Lesson and puzzle ids are saved with player progress. Never rename one that has shipped.
 - A change that alters a reference match changes `rulesVersion()`. That is expected: tag a new release and add its fingerprint to the table above. A rule change the reference matches never reach keeps the fingerprint, so say so in the release notes.
 
 ## Status
@@ -153,4 +150,4 @@ Xomu runs on Solana devnet today. This is the engine that runs there, and it wil
 
 ## License
 
-MIT
+The code is [MIT](LICENSE). The license covers the code in this repository only. The Xomu name, the logo, the beast designs and artwork, and the xomu.xyz site are not licensed: please do not use them to name, brand or illustrate another product.
